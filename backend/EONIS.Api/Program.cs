@@ -1,4 +1,5 @@
 using System.Text;
+using System.Text.Json.Serialization;
 using EONIS.Api.Data;
 using EONIS.Api.Middleware;
 using EONIS.Api.Services;
@@ -17,7 +18,8 @@ builder.Services.AddDbContext<EonisDbContext>(options =>
 
 builder.Services.AddScoped<ITokenService, TokenService>();
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
 // CORS – dozvoljen pristup Angular frontend-u
 const string CorsPolicy = "EonisCors";
