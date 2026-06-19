@@ -6,130 +6,106 @@
 skinparam shadowing false
 skinparam linetype ortho
 skinparam class {
-  BackgroundColor #F5F8FF
-  BorderColor #2B5DAB
-  ArrowColor #2B5DAB
+  BackgroundColor White
+  BorderColor Black
+  ArrowColor Black
 }
 hide circle
-title Dijagram klasa – EONIS (domenski model)
+title Dijagram klasa – EONIS (online prodavnica naočara)
 
-' ------------------ Enumeracije ------------------
-enum Uloga {
-  ADMIN
-  CUSTOMER
-}
-
-enum StatusPorudzbine {
-  KREIRANA
-  PLACENA
-  POSLATA
-  ISPORUCENA
-  OTKAZANA
-}
-
-enum StatusTransakcije {
-  NA_CEKANJU
-  USPESNA
-  NEUSPESNA
-}
-
-' ------------------ Entiteti ------------------
 class Korisnik {
-  +int Id
-  +string Ime
-  +string Prezime
-  +string Email
-  +string LozinkaHash
-  +string Telefon
-  +string Adresa
-  +Uloga Uloga
-  +DateTime DatumRegistracije
+  - id: int
+  - email: str
+  - lozinka_hash: str
+  - ime: str
+  - prezime: str
+  - adresa: str
+  - telefon: str
+  - aktivan: bool
+  - datum_registracije: datetime
+}
+
+class Administrator {
+  - uloga: str = 'ADMIN'
 }
 
 class Kategorija {
-  +int Id
-  +string Naziv
-  +string Opis
+  - id: int
+  - naziv: str
+  - opis: str
+  - url_slike: str
 }
 
 class Proizvod {
-  +int Id
-  +string Naziv
-  +string Opis
-  +decimal Cena
-  +int KolicinaNaStanju
-  +string UrlSlike
-  +int KategorijaId
+  - id: int
+  - naziv: str
+  - opis: str
+  - cena: decimal
+  - kolicina_na_stanju: int
+  - dostupan: bool
+  - kategorija: Kategorija
+  - url_slike: str
+  - datum_kreiranja: datetime
 }
 
 class Korpa {
-  +int Id
-  +int KorisnikId
-  +DateTime DatumKreiranja
+  - id: int
+  - korisnik: Korisnik
+  - datum_kreiranja: datetime
+  - datum_izmene: datetime
 }
 
 class StavkaKorpe {
-  +int Id
-  +int KorpaId
-  +int ProizvodId
-  +int Kolicina
+  - id: int
+  - korpa: Korpa
+  - proizvod: Proizvod
+  - kolicina: int
 }
 
 class Porudzbina {
-  +int Id
-  +int KorisnikId
-  +DateTime Datum
-  +StatusPorudzbine Status
-  +decimal UkupnaCena
-  +string AdresaDostave
+  - id: int
+  - korisnik: Korisnik
+  - status: str
+  - ukupna_cena: decimal
+  - adresa_dostave: str
+  - datum_kreiranja: datetime
+  - stripe_session_id: str
+  + izracunajUkupno(): decimal
 }
 
 class StavkaPorudzbine {
-  +int Id
-  +int PorudzbinaId
-  +int ProizvodId
-  +int Kolicina
-  +decimal JedinicnaCena
+  - id: int
+  - porudzbina: Porudzbina
+  - proizvod: Proizvod
+  - kolicina: int
+  - jedinicna_cena: decimal
 }
 
 class Transakcija {
-  +int Id
-  +int PorudzbinaId
-  +string StripePaymentIntentId
-  +decimal Iznos
-  +string Valuta
-  +StatusTransakcije Status
-  +DateTime Datum
+  - id: int
+  - porudzbina: Porudzbina
+  - stripe_payment_id: str
+  - iznos: decimal
+  - valuta: str
+  - status: str
+  - webhook_verifikovan: bool
+  - datum_placanja: datetime
 }
 
 ' ------------------ Relacije ------------------
-Korisnik "1" -- "0..1" Korpa : poseduje >
-Korisnik "1" -- "0..*" Porudzbina : kreira >
-Korisnik "1" -- "1" Uloga : ima >
+Korisnik <|-- Administrator
 
-Kategorija "1" -- "0..*" Proizvod : sadrži >
+Korisnik "1" -- "1" Korpa
+Korisnik "1" -- "0..*" Porudzbina
 
-Korpa "1" *-- "0..*" StavkaKorpe : sadrži >
-StavkaKorpe "0..*" -- "1" Proizvod : odnosi se na >
+Korpa "1" -- "0..*" StavkaKorpe
+StavkaKorpe "0..*" -- "1" Proizvod
 
-Porudzbina "1" *-- "1..*" StavkaPorudzbine : sadrži >
-StavkaPorudzbine "0..*" -- "1" Proizvod : odnosi se na >
+Kategorija "1" -- "0..*" Proizvod
 
-Porudzbina "1" -- "1" Transakcija : ima >
+Porudzbina "1" -- "1..*" StavkaPorudzbine
+StavkaPorudzbine "0..*" -- "1" Proizvod
 
-Porudzbina ..> StatusPorudzbine
-Transakcija ..> StatusTransakcije
-
-note bottom of StavkaKorpe
-  Asocijativna klasa
-  (Korpa ↔ Proizvod)
-end note
-
-note bottom of StavkaPorudzbine
-  Asocijativna klasa
-  (Porudžbina ↔ Proizvod);
-  JedinicnaCena se "zamrzava"
-  u trenutku poručivanja
-end note
+Porudzbina "1" -- "1" Transakcija
 
 @enduml

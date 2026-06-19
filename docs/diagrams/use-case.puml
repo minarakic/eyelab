@@ -4,88 +4,81 @@
 '  Online prodavnica naočara
 ' ============================================================
 left to right direction
-skinparam packageStyle rectangle
 skinparam shadowing false
-skinparam actorStyle awesome
+skinparam packageStyle rectangle
+skinparam actor {
+  BackgroundColor White
+  BorderColor Black
+}
 skinparam usecase {
-  BackgroundColor #F5F8FF
-  BorderColor #2B5DAB
-  ArrowColor #2B5DAB
+  BackgroundColor White
+  BorderColor Black
+  ArrowColor Black
 }
 title Dijagram slučajeva upotrebe – EONIS (online prodavnica naočara)
 
 ' --- Akteri ---
-actor "Gost\n(neregistrovani)" as Gost
-actor "Kupac\n(CUSTOMER)" as Kupac
-actor "Administrator\n(ADMIN)" as Admin
-actor "Stripe\n(payment processor)" as Stripe << sistem >>
+actor "Korisnik" as Korisnik
+actor "Administrator" as Admin
+actor "Stripe" as Stripe
 
-' Kupac i Administrator su prijavljeni korisnici => nasleđuju mogućnosti Gosta
-Kupac --|> Gost
-Admin --|> Gost
+rectangle "Online prodavnica naočara" {
 
-rectangle "EONIS sistem" {
-
-  ' --- Javne funkcionalnosti (Gost) ---
-  usecase "Pregled proizvoda" as UC_Pregled
-  usecase "Pretraga, filtriranje,\nsortiranje i paginacija" as UC_Pretraga
+  ' --- Korisnik ---
+  usecase "Logovanje" as UC_Login
   usecase "Registracija" as UC_Reg
-  usecase "Prijava (login)" as UC_Login
-
-  ' --- Kupac ---
-  usecase "Upravljanje korpom" as UC_Korpa
-  usecase "Dodavanje proizvoda\nu korpu" as UC_Dodaj
-  usecase "Provera dostupnosti\nna stanju" as UC_Provera
-  usecase "Kreiranje porudžbine\n(checkout)" as UC_Porudzbina
-  usecase "Plaćanje karticom" as UC_Placanje
-  usecase "Smanjenje stanja\nna lageru" as UC_Smanjenje
-  usecase "Pregled sopstvenih\nporudžbina" as UC_MojePorudzbine
-  usecase "Upravljanje profilom" as UC_Profil
+  usecase "Odjava" as UC_Logout
+  usecase "Pregled svih proizvoda" as UC_Pregled
+  usecase "Filtriranje i sortiranje" as UC_Filter
+  usecase "Pretraga" as UC_Pretraga
+  usecase "Pregled detalja proizvoda" as UC_Detalji
+  usecase "Dodavanje u korpu" as UC_Dodaj
+  usecase "Naručivanje" as UC_Narucivanje
+  usecase "Pregled i izmena korpe" as UC_Korpa
+  usecase "Plaćanje" as UC_Placanje
+  usecase "Izmena profila" as UC_Profil
+  usecase "Pregled istorije porudžbina" as UC_Istorija
 
   ' --- Administrator ---
-  usecase "Upravljanje proizvodima\n(CRUD)" as UC_AdminProizvodi
-  usecase "Upravljanje kategorijama\n(CRUD)" as UC_AdminKategorije
+  usecase "Upravljanje proizvodima" as UC_AdminProizvodi
+  usecase "Upravljanje kategorijama" as UC_AdminKategorije
   usecase "Upravljanje korisnicima" as UC_AdminKorisnici
-  usecase "Pregled svih porudžbina\ni izmena statusa" as UC_AdminPorudzbine
   usecase "Pregled transakcija" as UC_AdminTransakcije
-
-  ' --- Sistemski / webhook ---
-  usecase "Obrada Stripe\nwebhook obaveštenja" as UC_Webhook
-  usecase "Evidentiranje\ntransakcije" as UC_Transakcija
+  usecase "Izmena statusa porudžbine" as UC_AdminStatus
+  usecase "Pregled porudžbina" as UC_AdminPorudzbine
 }
 
-' --- Veze: Gost ---
-Gost --> UC_Pregled
-Gost --> UC_Pretraga
-Gost --> UC_Reg
-Gost --> UC_Login
+' --- Veze: Korisnik ---
+Korisnik --> UC_Login
+Korisnik --> UC_Logout
+Korisnik --> UC_Pregled
+Korisnik --> UC_Detalji
+Korisnik --> UC_Dodaj
+Korisnik --> UC_Narucivanje
+Korisnik --> UC_Profil
+Korisnik --> UC_Istorija
 
-' --- Veze: Kupac ---
-Kupac --> UC_Korpa
-Kupac --> UC_Dodaj
-Kupac --> UC_Porudzbina
-Kupac --> UC_MojePorudzbine
-Kupac --> UC_Profil
+' extend relacije
+UC_Reg ..> UC_Login : <<extend>>\n(nepostojeći nalog)
+UC_Filter ..> UC_Pregled : <<extend>>\n(primena filtera)
+UC_Pretraga ..> UC_Pregled : <<extend>>\n(unos pojma za pretragu)
 
-' Biznis logika kroz include relacije
-UC_Dodaj ..> UC_Provera : <<include>>
-UC_Porudzbina ..> UC_Provera : <<include>>
-UC_Porudzbina ..> UC_Placanje : <<include>>
-UC_Porudzbina ..> UC_Smanjenje : <<include>>
+' include relacije (biznis tok naručivanja)
+UC_Narucivanje ..> UC_Korpa : <<include>>
+UC_Narucivanje ..> UC_Placanje : <<include>>
 
-' Plaćanje uključuje eksterni payment processor
+' Plaćanje koristi eksterni Stripe
 UC_Placanje --> Stripe
 
 ' --- Veze: Administrator ---
 Admin --> UC_AdminProizvodi
 Admin --> UC_AdminKategorije
 Admin --> UC_AdminKorisnici
-Admin --> UC_AdminPorudzbine
 Admin --> UC_AdminTransakcije
+Admin --> UC_AdminStatus
+UC_AdminStatus ..> UC_AdminPorudzbine : <<include>>
 
-' --- Webhook tok: Stripe inicira obaveštenje ---
-Stripe --> UC_Webhook
-UC_Webhook ..> UC_Transakcija : <<include>>
-UC_AdminTransakcije ..> UC_Transakcija : <<extend>>
+' Stripe obaveštava sistem o uplati (webhook) -> vidljivo u transakcijama
+Stripe --> UC_AdminTransakcije
 
 @enduml

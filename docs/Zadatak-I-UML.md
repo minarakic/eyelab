@@ -19,84 +19,64 @@ projektnom specifikacijom.
 
 | Akter | Opis |
 |-------|------|
-| **Gost (neregistrovani)** | Posetilac koji nije prijavljen. Može da pregleda i pretražuje katalog, da se registruje i prijavi. |
-| **Kupac (CUSTOMER)** | Prijavljeni korisnik sa ulogom `CUSTOMER`. Nasleđuje sve mogućnosti Gosta i dodatno upravlja korpom, kreira porudžbine i plaća. |
-| **Administrator (ADMIN)** | Prijavljeni korisnik sa ulogom `ADMIN`. Nasleđuje mogućnosti Gosta i upravlja katalogom, korisnicima, porudžbinama i transakcijama. |
-| **Stripe (payment processor)** | Eksterni sistemski akter. Obrađuje plaćanje karticom i putem webhook-a obaveštava sistem o statusu uplate. |
+| **Korisnik** | Krajnji korisnik prodavnice (uloga `CUSTOMER`). Pregleda i pretražuje katalog, registruje se i prijavljuje, upravlja korpom, naručuje, plaća i prati svoje porudžbine. |
+| **Administrator** | Korisnik sa ulogom `ADMIN`. Upravlja katalogom (proizvodi, kategorije), korisnicima, porudžbinama i ima uvid u transakcije. |
+| **Stripe** | Eksterni payment processor. Obrađuje plaćanje karticom i putem webhook-a obaveštava sistem o uplati, koja je administratoru vidljiva u pregledu transakcija. |
 
-Relacija generalizacije (`Kupac --|> Gost`, `Administrator --|> Gost`) označava da prijavljeni
-korisnici imaju sve mogućnosti gosta plus dodatne, specifične za svoju ulogu.
+### 1.2. Relacije između slučajeva upotrebe
 
-### 1.2. Ključni poslovni procesi (biznis logika)
+**`<<extend>>`** (opciono proširenje osnovnog toka):
+- *Registracija* proširuje *Logovanje* (kada korisnik nema nalog).
+- *Filtriranje i sortiranje* proširuje *Pregled svih proizvoda* (primena filtera).
+- *Pretraga* proširuje *Pregled svih proizvoda* (unos pojma za pretragu).
 
-Biznis logika sistema modelovana je kroz `<<include>>` relacije, jer se ti koraci **uvek**
-izvršavaju kao deo nadređenog slučaja upotrebe:
+**`<<include>>`** (obavezni deo nadređenog slučaja – nosi biznis logiku):
+- *Naručivanje* uključuje *Pregled i izmena korpe* i *Plaćanje*.
+- *Izmena statusa porudžbine* uključuje *Pregled porudžbina*.
 
-- **Provera dostupnosti na stanju** — uključena je u *Dodavanje proizvoda u korpu* i u
-  *Kreiranje porudžbine*. Sprečava dodavanje/poručivanje veće količine nego što je na lageru.
-- **Smanjenje stanja na lageru** — uključeno u *Kreiranje porudžbine*; nakon uspešne
-  porudžbine količina proizvoda na stanju se umanjuje za poručenu količinu.
-- **Plaćanje karticom** — uključeno u *Kreiranje porudžbine* i povezano sa eksternim
-  akterom *Stripe*.
+### 1.3. Opisi ključnih slučajeva upotrebe
 
-### 1.3. Opisi slučajeva upotrebe (detaljni scenariji)
-
-#### UC1 – Dodavanje proizvoda u korpu
-- **Akter:** Kupac
+#### Dodavanje u korpu
+- **Akter:** Korisnik
 - **Preduslov:** Korisnik je prijavljen; proizvod je prikazan.
-- **Osnovni tok:**
-  1. Kupac na stranici proizvoda bira količinu i klikne „Dodaj u korpu“.
-  2. Sistem **proverava dostupnost na stanju** (`<<include>>`).
-  3. Ako je tražena količina ≤ raspoloživa, proizvod se dodaje u korpu (ili se uvećava
-     postojeća stavka) i prikazuje se potvrda.
-- **Alternativni tok (2a):** Tražena količina je veća od raspoložive → sistem odbija akciju
-  i prikazuje poruku o nedovoljnoj količini na stanju.
-- **Postuslov:** Korpa sadrži odabrani proizvod u dozvoljenoj količini.
+- **Tok:** Korisnik bira količinu i dodaje proizvod u korpu. Sistem proverava stanje na lageru —
+  ako je tražena količina veća od raspoložive, akcija se odbija uz poruku. (Biznis pravilo:
+  *nemogućnost dodavanja veće količine nego što je na stanju.*)
 
-#### UC2 – Kreiranje porudžbine (checkout)
-- **Akter:** Kupac (sekundarni: Stripe)
-- **Preduslov:** Korpa nije prazna; korisnik je prijavljen.
-- **Osnovni tok:**
-  1. Kupac otvara korpu i pokreće checkout, unosi adresu dostave.
-  2. Sistem ponovo **proverava dostupnost na stanju** za sve stavke (`<<include>>`).
-  3. Sistem inicira **Plaćanje karticom** preko Stripe-a (`<<include>>`).
-  4. Po uspešnoj uplati sistem kreira porudžbinu, **smanjuje stanje na lageru** (`<<include>>`)
-     i prazni korpu.
-- **Alternativni tokovi:**
-  - *2a:* Neka stavka više nije dostupna → porudžbina se prekida uz obaveštenje.
-  - *3a:* Plaćanje nije uspešno → porudžbina se ne kreira, stanje se ne menja.
-- **Postuslov:** Kreirana porudžbina sa statusom `PLACENA`; evidentirana transakcija.
+#### Naručivanje
+- **Akter:** Korisnik (sekundarni: Stripe)
+- **Preduslov:** Korpa nije prazna.
+- **Tok:** Korisnik potvrđuje sadržaj korpe (`<<include>> Pregled i izmena korpe`), unosi adresu
+  dostave i pokreće *Plaćanje* (`<<include>>`) preko Stripe-a. Po uspešnoj uplati sistem kreira
+  porudžbinu i **umanjuje stanje na lageru** za poručene količine. (Biznis pravilo:
+  *smanjivanje stanja nakon poručivanja.*)
 
-#### UC3 – Obrada Stripe webhook obaveštenja
-- **Akter:** Stripe (sistemski)
-- **Osnovni tok:**
-  1. Stripe nakon uplate šalje webhook događaj sistemu.
-  2. Sistem verifikuje potpis događaja i **evidentira transakciju** (`<<include>>`)
-     sa podacima: proizvod(i), cena, količina, kupac, Stripe identifikator.
-  3. Status povezane porudžbine se ažurira.
-- **Postuslov:** Transakcija je vidljiva administratoru u njegovom panelu.
+#### Plaćanje
+- **Akter:** Korisnik, Stripe
+- **Tok:** Sistem inicira plaćanje karticom preko Stripe-a. Stripe nakon uplate šalje webhook
+  obaveštenje, na osnovu koga sistem evidentira transakciju i ažurira status porudžbine.
 
-#### UC4 – Upravljanje proizvodima (CRUD)
+#### Izmena statusa porudžbine
 - **Akter:** Administrator
-- **Opis:** Administrator dodaje, menja, briše i pregleda proizvode (uključujući cenu,
-  kategoriju, sliku i stanje na lageru). Brisanje proizvoda koji je deo postojećih
-  porudžbina obrađuje se kontrolisano (npr. soft-delete / zabrana).
+- **Tok:** Administrator pregleda porudžbine (`<<include>>`) i menja status (npr. `POSLATA`,
+  `ISPORUCENA`, `OTKAZANA`).
 
 #### Ostali slučajevi upotrebe (sažeto)
 
 | Slučaj upotrebe | Akter | Kratak opis |
 |-----------------|-------|-------------|
-| Pregled proizvoda | Gost | Prikaz kataloga proizvoda sa detaljima. |
-| Pretraga / filtriranje / sortiranje / paginacija | Gost | Pronalaženje proizvoda po kriterijumima (kategorija, cena, naziv…). |
-| Registracija | Gost | Kreiranje naloga (uloga `CUSTOMER`). |
-| Prijava (login) | Gost | Autentifikacija i izdavanje JWT tokena. |
-| Upravljanje korpom | Kupac | Pregled, izmena količine i uklanjanje stavki iz korpe. |
-| Pregled sopstvenih porudžbina | Kupac | Uvid u istoriju i status svojih porudžbina. |
-| Upravljanje profilom | Kupac | Izmena ličnih podataka i adrese. |
-| Upravljanje kategorijama (CRUD) | Admin | Održavanje liste kategorija naočara. |
-| Upravljanje korisnicima | Admin | Pregled korisnika i upravljanje ulogama. |
-| Pregled svih porudžbina i izmena statusa | Admin | Praćenje i ažuriranje statusa porudžbina. |
-| Pregled transakcija | Admin | Uvid u sve uplate i njihove detalje. |
+| Logovanje / Odjava | Korisnik | Prijava (JWT) i odjava sa sistema. |
+| Registracija | Korisnik | Kreiranje naloga (uloga `CUSTOMER`). |
+| Pregled svih proizvoda | Korisnik | Prikaz kataloga proizvoda. |
+| Filtriranje i sortiranje | Korisnik | Sužavanje i uređivanje liste proizvoda. |
+| Pretraga | Korisnik | Pronalaženje proizvoda po pojmu. |
+| Pregled detalja proizvoda | Korisnik | Detaljan prikaz jednog proizvoda. |
+| Izmena profila | Korisnik | Ažuriranje ličnih podataka. |
+| Pregled istorije porudžbina | Korisnik | Uvid u sopstvene porudžbine i statuse. |
+| Upravljanje proizvodima | Admin | CRUD nad proizvodima. |
+| Upravljanje kategorijama | Admin | CRUD nad kategorijama. |
+| Upravljanje korisnicima | Admin | Pregled korisnika i upravljanje nalozima. |
+| Pregled transakcija | Admin | Uvid u sve uplate (preko Stripe webhook-a). |
 
 ---
 
@@ -106,45 +86,44 @@ izvršavaju kao deo nadređenog slučaja upotrebe:
 
 > Izvor (editabilan): [`diagrams/class-diagram.puml`](diagrams/class-diagram.puml) · vektorska verzija: [`diagrams/class-diagram.svg`](diagrams/class-diagram.svg)
 
-Dijagram predstavlja statičku strukturu sistema – domenski model koji se preslikava u
-bazu podataka (code first, Entity Framework Core).
+Dijagram predstavlja statičku strukturu sistema – domenski model koji se preslikava u bazu
+podataka (code first, Entity Framework Core). Sistem je modelovan kroz 8 međusobno povezanih
+klasa, uz `Administrator` kao specijalizaciju klase `Korisnik`.
 
-### 2.1. Klase (entiteti)
+### 2.1. Opis klasa
 
 | Klasa | Uloga u sistemu |
 |-------|-----------------|
-| **Korisnik** | Nalog korisnika (lični i kontakt podaci, hash lozinke, uloga). |
-| **Uloga** *(enum)* | `ADMIN` ili `CUSTOMER` – osnova za RBAC autorizaciju. |
+| **Korisnik** | Nalog korisnika (lični i kontakt podaci, hash lozinke, status aktivnosti). |
+| **Administrator** | Specijalizacija klase `Korisnik` sa ulogom `ADMIN` (RBAC autorizacija). |
 | **Kategorija** | Vrsta naočara (sunčane, dioptrijske, sportske…). |
-| **Proizvod** | Artikal u prodaji (cena, stanje na lageru, slika, kategorija). |
-| **Korpa** | Privremena korpa korisnika (najviše jedna aktivna po korisniku). |
-| **StavkaKorpe** | Asocijativna klasa između Korpe i Proizvoda (sa količinom). |
-| **Porudzbina** | Kreirana narudžbina (status, ukupna cena, adresa dostave). |
-| **StavkaPorudzbine** | Asocijativna klasa između Porudžbine i Proizvoda; čuva jediničnu cenu u trenutku kupovine. |
-| **Transakcija** | Podaci o plaćanju (Stripe identifikator, iznos, valuta, status). |
-| **StatusPorudzbine** *(enum)* | `KREIRANA`, `PLACENA`, `POSLATA`, `ISPORUCENA`, `OTKAZANA`. |
-| **StatusTransakcije** *(enum)* | `NA_CEKANJU`, `USPESNA`, `NEUSPESNA`. |
+| **Proizvod** | Artikal u prodaji (cena, stanje na lageru, dostupnost, kategorija, slika). |
+| **Korpa** | Privremena korpa korisnika (jedna aktivna po korisniku). |
+| **StavkaKorpe** | Asocijativna klasa između `Korpa` i `Proizvod`, nosi količinu. |
+| **Porudzbina** | Kreirana narudžbina (status, ukupna cena, adresa). Metoda `izracunajUkupno()` računa zbir stavki. |
+| **StavkaPorudzbine** | Asocijativna klasa između `Porudzbina` i `Proizvod`; čuva jediničnu cenu u trenutku kupovine. |
+| **Transakcija** | Podaci o plaćanju (Stripe identifikator, iznos, valuta, status, potvrda webhook-a). |
 
-### 2.2. Opisi relacija između klasa
+### 2.2. Opis relacija između klasa
 
 | Relacija | Kardinalnost | Tip | Opis |
 |----------|--------------|-----|------|
-| Korisnik – Uloga | 1 → 1 | asocijacija | Svaki korisnik ima tačno jednu ulogu. |
-| Korisnik – Korpa | 1 → 0..1 | asocijacija | Korisnik poseduje najviše jednu aktivnu korpu. |
+| Korisnik ← Administrator | – | **generalizacija** | Administrator je specijalizacija korisnika (nasleđuje sve atribute). |
+| Korisnik – Korpa | 1 → 1 | asocijacija | Svaki korisnik ima jednu korpu. |
 | Korisnik – Porudzbina | 1 → 0..* | asocijacija | Korisnik može imati više porudžbina (ili nijednu). |
 | Kategorija – Proizvod | 1 → 0..* | asocijacija | Kategorija sadrži više proizvoda; proizvod pripada jednoj kategoriji. |
-| Korpa – StavkaKorpe | 1 → 0..* | **kompozicija** | Stavke ne postoje bez korpe; brisanjem korpe brišu se i stavke. |
+| Korpa – StavkaKorpe | 1 → 0..* | asocijacija | Korpa sadrži više stavki. |
 | StavkaKorpe – Proizvod | 0..* → 1 | asocijacija | Stavka korpe se odnosi na tačno jedan proizvod. |
-| Porudzbina – StavkaPorudzbine | 1 → 1..* | **kompozicija** | Porudžbina sadrži jednu ili više stavki; ne postoje bez porudžbine. |
+| Porudzbina – StavkaPorudzbine | 1 → 1..* | asocijacija | Porudžbina sadrži jednu ili više stavki. |
 | StavkaPorudzbine – Proizvod | 0..* → 1 | asocijacija | Stavka porudžbine se odnosi na tačno jedan proizvod. |
-| Porudzbina – Transakcija | 1 → 1 | asocijacija | Svaka porudžbina ima jednu pridruženu transakciju (Stripe uplata). |
+| Porudzbina – Transakcija | 1 → 1 | asocijacija | Svaka porudžbina ima jednu pridruženu transakciju. |
 
 **Asocijativne klase.** `StavkaKorpe` i `StavkaPorudzbine` razrešavaju veze tipa *više-prema-više*
 između korpe/porudžbine i proizvoda, jer nose dodatni atribut **količinu** (a stavka porudžbine i
 **jediničnu cenu**, koja se „zamrzava“ u trenutku poručivanja kako kasnija promena cene proizvoda
 ne bi uticala na već realizovane porudžbine).
 
-**Veza sa biznis logikom.** Atribut `Proizvod.KolicinaNaStanju` je nosilac poslovnih pravila iz
-specifikacije: provera pri dodavanju u korpu/poručivanju i umanjivanje nakon uspešne porudžbine.
+**Veza sa biznis logikom.** Atribut `Proizvod.kolicina_na_stanju` je nosilac poslovnih pravila iz
+specifikacije: provera pri dodavanju u korpu / poručivanju i umanjivanje nakon uspešne porudžbine.
 Pošto se koristi **code first** pristup, ova pravila se realizuju u programskom kodu (servisni sloj
 backend-a), a ne kroz okidače (trigger) u bazi.
