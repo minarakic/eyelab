@@ -1,0 +1,77 @@
+# ============================================================
+#  EONIS – .gitignore (ASP.NET Core backend + Angular frontend)
+# ============================================================
+
+# ------------------------------------------------------------
+#  Backend – ASP.NET Core / .NET / C#
+# ------------------------------------------------------------
+# Build rezultati
+backend/**/bin/
+backend/**/obj/
+backend/**/out/
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio / Rider / VS Code
+.vs/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+.idea/
+*.csproj.user
+
+# .NET CLI / publish
+publish/
+*.publishsettings
+PublishProfiles/
+
+# Tajne i konfiguracija lokalnog okruženja
+appsettings.Development.json
+appsettings.Local.json
+secrets.json
+*.pfx
+.env
+.env.*
+
+# Test rezultati / coverage
+[Tt]est[Rr]esult*/
+coverage/
+*.coverage
+*.trx
+
+# ------------------------------------------------------------
+#  Frontend – Angular / Node / TypeScript
+# ------------------------------------------------------------
+frontend/node_modules/
+frontend/dist/
+frontend/tmp/
+frontend/out-tsc/
+frontend/.angular/
+frontend/coverage/
+node_modules/
+npm-debug.log*
+yarn-error.log*
+package-lock.json.bak
+
+# Angular environment fajlovi sa tajnama (po potrebi otkomentarisati)
+# frontend/src/environments/environment.local.ts
+
+# ------------------------------------------------------------
+#  Claude Code – lokalna podešavanja
+# ------------------------------------------------------------
+.claude/settings.local.json
+
+# ------------------------------------------------------------
+#  Operativni sistem / razno
+# ------------------------------------------------------------
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+*.log
+*.tmp
+*.bak
