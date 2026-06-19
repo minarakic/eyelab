@@ -1,0 +1,12 @@
+.porudzbina { padding: 1.2rem; margin-bottom: 1rem; }
+.zaglavlje { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem; }
+.zaglavlje .datum { margin-left: 0.7rem; font-size: 0.85rem; }
+.stavke { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 0.6rem 0; }
+.stavke .red { display: flex; justify-content: space-between; font-size: 0.9rem; padding: 0.15rem 0; }
+.podnozje { display: flex; justify-content: space-between; align-items: center; margin-top: 0.8rem; }
+
+.status[data-status="KREIRANA"] { background: #eaf1fb; color: var(--primary-dark); }
+.status[data-status="PLACENA"] { background: #e8f6ee; color: var(--success); }
+.status[data-status="POSLATA"] { background: #fff4e0; color: #b3760b; }
+.status[data-status="ISPORUCENA"] { background: #e8f6ee; color: var(--success); }
+.status[data-status="OTKAZANA"] { background: #fdecec; color: var(--danger); }

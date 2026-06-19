@@ -11,6 +11,9 @@
     </div>
     <div class="nav-actions">
       @if (auth.jePrijavljen()) {
+        @if (!auth.jeAdmin()) {
+          <a routerLink="/porudzbine" routerLinkActive="active" class="nav-tekst">Porudžbine</a>
+        }
         <a routerLink="/korpa" routerLinkActive="active" class="korpa-link">
           🛒 Korpa
           @if (korpa.brojStavki() > 0) {

@@ -1,0 +1,12 @@
+.placanje-sadrzaj {
+  display: grid; grid-template-columns: 1fr 320px; gap: 1.5rem; align-items: start;
+}
+.forma { padding: 1.5rem; }
+.forma .btn { width: 100%; }
+.napomena { margin: 0.8rem 0 0; font-size: 0.82rem; text-align: center; }
+.rezime { padding: 1.2rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.rezime .red { display: flex; justify-content: space-between; font-size: 0.92rem; }
+.rezime .ukupno {
+  font-size: 1.1rem; font-weight: 700; border-top: 1px solid var(--border); padding-top: 0.7rem;
+}
+@media (max-width: 800px) { .placanje-sadrzaj { grid-template-columns: 1fr; } }

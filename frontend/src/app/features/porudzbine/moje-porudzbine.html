@@ -1,0 +1,33 @@
+<div class="container">
+  <h1>Moje porudžbine</h1>
+
+  @if (ucitavanje()) {
+    <p class="muted text-center">Učitavanje...</p>
+  } @else if (porudzbine().length === 0) {
+    <div class="alert alert-info">Još uvek nemate porudžbine. <a routerLink="/katalog">Pogledajte katalog</a>.</div>
+  } @else {
+    @for (p of porudzbine(); track p.id) {
+      <div class="porudzbina card">
+        <div class="zaglavlje">
+          <div>
+            <strong>Porudžbina #{{ p.id }}</strong>
+            <span class="muted datum">{{ p.datumKreiranja | date:'dd.MM.yyyy. HH:mm' }}</span>
+          </div>
+          <span class="badge status" [attr.data-status]="p.status">{{ p.status }}</span>
+        </div>
+        <div class="stavke">
+          @for (s of p.stavke; track s.proizvodId) {
+            <div class="red">
+              <span>{{ s.nazivProizvoda }} × {{ s.kolicina }}</span>
+              <span>{{ s.ukupnaCena | number:'1.0-2' }} RSD</span>
+            </div>
+          }
+        </div>
+        <div class="podnozje">
+          <span class="muted">Adresa: {{ p.adresaDostave }}</span>
+          <strong>Ukupno: {{ p.ukupnaCena | number:'1.0-2' }} RSD</strong>
+        </div>
+      </div>
+    }
+  }
+</div>

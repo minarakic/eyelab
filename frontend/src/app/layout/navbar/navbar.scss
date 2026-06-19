@@ -20,6 +20,8 @@
 .nav-links a.active { color: var(--primary); border-bottom-color: var(--primary); }
 .nav-actions { display: flex; align-items: center; gap: 0.8rem; }
 .pozdrav { font-size: 0.9rem; color: var(--muted); }
+.nav-tekst { color: var(--text); text-decoration: none; font-size: 0.9rem; }
+.nav-tekst.active { color: var(--primary); }
 .korpa-link {
   position: relative; color: var(--text); text-decoration: none; font-size: 0.9rem;
   display: inline-flex; align-items: center; gap: 0.3rem;

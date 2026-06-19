@@ -17,6 +17,26 @@ export const routes: Routes = [
     loadComponent: () => import('./features/korpa/korpa').then(m => m.KorpaStranica)
   },
   {
+    path: 'placanje',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/placanje/placanje').then(m => m.Placanje)
+  },
+  {
+    path: 'placanje/uspeh',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/placanje/uspeh/uspeh').then(m => m.PlacanjeUspeh)
+  },
+  {
+    path: 'placanje/otkazano',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/placanje/otkazano/otkazano').then(m => m.PlacanjeOtkazano)
+  },
+  {
+    path: 'porudzbine',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/porudzbine/moje-porudzbine').then(m => m.MojePorudzbine)
+  },
+  {
     path: 'prijava',
     loadComponent: () => import('./features/auth/prijava/prijava').then(m => m.Prijava)
   },
