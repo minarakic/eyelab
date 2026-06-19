@@ -1,0 +1,10 @@
+.auth-stranica {
+  display: flex; justify-content: center; padding: 3rem 1rem;
+}
+.auth-kartica {
+  width: 100%; max-width: 420px; padding: 2rem;
+}
+.auth-kartica h1 { margin-bottom: 0.2rem; }
+.auth-kartica form { margin-top: 1.2rem; }
+.auth-kartica .btn { width: 100%; }
+.prebaci { text-align: center; margin-top: 1.2rem; margin-bottom: 0; }

@@ -1,0 +1,64 @@
+<div class="auth-stranica">
+  <div class="auth-kartica card">
+    <h1>Registracija</h1>
+    <p class="muted">Kreirajte nalog i započnite kupovinu.</p>
+
+    @if (greska()) {
+      <div class="alert alert-error">{{ greska() }}</div>
+    }
+
+    <form [formGroup]="forma" (ngSubmit)="posalji()">
+      <div class="red">
+        <div class="form-group">
+          <label>Ime</label>
+          <input type="text" formControlName="ime" />
+          @if (forma.controls.ime.touched && forma.controls.ime.invalid) {
+            <div class="field-error">Ime je obavezno.</div>
+          }
+        </div>
+        <div class="form-group">
+          <label>Prezime</label>
+          <input type="text" formControlName="prezime" />
+          @if (forma.controls.prezime.touched && forma.controls.prezime.invalid) {
+            <div class="field-error">Prezime je obavezno.</div>
+          }
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" formControlName="email" placeholder="vasa@adresa.rs" />
+        @if (forma.controls.email.touched && forma.controls.email.invalid) {
+          <div class="field-error">Unesite ispravan email.</div>
+        }
+      </div>
+
+      <div class="form-group">
+        <label>Lozinka</label>
+        <input type="password" formControlName="lozinka" placeholder="Najmanje 6 karaktera" />
+        @if (forma.controls.lozinka.touched && forma.controls.lozinka.invalid) {
+          <div class="field-error">Lozinka mora imati najmanje 6 karaktera.</div>
+        }
+      </div>
+
+      <div class="red">
+        <div class="form-group">
+          <label>Telefon <span class="muted">(opciono)</span></label>
+          <input type="tel" formControlName="telefon" />
+        </div>
+        <div class="form-group">
+          <label>Adresa <span class="muted">(opciono)</span></label>
+          <input type="text" formControlName="adresa" />
+        </div>
+      </div>
+
+      <button type="submit" class="btn" [disabled]="slanje()">
+        {{ slanje() ? 'Kreiranje naloga...' : 'Registruj se' }}
+      </button>
+    </form>
+
+    <p class="prebaci muted">
+      Već imate nalog? <a routerLink="/prijava">Prijavite se</a>
+    </p>
+  </div>
+</div>

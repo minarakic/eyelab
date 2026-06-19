@@ -5,9 +5,18 @@
     </a>
     <div class="nav-links">
       <a routerLink="/katalog" routerLinkActive="active">Katalog</a>
+      @if (auth.jeAdmin()) {
+        <a routerLink="/admin" routerLinkActive="active">Admin</a>
+      }
     </div>
     <div class="nav-actions">
-      <a routerLink="/prijava" class="btn btn-outline btn-sm">Prijava</a>
+      @if (auth.jePrijavljen()) {
+        <span class="pozdrav">Zdravo, {{ auth.trenutniKorisnik()!.ime }}</span>
+        <button class="btn btn-ghost btn-sm" (click)="auth.odjava()">Odjava</button>
+      } @else {
+        <a routerLink="/prijava" class="btn btn-ghost btn-sm">Prijava</a>
+        <a routerLink="/registracija" class="btn btn-outline btn-sm">Registracija</a>
+      }
     </div>
   </div>
 </nav>
