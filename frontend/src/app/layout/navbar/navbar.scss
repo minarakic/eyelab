@@ -18,4 +18,14 @@
   border-bottom: 2px solid transparent;
 }
 .nav-links a.active { color: var(--primary); border-bottom-color: var(--primary); }
-.nav-actions { display: flex; align-items: center; gap: 0.6rem; }
+.nav-actions { display: flex; align-items: center; gap: 0.8rem; }
+.pozdrav { font-size: 0.9rem; color: var(--muted); }
+.korpa-link {
+  position: relative; color: var(--text); text-decoration: none; font-size: 0.9rem;
+  display: inline-flex; align-items: center; gap: 0.3rem;
+}
+.korpa-link.active { color: var(--primary); }
+.korpa-broj {
+  background: var(--accent); color: #fff; border-radius: 999px;
+  font-size: 0.7rem; font-weight: 700; padding: 0.05rem 0.4rem; min-width: 18px; text-align: center;
+}

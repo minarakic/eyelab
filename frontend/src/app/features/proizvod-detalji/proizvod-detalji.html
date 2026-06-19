@@ -1,0 +1,41 @@
+<div class="container">
+  @if (ucitavanje()) {
+    <p class="muted text-center">Učitavanje...</p>
+  } @else if (proizvod(); as p) {
+    <a routerLink="/katalog" class="nazad">‹ Nazad na katalog</a>
+    <div class="detalji card">
+      <div class="slika">
+        @if (p.urlSlike) {
+          <img [src]="p.urlSlike" [alt]="p.naziv" />
+        } @else {
+          <span class="placeholder">◉</span>
+        }
+      </div>
+      <div class="info">
+        <span class="badge">{{ p.kategorijaNaziv }}</span>
+        <h1>{{ p.naziv }}</h1>
+        <div class="cena">{{ p.cena | number:'1.0-2' }} RSD</div>
+        @if (p.opis) { <p class="opis">{{ p.opis }}</p> }
+
+        @if (p.dostupan && p.kolicinaNaStanju > 0) {
+          <p class="stanje na-stanju">Na stanju: {{ p.kolicinaNaStanju }} kom</p>
+
+          @if (poruka(); as m) {
+            <div class="alert" [class.alert-success]="m.tip === 'uspeh'" [class.alert-error]="m.tip === 'greska'">
+              {{ m.tekst }}
+            </div>
+          }
+
+          <div class="kupovina">
+            <input type="number" [(ngModel)]="kolicina" min="1" [max]="p.kolicinaNaStanju" />
+            <button class="btn" (click)="dodajUKorpu()">Dodaj u korpu</button>
+          </div>
+        } @else {
+          <p class="stanje rasprodato">Trenutno nedostupno</p>
+        }
+      </div>
+    </div>
+  } @else {
+    <div class="alert alert-error">Proizvod nije pronađen.</div>
+  }
+</div>

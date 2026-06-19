@@ -33,6 +33,12 @@
     </div>
   </div>
 
+  @if (poruka(); as m) {
+    <div class="alert" [class.alert-success]="m.tip === 'uspeh'" [class.alert-error]="m.tip === 'greska'">
+      {{ m.tekst }}
+    </div>
+  }
+
   @if (ucitavanje()) {
     <p class="muted text-center">Učitavanje...</p>
   } @else if (rezultat(); as r) {
@@ -61,6 +67,11 @@
                 } @else {
                   <span class="stanje rasprodato">Nedostupno</span>
                 }
+              </div>
+              <div class="akcije">
+                <a class="btn btn-sm btn-outline" [routerLink]="['/proizvodi', p.id]">Detalji</a>
+                <button class="btn btn-sm" (click)="dodajUKorpu(p)"
+                        [disabled]="!p.dostupan || p.kolicinaNaStanju === 0">Dodaj u korpu</button>
               </div>
             </div>
           </div>

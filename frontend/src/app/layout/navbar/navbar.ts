@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
+import { KorpaService } from '../../core/services/korpa.service';
 
 @Component({
   selector: 'app-navbar',
@@ -10,4 +11,5 @@ import { AuthService } from '../../core/services/auth.service';
 })
 export class Navbar {
   protected auth = inject(AuthService);
+  protected korpa = inject(KorpaService);
 }

@@ -31,6 +31,8 @@
 .proizvod .stanje { font-size: 0.78rem; }
 .proizvod .na-stanju { color: var(--success); }
 .proizvod .rasprodato { color: var(--danger); }
+.proizvod .akcije { display: flex; gap: 0.5rem; margin-top: 0.6rem; }
+.proizvod .akcije .btn { flex: 1; }
 
 .paginacija {
   display: flex; gap: 0.4rem; justify-content: center; margin-top: 2rem; flex-wrap: wrap;

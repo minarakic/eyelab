@@ -1,10 +1,20 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './core/guards/auth-guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'katalog', pathMatch: 'full' },
   {
     path: 'katalog',
     loadComponent: () => import('./features/katalog/katalog').then(m => m.Katalog)
+  },
+  {
+    path: 'proizvodi/:id',
+    loadComponent: () => import('./features/proizvod-detalji/proizvod-detalji').then(m => m.ProizvodDetalji)
+  },
+  {
+    path: 'korpa',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/korpa/korpa').then(m => m.KorpaStranica)
   },
   {
     path: 'prijava',

@@ -11,6 +11,12 @@
     </div>
     <div class="nav-actions">
       @if (auth.jePrijavljen()) {
+        <a routerLink="/korpa" routerLinkActive="active" class="korpa-link">
+          🛒 Korpa
+          @if (korpa.brojStavki() > 0) {
+            <span class="korpa-broj">{{ korpa.brojStavki() }}</span>
+          }
+        </a>
         <span class="pozdrav">Zdravo, {{ auth.trenutniKorisnik()!.ime }}</span>
         <button class="btn btn-ghost btn-sm" (click)="auth.odjava()">Odjava</button>
       } @else {

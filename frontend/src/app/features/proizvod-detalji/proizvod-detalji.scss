@@ -1,0 +1,23 @@
+.nazad { display: inline-block; margin-bottom: 1rem; }
+.detalji {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; padding: 1.5rem; overflow: hidden;
+}
+.detalji .slika {
+  background: #eef2f7; border-radius: var(--radius); min-height: 300px;
+  display: flex; align-items: center; justify-content: center;
+}
+.detalji .slika img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius); }
+.detalji .slika .placeholder { font-size: 5rem; color: #c2cede; }
+.detalji .info { display: flex; flex-direction: column; gap: 0.7rem; }
+.detalji h1 { margin: 0.3rem 0; }
+.detalji .cena { font-size: 1.6rem; font-weight: 700; color: var(--primary); }
+.detalji .opis { color: var(--text); }
+.stanje { font-size: 0.9rem; font-weight: 500; }
+.na-stanju { color: var(--success); }
+.rasprodato { color: var(--danger); }
+.kupovina { display: flex; gap: 0.7rem; align-items: center; margin-top: 0.5rem; }
+.kupovina input { width: 90px; }
+
+@media (max-width: 700px) {
+  .detalji { grid-template-columns: 1fr; }
+}
