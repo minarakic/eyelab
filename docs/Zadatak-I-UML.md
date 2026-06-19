@@ -87,8 +87,8 @@ projektnom specifikacijom.
 > Izvor (editabilan): [`diagrams/class-diagram.puml`](diagrams/class-diagram.puml) · vektorska verzija: [`diagrams/class-diagram.svg`](diagrams/class-diagram.svg)
 
 Dijagram predstavlja statičku strukturu sistema – domenski model koji se preslikava u bazu
-podataka (code first, Entity Framework Core). Sistem je modelovan kroz 8 međusobno povezanih
-klasa, uz `Administrator` kao specijalizaciju klase `Korisnik`.
+podataka (code first, Entity Framework Core). Sistem je modelovan kroz **7 tabela** (klasa) iz
+projektne specifikacije, uz `Administrator` kao specijalizaciju klase `Korisnik`.
 
 ### 2.1. Opis klasa
 
@@ -98,8 +98,7 @@ klasa, uz `Administrator` kao specijalizaciju klase `Korisnik`.
 | **Administrator** | Specijalizacija klase `Korisnik` sa ulogom `ADMIN` (RBAC autorizacija). |
 | **Kategorija** | Vrsta naočara (sunčane, dioptrijske, sportske…). |
 | **Proizvod** | Artikal u prodaji (cena, stanje na lageru, dostupnost, kategorija, slika). |
-| **Korpa** | Privremena korpa korisnika (jedna aktivna po korisniku). |
-| **StavkaKorpe** | Asocijativna klasa između `Korpa` i `Proizvod`, nosi količinu. |
+| **Korpa** | Stavke korpe korisnika – svaki red povezuje korisnika i proizvod sa količinom. |
 | **Porudzbina** | Kreirana narudžbina (status, ukupna cena, adresa). Metoda `izracunajUkupno()` računa zbir stavki. |
 | **StavkaPorudzbine** | Asocijativna klasa između `Porudzbina` i `Proizvod`; čuva jediničnu cenu u trenutku kupovine. |
 | **Transakcija** | Podaci o plaćanju (Stripe identifikator, iznos, valuta, status, potvrda webhook-a). |
@@ -109,19 +108,18 @@ klasa, uz `Administrator` kao specijalizaciju klase `Korisnik`.
 | Relacija | Kardinalnost | Tip | Opis |
 |----------|--------------|-----|------|
 | Korisnik ← Administrator | – | **generalizacija** | Administrator je specijalizacija korisnika (nasleđuje sve atribute). |
-| Korisnik – Korpa | 1 → 1 | asocijacija | Svaki korisnik ima jednu korpu. |
+| Korisnik – Korpa | 1 → 0..* | asocijacija | Korisnik može imati više stavki u korpi. |
+| Proizvod – Korpa | 1 → 0..* | asocijacija | Jedan proizvod se može naći u korpama više korisnika. |
 | Korisnik – Porudzbina | 1 → 0..* | asocijacija | Korisnik može imati više porudžbina (ili nijednu). |
 | Kategorija – Proizvod | 1 → 0..* | asocijacija | Kategorija sadrži više proizvoda; proizvod pripada jednoj kategoriji. |
-| Korpa – StavkaKorpe | 1 → 0..* | asocijacija | Korpa sadrži više stavki. |
-| StavkaKorpe – Proizvod | 0..* → 1 | asocijacija | Stavka korpe se odnosi na tačno jedan proizvod. |
 | Porudzbina – StavkaPorudzbine | 1 → 1..* | asocijacija | Porudžbina sadrži jednu ili više stavki. |
 | StavkaPorudzbine – Proizvod | 0..* → 1 | asocijacija | Stavka porudžbine se odnosi na tačno jedan proizvod. |
 | Porudzbina – Transakcija | 1 → 1 | asocijacija | Svaka porudžbina ima jednu pridruženu transakciju. |
 
-**Asocijativne klase.** `StavkaKorpe` i `StavkaPorudzbine` razrešavaju veze tipa *više-prema-više*
-između korpe/porudžbine i proizvoda, jer nose dodatni atribut **količinu** (a stavka porudžbine i
-**jediničnu cenu**, koja se „zamrzava“ u trenutku poručivanja kako kasnija promena cene proizvoda
-ne bi uticala na već realizovane porudžbine).
+**Asocijativne veze.** Tabela `Korpa` razrešava vezu *više-prema-više* između korisnika i
+proizvoda (svaki red nosi **količinu**). Slično, `StavkaPorudzbine` povezuje porudžbinu i proizvod
+i dodatno čuva **jediničnu cenu**, koja se „zamrzava“ u trenutku poručivanja kako kasnija promena
+cene proizvoda ne bi uticala na već realizovane porudžbine.
 
 **Veza sa biznis logikom.** Atribut `Proizvod.kolicina_na_stanju` je nosilac poslovnih pravila iz
 specifikacije: provera pri dodavanju u korpu / poručivanju i umanjivanje nakon uspešne porudžbine.

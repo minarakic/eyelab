@@ -51,15 +51,9 @@ class Proizvod {
 class Korpa {
   - id: int
   - korisnik: Korisnik
-  - datum_kreiranja: datetime
-  - datum_izmene: datetime
-}
-
-class StavkaKorpe {
-  - id: int
-  - korpa: Korpa
   - proizvod: Proizvod
   - kolicina: int
+  - datum_dodavanja: datetime
 }
 
 class Porudzbina {
@@ -95,11 +89,10 @@ class Transakcija {
 ' ------------------ Relacije ------------------
 Korisnik <|-- Administrator
 
-Korisnik "1" -- "1" Korpa
+Korisnik "1" -- "0..*" Korpa
 Korisnik "1" -- "0..*" Porudzbina
 
-Korpa "1" -- "0..*" StavkaKorpe
-StavkaKorpe "0..*" -- "1" Proizvod
+Proizvod "1" -- "0..*" Korpa
 
 Kategorija "1" -- "0..*" Proizvod
 
