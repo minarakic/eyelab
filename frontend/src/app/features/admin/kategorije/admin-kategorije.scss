@@ -1,0 +1,4 @@
+.admin-grid { display: grid; grid-template-columns: 320px 1fr; gap: 1.5rem; align-items: start; }
+.forma { padding: 1.2rem; }
+.forma .dugmad { display: flex; gap: 0.5rem; }
+@media (max-width: 800px) { .admin-grid { grid-template-columns: 1fr; } }

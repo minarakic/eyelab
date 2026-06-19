@@ -1,0 +1,8 @@
+.admin-grid { display: grid; grid-template-columns: 340px 1fr; gap: 1.5rem; align-items: start; }
+.forma { padding: 1.2rem; }
+.forma .red { display: flex; gap: 0.8rem; }
+.forma .red .form-group { flex: 1; }
+.forma .checkbox label { display: flex; align-items: center; gap: 0.5rem; font-weight: 400; }
+.forma .checkbox input { width: auto; }
+.forma .dugmad { display: flex; gap: 0.5rem; }
+@media (max-width: 900px) { .admin-grid { grid-template-columns: 1fr; } }

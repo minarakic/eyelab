@@ -79,3 +79,14 @@ input:focus, select:focus, textarea:focus { outline: 2px solid rgba(43, 93, 171,
 
 .muted { color: var(--muted); }
 .text-center { text-align: center; }
+
+/* Tabele */
+.tabela { width: 100%; border-collapse: collapse; background: var(--surface); }
+.tabela th, .tabela td {
+  text-align: left; padding: 0.65rem 0.8rem; border-bottom: 1px solid var(--border);
+  font-size: 0.9rem; vertical-align: middle;
+}
+.tabela th { background: #f0f3f8; font-weight: 600; color: var(--muted); }
+.tabela tr:hover td { background: #fafbfd; }
+.tabela .akcije { display: flex; gap: 0.4rem; }
+.tabela-okvir { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }

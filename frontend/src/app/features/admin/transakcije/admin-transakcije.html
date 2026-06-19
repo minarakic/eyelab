@@ -1,0 +1,39 @@
+@if (ucitavanje()) {
+  <p class="muted text-center">Učitavanje...</p>
+} @else if (transakcije().length === 0) {
+  <div class="alert alert-info">Još uvek nema transakcija. Pojaviće se nakon uspešnih uplata.</div>
+} @else {
+  <div class="tabela-okvir">
+    <table class="tabela">
+      <thead>
+        <tr>
+          <th>#</th><th>Datum</th><th>Kupac</th><th>Proizvodi (kol. × cena)</th>
+          <th>Iznos</th><th>Status</th><th>Webhook</th><th>Stripe ID</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (t of transakcije(); track t.id) {
+          <tr>
+            <td>{{ t.id }}</td>
+            <td>{{ t.datumPlacanja | date:'dd.MM.yyyy. HH:mm' }}</td>
+            <td>
+              <div>{{ t.kupacImePrezime }}</div>
+              <div class="muted sitno">{{ t.korisnikEmail }}</div>
+            </td>
+            <td>
+              @for (s of t.stavke; track s.proizvodId) {
+                <div class="stavka-red">
+                  {{ s.nazivProizvoda }} — {{ s.kolicina }} × {{ s.jedinicnaCena | number:'1.0-2' }}
+                </div>
+              }
+            </td>
+            <td>{{ t.iznos | number:'1.0-2' }} {{ t.valuta }}</td>
+            <td><span class="badge status" [attr.data-status]="t.status">{{ t.status }}</span></td>
+            <td>{{ t.webhookVerifikovan ? '✓' : '—' }}</td>
+            <td class="muted sitno">{{ t.stripePaymentId }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

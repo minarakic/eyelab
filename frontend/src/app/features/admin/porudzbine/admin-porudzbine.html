@@ -1,0 +1,39 @@
+@if (greska()) { <div class="alert alert-error">{{ greska() }}</div> }
+
+<div class="filter">
+  <label>Filter po statusu:</label>
+  <select [(ngModel)]="filterStatus" (ngModelChange)="ucitaj()">
+    <option value="">Sve</option>
+    @for (s of statusi; track s) { <option [value]="s">{{ s }}</option> }
+  </select>
+</div>
+
+<div class="tabela-okvir">
+  <table class="tabela">
+    <thead>
+      <tr><th>#</th><th>Datum</th><th>Kupac</th><th>Stavke</th><th>Ukupno</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      @for (p of porudzbine(); track p.id) {
+        <tr>
+          <td>{{ p.id }}</td>
+          <td>{{ p.datumKreiranja | date:'dd.MM.yyyy. HH:mm' }}</td>
+          <td>{{ p.korisnikEmail }}</td>
+          <td>
+            @for (s of p.stavke; track s.proizvodId) {
+              <div class="stavka-red">{{ s.nazivProizvoda }} × {{ s.kolicina }}</div>
+            }
+          </td>
+          <td>{{ p.ukupnaCena | number:'1.0-2' }} RSD</td>
+          <td>
+            <select [ngModel]="p.status" (ngModelChange)="promeniStatus(p, $event)">
+              @for (s of statusi; track s) { <option [value]="s">{{ s }}</option> }
+            </select>
+          </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="6" class="muted text-center">Nema porudžbina.</td></tr>
+      }
+    </tbody>
+  </table>
+</div>

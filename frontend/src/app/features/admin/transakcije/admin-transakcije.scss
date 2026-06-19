@@ -1,0 +1,5 @@
+.stavka-red { font-size: 0.85rem; }
+.sitno { font-size: 0.78rem; }
+.status[data-status="USPESNA"] { background: #e8f6ee; color: var(--success); }
+.status[data-status="NA_CEKANJU"] { background: #fff4e0; color: #b3760b; }
+.status[data-status="NEUSPESNA"] { background: #fdecec; color: var(--danger); }

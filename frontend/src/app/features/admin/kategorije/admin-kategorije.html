@@ -1,0 +1,46 @@
+@if (greska()) { <div class="alert alert-error">{{ greska() }}</div> }
+
+<div class="admin-grid">
+  <div class="forma card">
+    <h3>{{ uredjivanjeId ? 'Izmena kategorije' : 'Nova kategorija' }}</h3>
+    <div class="form-group">
+      <label>Naziv</label>
+      <input type="text" [(ngModel)]="model.naziv" />
+    </div>
+    <div class="form-group">
+      <label>Opis</label>
+      <textarea [(ngModel)]="model.opis" rows="2"></textarea>
+    </div>
+    <div class="form-group">
+      <label>URL slike</label>
+      <input type="text" [(ngModel)]="model.urlSlike" />
+    </div>
+    <div class="dugmad">
+      <button class="btn" (click)="sacuvaj()">{{ uredjivanjeId ? 'Sačuvaj' : 'Dodaj' }}</button>
+      @if (uredjivanjeId) { <button class="btn btn-ghost" (click)="novi()">Otkaži</button> }
+    </div>
+  </div>
+
+  <div class="tabela-okvir">
+    <table class="tabela">
+      <thead>
+        <tr><th>Naziv</th><th>Opis</th><th>Proizvoda</th><th></th></tr>
+      </thead>
+      <tbody>
+        @for (k of kategorije(); track k.id) {
+          <tr>
+            <td>{{ k.naziv }}</td>
+            <td class="muted">{{ k.opis }}</td>
+            <td>{{ k.brojProizvoda }}</td>
+            <td>
+              <div class="akcije">
+                <button class="btn btn-sm btn-outline" (click)="uredi(k)">Izmeni</button>
+                <button class="btn btn-sm btn-danger" (click)="obrisi(k)">Obriši</button>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
