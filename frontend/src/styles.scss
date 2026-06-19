@@ -1,0 +1,81 @@
+/* ===== EONIS – globalni stilovi ===== */
+:root {
+  --primary: #2b5dab;
+  --primary-dark: #1f4683;
+  --accent: #f0a500;
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --text: #1f2733;
+  --muted: #6b7280;
+  --border: #e2e8f0;
+  --danger: #d64545;
+  --success: #2e9e5b;
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; margin: 0; }
+
+body {
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+h1, h2, h3 { margin: 0 0 0.6rem; font-weight: 600; }
+
+.container { max-width: 1140px; margin: 0 auto; padding: 1.5rem 1rem; }
+
+/* Dugmad */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+  padding: 0.55rem 1rem; border: 1px solid transparent; border-radius: var(--radius);
+  font-size: 0.95rem; font-weight: 500; cursor: pointer; transition: background 0.15s, opacity 0.15s;
+  background: var(--primary); color: #fff;
+}
+.btn:hover { background: var(--primary-dark); text-decoration: none; }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn-outline { background: transparent; color: var(--primary); border-color: var(--primary); }
+.btn-outline:hover { background: rgba(43, 93, 171, 0.08); }
+.btn-ghost { background: transparent; color: var(--text); }
+.btn-ghost:hover { background: rgba(0, 0, 0, 0.05); }
+.btn-danger { background: var(--danger); }
+.btn-danger:hover { background: #b53a3a; }
+.btn-sm { padding: 0.35rem 0.7rem; font-size: 0.85rem; }
+
+/* Forme */
+.form-group { margin-bottom: 1rem; }
+label { display: block; margin-bottom: 0.3rem; font-size: 0.9rem; font-weight: 500; }
+input, select, textarea {
+  width: 100%; padding: 0.55rem 0.7rem; border: 1px solid var(--border);
+  border-radius: var(--radius); font-size: 0.95rem; background: #fff; color: var(--text);
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid rgba(43, 93, 171, 0.3); border-color: var(--primary); }
+.field-error { color: var(--danger); font-size: 0.8rem; margin-top: 0.25rem; }
+
+/* Kartice */
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+}
+
+/* Poruke */
+.alert { padding: 0.7rem 1rem; border-radius: var(--radius); margin-bottom: 1rem; font-size: 0.9rem; }
+.alert-error { background: #fdecec; color: var(--danger); border: 1px solid #f5c2c2; }
+.alert-success { background: #e8f6ee; color: var(--success); border: 1px solid #b7e2c7; }
+.alert-info { background: #eaf1fb; color: var(--primary-dark); border: 1px solid #c4d8f3; }
+
+/* Bedž statusa */
+.badge {
+  display: inline-block; padding: 0.2rem 0.55rem; border-radius: 999px;
+  font-size: 0.75rem; font-weight: 600; background: #eef2f7; color: var(--muted);
+}
+
+.muted { color: var(--muted); }
+.text-center { text-align: center; }

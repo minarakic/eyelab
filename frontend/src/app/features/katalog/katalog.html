@@ -1,0 +1,85 @@
+<div class="container">
+  <h1>Katalog naočara</h1>
+
+  <!-- Traka sa filterima -->
+  <div class="filteri card">
+    <div class="filter-polje pretraga">
+      <label>Pretraga</label>
+      <input type="text" [(ngModel)]="pojam" (keyup.enter)="primeniFiltere()"
+             placeholder="Naziv ili opis..." />
+    </div>
+    <div class="filter-polje">
+      <label>Kategorija</label>
+      <select [(ngModel)]="kategorijaId">
+        <option [ngValue]="null">Sve kategorije</option>
+        @for (k of kategorije(); track k.id) {
+          <option [ngValue]="k.id">{{ k.naziv }}</option>
+        }
+      </select>
+    </div>
+    <div class="filter-polje">
+      <label>Sortiranje</label>
+      <select [(ngModel)]="sort">
+        <option value="naziv:false">Naziv (A-Š)</option>
+        <option value="naziv:true">Naziv (Š-A)</option>
+        <option value="cena:false">Cena (rastuće)</option>
+        <option value="cena:true">Cena (opadajuće)</option>
+        <option value="datum:true">Najnovije</option>
+      </select>
+    </div>
+    <div class="filter-akcije">
+      <button class="btn" (click)="primeniFiltere()">Primeni</button>
+      <button class="btn btn-ghost" (click)="resetuj()">Resetuj</button>
+    </div>
+  </div>
+
+  @if (ucitavanje()) {
+    <p class="muted text-center">Učitavanje...</p>
+  } @else if (rezultat(); as r) {
+    @if (r.stavke.length === 0) {
+      <div class="alert alert-info">Nema proizvoda za zadate kriterijume.</div>
+    } @else {
+      <p class="muted">Pronađeno: {{ r.ukupnoStavki }} proizvoda</p>
+      <div class="grid">
+        @for (p of r.stavke; track p.id) {
+          <div class="proizvod card">
+            <div class="slika">
+              @if (p.urlSlike) {
+                <img [src]="p.urlSlike" [alt]="p.naziv" />
+              } @else {
+                <span class="placeholder">◉</span>
+              }
+            </div>
+            <div class="info">
+              <span class="badge">{{ p.kategorijaNaziv }}</span>
+              <h3>{{ p.naziv }}</h3>
+              @if (p.opis) { <p class="opis muted">{{ p.opis }}</p> }
+              <div class="dno">
+                <span class="cena">{{ p.cena | number:'1.0-2' }} RSD</span>
+                @if (p.dostupan && p.kolicinaNaStanju > 0) {
+                  <span class="stanje na-stanju">Na stanju: {{ p.kolicinaNaStanju }}</span>
+                } @else {
+                  <span class="stanje rasprodato">Nedostupno</span>
+                }
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Paginacija -->
+      @if (r.ukupnoStrana > 1) {
+        <div class="paginacija">
+          <button class="btn btn-sm btn-outline" [disabled]="r.strana === 1"
+                  (click)="idiNaStranu(r.strana - 1)">‹ Prethodna</button>
+          @for (s of straneArray; track s) {
+            <button class="btn btn-sm" [class.btn-outline]="s !== r.strana"
+                    (click)="idiNaStranu(s)">{{ s }}</button>
+          }
+          <button class="btn btn-sm btn-outline" [disabled]="r.strana === r.ukupnoStrana"
+                  (click)="idiNaStranu(r.strana + 1)">Sledeća ›</button>
+        </div>
+      }
+    }
+  }
+</div>

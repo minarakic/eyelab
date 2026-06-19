@@ -1,0 +1,21 @@
+.navbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 100;
+}
+.navbar-inner {
+  max-width: 1140px; margin: 0 auto; padding: 0.7rem 1rem;
+  display: flex; align-items: center; gap: 1.5rem;
+}
+.brand {
+  font-size: 1.3rem; font-weight: 700; color: var(--primary); text-decoration: none;
+  display: flex; align-items: center; gap: 0.4rem;
+}
+.brand-mark { color: var(--accent); }
+.nav-links { display: flex; gap: 1rem; flex: 1; }
+.nav-links a {
+  color: var(--text); text-decoration: none; padding: 0.3rem 0.2rem;
+  border-bottom: 2px solid transparent;
+}
+.nav-links a.active { color: var(--primary); border-bottom-color: var(--primary); }
+.nav-actions { display: flex; align-items: center; gap: 0.6rem; }

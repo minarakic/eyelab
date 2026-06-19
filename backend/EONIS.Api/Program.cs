@@ -85,8 +85,11 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
-
-app.UseHttpsRedirection();
+else
+{
+    // HTTPS redirekcija samo van razvoja (da Angular dev server može da zove http API bez problema)
+    app.UseHttpsRedirection();
+}
 
 app.UseCors(CorsPolicy);
 app.UseAuthentication();

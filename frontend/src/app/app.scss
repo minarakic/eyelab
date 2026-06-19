@@ -1,0 +1,10 @@
+:host { display: flex; flex-direction: column; min-height: 100vh; }
+main { flex: 1; }
+.app-footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.85rem;
+}

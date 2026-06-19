@@ -1,0 +1,37 @@
+.filteri {
+  display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end;
+  padding: 1rem; margin-bottom: 1.5rem;
+}
+.filter-polje { display: flex; flex-direction: column; min-width: 160px; }
+.filter-polje.pretraga { flex: 1; min-width: 220px; }
+.filter-polje label { margin-bottom: 0.3rem; }
+.filter-akcije { display: flex; gap: 0.5rem; }
+
+.grid {
+  display: grid; gap: 1.2rem;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+}
+.proizvod { overflow: hidden; display: flex; flex-direction: column; }
+.proizvod .slika {
+  height: 160px; background: #eef2f7; display: flex; align-items: center; justify-content: center;
+}
+.proizvod .slika img { width: 100%; height: 100%; object-fit: cover; }
+.proizvod .slika .placeholder { font-size: 3rem; color: #c2cede; }
+.proizvod .info { padding: 1rem; display: flex; flex-direction: column; gap: 0.4rem; flex: 1; }
+.proizvod h3 { font-size: 1.05rem; margin: 0.2rem 0; }
+.proizvod .opis {
+  font-size: 0.85rem; margin: 0;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.proizvod .dno {
+  margin-top: auto; display: flex; justify-content: space-between; align-items: center;
+  padding-top: 0.5rem;
+}
+.proizvod .cena { font-weight: 700; color: var(--primary); font-size: 1.05rem; }
+.proizvod .stanje { font-size: 0.78rem; }
+.proizvod .na-stanju { color: var(--success); }
+.proizvod .rasprodato { color: var(--danger); }
+
+.paginacija {
+  display: flex; gap: 0.4rem; justify-content: center; margin-top: 2rem; flex-wrap: wrap;
+}
