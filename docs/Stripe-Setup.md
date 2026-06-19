@@ -6,6 +6,28 @@ i beleži transakciju vidljivu administratoru.
 
 Da bi plaćanje radilo, potrebno je da napraviš **besplatan Stripe nalog** i uneseš ključeve.
 
+---
+
+## ⚡ Trenutno stanje (već podešeno)
+
+- **Secret key** i **Webhook secret** su već uneti u
+  `backend/EONIS.Api/appsettings.Development.json` (taj fajl je u `.gitignore` – ne ide u repo).
+- **Stripe CLI** je već preuzet u `.tools/stripe.exe`.
+- Da pokreneš webhook lokalno, dovoljna je jedna komanda (PowerShell, iz korena projekta):
+
+  ```powershell
+  .\.tools\stripe.exe listen --forward-to http://localhost:5036/api/placanje/webhook
+  ```
+
+  > Prvi put će tražiti `stripe login` (otvara pregledač i potvrdiš). Alternativno, dodaj
+  > `--api-key sk_test_...` da preskočiš login.
+
+- Test kartica: `4242 4242 4242 4242`, datum u budućnosti, bilo koji CVC.
+
+Ostatak ovog dokumenta objašnjava ceo proces (za referencu / dokumentaciju).
+
+---
+
 ## 1. Napravi Stripe nalog i pronađi ključeve
 
 1. Registruj se na [https://dashboard.stripe.com/register](https://dashboard.stripe.com/register).

@@ -119,7 +119,8 @@ public class PlacanjeController : ControllerBase
         try
         {
             stripeEvent = EventUtility.ConstructEvent(
-                json, Request.Headers["Stripe-Signature"], webhookSecret);
+                json, Request.Headers["Stripe-Signature"], webhookSecret,
+                throwOnApiVersionMismatch: false);
         }
         catch (Exception ex)
         {
