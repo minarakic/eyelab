@@ -1,0 +1,135 @@
+@startuml class-diagram
+' ============================================================
+'  EONIS – Dijagram klasa (Class Diagram)
+'  Domenski model (code first / EF Core)
+' ============================================================
+skinparam shadowing false
+skinparam linetype ortho
+skinparam class {
+  BackgroundColor #F5F8FF
+  BorderColor #2B5DAB
+  ArrowColor #2B5DAB
+}
+hide circle
+title Dijagram klasa – EONIS (domenski model)
+
+' ------------------ Enumeracije ------------------
+enum Uloga {
+  ADMIN
+  CUSTOMER
+}
+
+enum StatusPorudzbine {
+  KREIRANA
+  PLACENA
+  POSLATA
+  ISPORUCENA
+  OTKAZANA
+}
+
+enum StatusTransakcije {
+  NA_CEKANJU
+  USPESNA
+  NEUSPESNA
+}
+
+' ------------------ Entiteti ------------------
+class Korisnik {
+  +int Id
+  +string Ime
+  +string Prezime
+  +string Email
+  +string LozinkaHash
+  +string Telefon
+  +string Adresa
+  +Uloga Uloga
+  +DateTime DatumRegistracije
+}
+
+class Kategorija {
+  +int Id
+  +string Naziv
+  +string Opis
+}
+
+class Proizvod {
+  +int Id
+  +string Naziv
+  +string Opis
+  +decimal Cena
+  +int KolicinaNaStanju
+  +string UrlSlike
+  +int KategorijaId
+}
+
+class Korpa {
+  +int Id
+  +int KorisnikId
+  +DateTime DatumKreiranja
+}
+
+class StavkaKorpe {
+  +int Id
+  +int KorpaId
+  +int ProizvodId
+  +int Kolicina
+}
+
+class Porudzbina {
+  +int Id
+  +int KorisnikId
+  +DateTime Datum
+  +StatusPorudzbine Status
+  +decimal UkupnaCena
+  +string AdresaDostave
+}
+
+class StavkaPorudzbine {
+  +int Id
+  +int PorudzbinaId
+  +int ProizvodId
+  +int Kolicina
+  +decimal JedinicnaCena
+}
+
+class Transakcija {
+  +int Id
+  +int PorudzbinaId
+  +string StripePaymentIntentId
+  +decimal Iznos
+  +string Valuta
+  +StatusTransakcije Status
+  +DateTime Datum
+}
+
+' ------------------ Relacije ------------------
+Korisnik "1" -- "0..1" Korpa : poseduje >
+Korisnik "1" -- "0..*" Porudzbina : kreira >
+Korisnik "1" -- "1" Uloga : ima >
+
+Kategorija "1" -- "0..*" Proizvod : sadrži >
+
+Korpa "1" *-- "0..*" StavkaKorpe : sadrži >
+StavkaKorpe "0..*" -- "1" Proizvod : odnosi se na >
+
+Porudzbina "1" *-- "1..*" StavkaPorudzbine : sadrži >
+StavkaPorudzbine "0..*" -- "1" Proizvod : odnosi se na >
+
+Porudzbina "1" -- "1" Transakcija : ima >
+
+Porudzbina ..> StatusPorudzbine
+Transakcija ..> StatusTransakcije
+
+note bottom of StavkaKorpe
+  Asocijativna klasa
+  (Korpa ↔ Proizvod)
+end note
+
+note bottom of StavkaPorudzbine
+  Asocijativna klasa
+  (Porudžbina ↔ Proizvod);
+  JedinicnaCena se "zamrzava"
+  u trenutku poručivanja
+end note
+
+@enduml

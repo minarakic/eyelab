@@ -60,6 +60,11 @@ package-lock.json.bak
 # frontend/src/environments/environment.local.ts
 
 # ------------------------------------------------------------
+#  Alati / dokumentacija
+# ------------------------------------------------------------
+docs/plantuml.jar
+
+# ------------------------------------------------------------
 #  Claude Code – lokalna podešavanja
 # ------------------------------------------------------------
 .claude/settings.local.json
