@@ -12,11 +12,18 @@ public class Proizvod
     public string? UrlSlike { get; set; }
     public DateTime DatumKreiranja { get; set; } = DateTime.UtcNow;
 
+    // Atributi za filtriranje
+    public string? Brend { get; set; }
+    public string? OblikOkvira { get; set; }
+    public string? Boja { get; set; }
+    public string? VrstaStakla { get; set; }
+
     // Strani ključ ka kategoriji
     public int KategorijaId { get; set; }
     public Kategorija? Kategorija { get; set; }
 
     // Navigacione osobine
+    public ICollection<SlikaProizvoda> Slike { get; set; } = new List<SlikaProizvoda>();
     public ICollection<Korpa> StavkeKorpe { get; set; } = new List<Korpa>();
     public ICollection<StavkaPorudzbine> StavkePorudzbine { get; set; } = new List<StavkaPorudzbine>();
 }

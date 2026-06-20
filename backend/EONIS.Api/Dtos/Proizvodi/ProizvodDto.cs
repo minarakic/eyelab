@@ -15,6 +15,15 @@ public class ProizvodDto
     public DateTime DatumKreiranja { get; set; }
     public int KategorijaId { get; set; }
     public string? KategorijaNaziv { get; set; }
+
+    // Atributi za filtriranje
+    public string? Brend { get; set; }
+    public string? OblikOkvira { get; set; }
+    public string? Boja { get; set; }
+    public string? VrstaStakla { get; set; }
+
+    // Dodatne slike (galerija / 360°), uređene po redosledu
+    public List<string> Slike { get; set; } = new();
 }
 
 /// <summary>Podaci za kreiranje/izmenu proizvoda.</summary>
@@ -23,8 +32,8 @@ public class SacuvajProizvodDto
     [Required, MaxLength(200)]
     public string Naziv { get; set; } = string.Empty;
 
-    [MaxLength(2000)]
-    public string? Opis { get; set; }
+    [Required(ErrorMessage = "Opis je obavezan."), MaxLength(2000)]
+    public string Opis { get; set; } = string.Empty;
 
     [Range(0, double.MaxValue, ErrorMessage = "Cena ne može biti negativna.")]
     public decimal Cena { get; set; }
@@ -39,4 +48,12 @@ public class SacuvajProizvodDto
 
     [Required]
     public int KategorijaId { get; set; }
+
+    [MaxLength(100)] public string? Brend { get; set; }
+    [MaxLength(100)] public string? OblikOkvira { get; set; }
+    [MaxLength(60)] public string? Boja { get; set; }
+    [MaxLength(100)] public string? VrstaStakla { get; set; }
+
+    /// <summary>Lista URL-ova dodatnih slika (redosled = redosled u listi).</summary>
+    public List<string> SlikeUrls { get; set; } = new();
 }

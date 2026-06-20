@@ -43,6 +43,14 @@ public class ProizvodiController : ControllerBase
             upit = upit.Where(p => p.Cena <= max);
         if (filter.SamoDostupni == true)
             upit = upit.Where(p => p.Dostupan && p.KolicinaNaStanju > 0);
+        if (!string.IsNullOrWhiteSpace(filter.Brend))
+            upit = upit.Where(p => p.Brend == filter.Brend);
+        if (!string.IsNullOrWhiteSpace(filter.OblikOkvira))
+            upit = upit.Where(p => p.OblikOkvira == filter.OblikOkvira);
+        if (!string.IsNullOrWhiteSpace(filter.Boja))
+            upit = upit.Where(p => p.Boja == filter.Boja);
+        if (!string.IsNullOrWhiteSpace(filter.VrstaStakla))
+            upit = upit.Where(p => p.VrstaStakla == filter.VrstaStakla);
 
         // Sortiranje
         upit = (filter.SortBy?.ToLowerInvariant()) switch
@@ -67,7 +75,11 @@ public class ProizvodiController : ControllerBase
                 UrlSlike = p.UrlSlike,
                 DatumKreiranja = p.DatumKreiranja,
                 KategorijaId = p.KategorijaId,
-                KategorijaNaziv = p.Kategorija != null ? p.Kategorija.Naziv : null
+                KategorijaNaziv = p.Kategorija != null ? p.Kategorija.Naziv : null,
+                Brend = p.Brend,
+                OblikOkvira = p.OblikOkvira,
+                Boja = p.Boja,
+                VrstaStakla = p.VrstaStakla
             })
             .ToListAsync();
 
@@ -80,11 +92,27 @@ public class ProizvodiController : ControllerBase
         });
     }
 
-    /// <summary>Jedan proizvod po Id-u.</summary>
+    /// <summary>Dostupne vrednosti za filtere (brend, oblik okvira, boja, vrsta stakla).</summary>
+    [HttpGet("filteri")]
+    public async Task<ActionResult<object>> Filteri()
+    {
+        return Ok(new
+        {
+            brendovi = await DistinctVrednosti(p => p.Brend),
+            obliciOkvira = await DistinctVrednosti(p => p.OblikOkvira),
+            boje = await DistinctVrednosti(p => p.Boja),
+            vrsteStakla = await DistinctVrednosti(p => p.VrstaStakla)
+        });
+    }
+
+    /// <summary>Jedan proizvod po Id-u (sa slikama).</summary>
     [HttpGet("{id:int}")]
     public async Task<ActionResult<ProizvodDto>> Jedan(int id)
     {
-        var p = await _db.Proizvodi.Include(x => x.Kategorija).FirstOrDefaultAsync(x => x.Id == id)
+        var p = await _db.Proizvodi
+            .Include(x => x.Kategorija)
+            .Include(x => x.Slike)
+            .FirstOrDefaultAsync(x => x.Id == id)
             ?? throw new NotFoundException($"Proizvod sa Id={id} nije pronađen.");
         return Ok(MapToDto(p));
     }
@@ -99,12 +127,17 @@ public class ProizvodiController : ControllerBase
         var p = new Proizvod
         {
             Naziv = dto.Naziv.Trim(),
-            Opis = dto.Opis,
+            Opis = dto.Opis.Trim(),
             Cena = dto.Cena,
             KolicinaNaStanju = dto.KolicinaNaStanju,
             Dostupan = dto.Dostupan,
             UrlSlike = dto.UrlSlike,
-            KategorijaId = dto.KategorijaId
+            KategorijaId = dto.KategorijaId,
+            Brend = dto.Brend,
+            OblikOkvira = dto.OblikOkvira,
+            Boja = dto.Boja,
+            VrstaStakla = dto.VrstaStakla,
+            Slike = NapraviSlike(dto.SlikeUrls)
         };
         _db.Proizvodi.Add(p);
         await _db.SaveChangesAsync();
@@ -118,18 +151,27 @@ public class ProizvodiController : ControllerBase
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Izmeni(int id, SacuvajProizvodDto dto)
     {
-        var p = await _db.Proizvodi.FindAsync(id)
+        var p = await _db.Proizvodi.Include(x => x.Slike).FirstOrDefaultAsync(x => x.Id == id)
             ?? throw new NotFoundException($"Proizvod sa Id={id} nije pronađen.");
 
         await ProveriKategoriju(dto.KategorijaId);
 
         p.Naziv = dto.Naziv.Trim();
-        p.Opis = dto.Opis;
+        p.Opis = dto.Opis.Trim();
         p.Cena = dto.Cena;
         p.KolicinaNaStanju = dto.KolicinaNaStanju;
         p.Dostupan = dto.Dostupan;
         p.UrlSlike = dto.UrlSlike;
         p.KategorijaId = dto.KategorijaId;
+        p.Brend = dto.Brend;
+        p.OblikOkvira = dto.OblikOkvira;
+        p.Boja = dto.Boja;
+        p.VrstaStakla = dto.VrstaStakla;
+
+        // Sinhronizacija slika (obriši stare, dodaj nove po redosledu)
+        _db.SlikeProizvoda.RemoveRange(p.Slike);
+        p.Slike = NapraviSlike(dto.SlikeUrls);
+
         await _db.SaveChangesAsync();
         return NoContent();
     }
@@ -152,6 +194,26 @@ public class ProizvodiController : ControllerBase
         return NoContent();
     }
 
+    // --------- pomoćne metode ---------
+
+    private async Task<List<string>> DistinctVrednosti(System.Linq.Expressions.Expression<Func<Proizvod, string?>> izbor)
+    {
+        return await _db.Proizvodi.Select(izbor)
+            .Where(v => v != null && v != "")
+            .Distinct()
+            .OrderBy(v => v)
+            .Select(v => v!)
+            .ToListAsync();
+    }
+
+    private static List<SlikaProizvoda> NapraviSlike(List<string> urls)
+    {
+        return urls
+            .Where(u => !string.IsNullOrWhiteSpace(u))
+            .Select((u, i) => new SlikaProizvoda { Url = u.Trim(), Redosled = i })
+            .ToList();
+    }
+
     private async Task ProveriKategoriju(int kategorijaId)
     {
         if (!await _db.Kategorije.AnyAsync(k => k.Id == kategorijaId))
@@ -169,6 +231,11 @@ public class ProizvodiController : ControllerBase
         UrlSlike = p.UrlSlike,
         DatumKreiranja = p.DatumKreiranja,
         KategorijaId = p.KategorijaId,
-        KategorijaNaziv = p.Kategorija != null ? p.Kategorija.Naziv : null
+        KategorijaNaziv = p.Kategorija?.Naziv,
+        Brend = p.Brend,
+        OblikOkvira = p.OblikOkvira,
+        Boja = p.Boja,
+        VrstaStakla = p.VrstaStakla,
+        Slike = p.Slike.OrderBy(s => s.Redosled).Select(s => s.Url).ToList()
     };
 }

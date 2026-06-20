@@ -68,6 +68,12 @@ namespace EONIS.Api.Migrations
                             Id = 3,
                             Naziv = "Sportske naočare",
                             Opis = "Naočare za sport i aktivnosti"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Naziv = "Kontaktna sočiva",
+                            Opis = "Meka i tvrda kontaktna sočiva"
                         });
                 });
 
@@ -202,6 +208,14 @@ namespace EONIS.Api.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("Boja")
+                        .HasMaxLength(60)
+                        .HasColumnType("nvarchar(60)");
+
+                    b.Property<string>("Brend")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
                     b.Property<decimal>("Cena")
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
@@ -223,6 +237,10 @@ namespace EONIS.Api.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
+                    b.Property<string>("OblikOkvira")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
                     b.Property<string>("Opis")
                         .HasMaxLength(2000)
                         .HasColumnType("nvarchar(2000)");
@@ -231,11 +249,41 @@ namespace EONIS.Api.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
+                    b.Property<string>("VrstaStakla")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("KategorijaId");
 
                     b.ToTable("Proizvodi", (string)null);
+                });
+
+            modelBuilder.Entity("EONIS.Api.Models.SlikaProizvoda", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ProizvodId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Redosled")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Url")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProizvodId");
+
+                    b.ToTable("SlikeProizvoda", (string)null);
                 });
 
             modelBuilder.Entity("EONIS.Api.Models.StavkaPorudzbine", b =>
@@ -352,6 +400,17 @@ namespace EONIS.Api.Migrations
                     b.Navigation("Kategorija");
                 });
 
+            modelBuilder.Entity("EONIS.Api.Models.SlikaProizvoda", b =>
+                {
+                    b.HasOne("EONIS.Api.Models.Proizvod", "Proizvod")
+                        .WithMany("Slike")
+                        .HasForeignKey("ProizvodId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Proizvod");
+                });
+
             modelBuilder.Entity("EONIS.Api.Models.StavkaPorudzbine", b =>
                 {
                     b.HasOne("EONIS.Api.Models.Porudzbina", "Porudzbina")
@@ -403,6 +462,8 @@ namespace EONIS.Api.Migrations
 
             modelBuilder.Entity("EONIS.Api.Models.Proizvod", b =>
                 {
+                    b.Navigation("Slike");
+
                     b.Navigation("StavkeKorpe");
 
                     b.Navigation("StavkePorudzbine");

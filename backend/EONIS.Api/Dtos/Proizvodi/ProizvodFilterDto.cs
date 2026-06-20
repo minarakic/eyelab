@@ -11,6 +11,12 @@ public class ProizvodFilterDto
     public decimal? MaxCena { get; set; }
     public bool? SamoDostupni { get; set; }
 
+    // Atributi
+    public string? Brend { get; set; }
+    public string? OblikOkvira { get; set; }
+    public string? Boja { get; set; }
+    public string? VrstaStakla { get; set; }
+
     /// <summary>Polje za sortiranje: naziv | cena | datum (podrazumevano naziv).</summary>
     public string? SortBy { get; set; }
     public bool SortOpadajuce { get; set; }

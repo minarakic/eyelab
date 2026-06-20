@@ -13,6 +13,7 @@ public class EonisDbContext : DbContext
     public DbSet<Korisnik> Korisnici => Set<Korisnik>();
     public DbSet<Kategorija> Kategorije => Set<Kategorija>();
     public DbSet<Proizvod> Proizvodi => Set<Proizvod>();
+    public DbSet<SlikaProizvoda> SlikeProizvoda => Set<SlikaProizvoda>();
     public DbSet<Korpa> Korpa => Set<Korpa>();
     public DbSet<Porudzbina> Porudzbine => Set<Porudzbina>();
     public DbSet<StavkaPorudzbine> StavkePorudzbine => Set<StavkaPorudzbine>();
@@ -26,6 +27,7 @@ public class EonisDbContext : DbContext
         modelBuilder.Entity<Korisnik>().ToTable("Korisnici");
         modelBuilder.Entity<Kategorija>().ToTable("Kategorije");
         modelBuilder.Entity<Proizvod>().ToTable("Proizvodi");
+        modelBuilder.Entity<SlikaProizvoda>().ToTable("SlikeProizvoda");
         modelBuilder.Entity<Korpa>().ToTable("Korpa");
         modelBuilder.Entity<Porudzbina>().ToTable("Porudzbine");
         modelBuilder.Entity<StavkaPorudzbine>().ToTable("StavkePorudzbine");
@@ -59,12 +61,26 @@ public class EonisDbContext : DbContext
             e.Property(p => p.Naziv).IsRequired().HasMaxLength(200);
             e.Property(p => p.Opis).HasMaxLength(2000);
             e.Property(p => p.UrlSlike).HasMaxLength(500);
+            e.Property(p => p.Brend).HasMaxLength(100);
+            e.Property(p => p.OblikOkvira).HasMaxLength(100);
+            e.Property(p => p.Boja).HasMaxLength(60);
+            e.Property(p => p.VrstaStakla).HasMaxLength(100);
             e.Property(p => p.Cena).HasPrecision(18, 2);
 
             e.HasOne(p => p.Kategorija)
                 .WithMany(k => k.Proizvodi)
                 .HasForeignKey(p => p.KategorijaId)
                 .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        // ---------- SlikaProizvoda ----------
+        modelBuilder.Entity<SlikaProizvoda>(e =>
+        {
+            e.Property(s => s.Url).IsRequired().HasMaxLength(1000);
+            e.HasOne(s => s.Proizvod)
+                .WithMany(p => p.Slike)
+                .HasForeignKey(s => s.ProizvodId)
+                .OnDelete(DeleteBehavior.Cascade);
         });
 
         // ---------- Korpa (stavke korpe) ----------
@@ -132,7 +148,8 @@ public class EonisDbContext : DbContext
         modelBuilder.Entity<Kategorija>().HasData(
             new Kategorija { Id = 1, Naziv = "Sunčane naočare", Opis = "Naočare za sunce sa UV zaštitom" },
             new Kategorija { Id = 2, Naziv = "Dioptrijske naočare", Opis = "Naočare sa dioptrijskim staklima" },
-            new Kategorija { Id = 3, Naziv = "Sportske naočare", Opis = "Naočare za sport i aktivnosti" }
+            new Kategorija { Id = 3, Naziv = "Sportske naočare", Opis = "Naočare za sport i aktivnosti" },
+            new Kategorija { Id = 4, Naziv = "Kontaktna sočiva", Opis = "Meka i tvrda kontaktna sočiva" }
         );
     }
 }
