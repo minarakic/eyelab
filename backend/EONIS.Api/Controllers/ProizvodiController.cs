@@ -27,11 +27,17 @@ public class ProizvodiController : ControllerBase
 
         var upit = _db.Proizvodi.Include(p => p.Kategorija).AsQueryable();
 
-        // Pretraga
+        // Pretraga (neosetljiva na dijakritike: č/ć→c, đ→dj, ž→z, š→s)
         if (!string.IsNullOrWhiteSpace(filter.Pojam))
         {
-            var pojam = filter.Pojam.Trim();
-            upit = upit.Where(p => p.Naziv.Contains(pojam) || (p.Opis != null && p.Opis.Contains(pojam)));
+            var q = NormalizujPojam(filter.Pojam);
+            upit = upit.Where(p =>
+                p.Naziv.ToLower()
+                    .Replace("č", "c").Replace("ć", "c").Replace("đ", "dj").Replace("ž", "z").Replace("š", "s")
+                    .Contains(q)
+                || (p.Opis != null && p.Opis.ToLower()
+                    .Replace("č", "c").Replace("ć", "c").Replace("đ", "dj").Replace("ž", "z").Replace("š", "s")
+                    .Contains(q)));
         }
 
         // Filtriranje
@@ -205,6 +211,11 @@ public class ProizvodiController : ControllerBase
             .Select(v => v!)
             .ToListAsync();
     }
+
+    /// <summary>Svodi pojam na ASCII oblik radi pretrage neosetljive na dijakritike.</summary>
+    private static string NormalizujPojam(string s) =>
+        s.Trim().ToLowerInvariant()
+            .Replace("č", "c").Replace("ć", "c").Replace("đ", "dj").Replace("ž", "z").Replace("š", "s");
 
     private static List<SlikaProizvoda> NapraviSlike(List<string> urls)
     {
