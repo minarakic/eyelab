@@ -41,11 +41,25 @@ export interface Proizvod {
   datumKreiranja: string;
   kategorijaId: number;
   kategorijaNaziv?: string;
+  brend?: string;
+  oblikOkvira?: string;
+  boja?: string;
+  vrstaStakla?: string;
+  slike?: string[];
+}
+
+/** Payload za čuvanje proizvoda (uključuje slikeUrls koji backend očekuje). */
+export interface SacuvajProizvod extends Partial<Proizvod> {
+  slikeUrls?: string[];
 }
 
 export interface ProizvodFilter {
   pojam?: string;
   kategorijaId?: number;
+  brend?: string;
+  oblikOkvira?: string;
+  boja?: string;
+  vrstaStakla?: string;
   minCena?: number;
   maxCena?: number;
   samoDostupni?: boolean;

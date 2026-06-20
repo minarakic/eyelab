@@ -1,35 +1,19 @@
 <div class="container">
-  <h1>Katalog naočara</h1>
-
-  <!-- Traka sa filterima -->
-  <div class="filteri card">
-    <div class="filter-polje pretraga">
-      <label>Pretraga</label>
-      <input type="text" [(ngModel)]="pojam" (keyup.enter)="primeniFiltere()"
-             placeholder="Naziv ili opis..." />
-    </div>
-    <div class="filter-polje">
-      <label>Kategorija</label>
-      <select [(ngModel)]="kategorijaId">
-        <option [ngValue]="null">Sve kategorije</option>
-        @for (k of kategorije(); track k.id) {
-          <option [ngValue]="k.id">{{ k.naziv }}</option>
-        }
-      </select>
-    </div>
-    <div class="filter-polje">
-      <label>Sortiranje</label>
-      <select [(ngModel)]="sort">
-        <option value="naziv:false">Naziv (A-Š)</option>
-        <option value="naziv:true">Naziv (Š-A)</option>
+  <div class="zaglavlje">
+    <h1>Katalog</h1>
+    <div class="toolbar">
+      <div class="pretraga">
+        <input type="text" [(ngModel)]="pojam" (keyup.enter)="primeni()"
+               placeholder="Pretraži proizvode..." />
+        <button class="btn btn-sm" (click)="primeni()">Pretraži</button>
+      </div>
+      <select class="sort" [(ngModel)]="sort" (ngModelChange)="primeni()">
+        <option value="naziv:false">Naziv (A–Š)</option>
+        <option value="naziv:true">Naziv (Š–A)</option>
         <option value="cena:false">Cena (rastuće)</option>
         <option value="cena:true">Cena (opadajuće)</option>
         <option value="datum:true">Najnovije</option>
       </select>
-    </div>
-    <div class="filter-akcije">
-      <button class="btn" (click)="primeniFiltere()">Primeni</button>
-      <button class="btn btn-ghost" (click)="resetuj()">Resetuj</button>
     </div>
   </div>
 
@@ -39,58 +23,123 @@
     </div>
   }
 
-  @if (ucitavanje()) {
-    <p class="muted text-center">Učitavanje...</p>
-  } @else if (rezultat(); as r) {
-    @if (r.stavke.length === 0) {
-      <div class="alert alert-info">Nema proizvoda za zadate kriterijume.</div>
-    } @else {
-      <p class="muted">Pronađeno: {{ r.ukupnoStavki }} proizvoda</p>
-      <div class="grid">
-        @for (p of r.stavke; track p.id) {
-          <div class="proizvod card">
-            <div class="slika">
-              @if (p.urlSlike) {
-                <img [src]="p.urlSlike" [alt]="p.naziv" />
-              } @else {
-                <span class="placeholder">◉</span>
-              }
-            </div>
-            <div class="info">
-              <span class="badge">{{ p.kategorijaNaziv }}</span>
-              <h3>{{ p.naziv }}</h3>
-              @if (p.opis) { <p class="opis muted">{{ p.opis }}</p> }
-              <div class="dno">
-                <span class="cena">{{ p.cena | number:'1.0-2' }} RSD</span>
-                @if (p.dostupan && p.kolicinaNaStanju > 0) {
-                  <span class="stanje na-stanju">Na stanju: {{ p.kolicinaNaStanju }}</span>
-                } @else {
-                  <span class="stanje rasprodato">Nedostupno</span>
-                }
-              </div>
-              <div class="akcije">
-                <a class="btn btn-sm btn-outline" [routerLink]="['/proizvodi', p.id]">Detalji</a>
-                <button class="btn btn-sm" (click)="dodajUKorpu(p)"
-                        [disabled]="!p.dostupan || p.kolicinaNaStanju === 0">Dodaj u korpu</button>
-              </div>
-            </div>
-          </div>
-        }
+  <div class="layout">
+    <!-- BOČNI FILTERI -->
+    <aside class="filteri">
+      <div class="grupa">
+        <h4>Kategorije</h4>
+        <ul class="kat-lista">
+          <li><button [class.aktivna]="kategorijaId === null" (click)="izaberiKategoriju(null)">Sve</button></li>
+          @for (k of kategorije(); track k.id) {
+            <li><button [class.aktivna]="kategorijaId === k.id" (click)="izaberiKategoriju(k.id)">{{ k.naziv }}</button></li>
+          }
+        </ul>
       </div>
 
-      <!-- Paginacija -->
-      @if (r.ukupnoStrana > 1) {
-        <div class="paginacija">
-          <button class="btn btn-sm btn-outline" [disabled]="r.strana === 1"
-                  (click)="idiNaStranu(r.strana - 1)">‹ Prethodna</button>
-          @for (s of straneArray; track s) {
-            <button class="btn btn-sm" [class.btn-outline]="s !== r.strana"
-                    (click)="idiNaStranu(s)">{{ s }}</button>
-          }
-          <button class="btn btn-sm btn-outline" [disabled]="r.strana === r.ukupnoStrana"
-                  (click)="idiNaStranu(r.strana + 1)">Sledeća ›</button>
+      @if (opcije().brendovi.length) {
+        <div class="grupa">
+          <h4>Brend</h4>
+          <select [(ngModel)]="brend" (ngModelChange)="primeni()">
+            <option [ngValue]="null">Svi brendovi</option>
+            @for (b of opcije().brendovi; track b) { <option [ngValue]="b">{{ b }}</option> }
+          </select>
         </div>
       }
-    }
-  }
+      @if (opcije().obliciOkvira.length) {
+        <div class="grupa">
+          <h4>Oblik okvira</h4>
+          <select [(ngModel)]="oblik" (ngModelChange)="primeni()">
+            <option [ngValue]="null">Svi oblici</option>
+            @for (o of opcije().obliciOkvira; track o) { <option [ngValue]="o">{{ o }}</option> }
+          </select>
+        </div>
+      }
+      @if (opcije().boje.length) {
+        <div class="grupa">
+          <h4>Boja</h4>
+          <select [(ngModel)]="boja" (ngModelChange)="primeni()">
+            <option [ngValue]="null">Sve boje</option>
+            @for (c of opcije().boje; track c) { <option [ngValue]="c">{{ c }}</option> }
+          </select>
+        </div>
+      }
+      @if (opcije().vrsteStakla.length) {
+        <div class="grupa">
+          <h4>Vrsta stakla</h4>
+          <select [(ngModel)]="vrstaStakla" (ngModelChange)="primeni()">
+            <option [ngValue]="null">Sve vrste</option>
+            @for (s of opcije().vrsteStakla; track s) { <option [ngValue]="s">{{ s }}</option> }
+          </select>
+        </div>
+      }
+
+      <div class="grupa">
+        <h4>Cena (RSD)</h4>
+        <div class="cena-red">
+          <input type="number" [(ngModel)]="minCena" (change)="primeni()" placeholder="Od" min="0" />
+          <span>–</span>
+          <input type="number" [(ngModel)]="maxCena" (change)="primeni()" placeholder="Do" min="0" />
+        </div>
+      </div>
+
+      <div class="grupa">
+        <label class="check"><input type="checkbox" [(ngModel)]="samoDostupni" (change)="primeni()" /> Samo dostupno</label>
+      </div>
+
+      @if (imaFiltera) {
+        <button class="btn btn-ghost btn-sm ponisti" (click)="resetuj()">Poništi filtere</button>
+      }
+    </aside>
+
+    <!-- REZULTATI -->
+    <section class="rezultati">
+      @if (ucitavanje()) {
+        <p class="muted text-center">Učitavanje...</p>
+      } @else if (rezultat(); as r) {
+        <p class="muted broj">Pronađeno: {{ r.ukupnoStavki }} proizvoda</p>
+        @if (r.stavke.length === 0) {
+          <div class="alert alert-info">Nema proizvoda za zadate kriterijume.</div>
+        } @else {
+          <div class="grid">
+            @for (p of r.stavke; track p.id) {
+              <div class="proizvod card">
+                <a class="slika" [routerLink]="['/proizvodi', p.id]">
+                  @if (p.urlSlike) { <img [src]="p.urlSlike" [alt]="p.naziv" /> }
+                  @else { <span class="placeholder">◉</span> }
+                </a>
+                <div class="info">
+                  <span class="badge">{{ p.kategorijaNaziv }}</span>
+                  <a class="naziv" [routerLink]="['/proizvodi', p.id]">{{ p.naziv }}</a>
+                  @if (p.brend) { <span class="brend muted">{{ p.brend }}</span> }
+                  <div class="dno">
+                    <span class="cena">{{ p.cena | number:'1.0-2' }} RSD</span>
+                    @if (p.dostupan && p.kolicinaNaStanju > 0) {
+                      <span class="stanje na-stanju">Na stanju</span>
+                    } @else {
+                      <span class="stanje rasprodato">Nedostupno</span>
+                    }
+                  </div>
+                  <div class="akcije">
+                    <a class="btn btn-sm btn-outline" [routerLink]="['/proizvodi', p.id]">Detalji</a>
+                    <button class="btn btn-sm" (click)="dodajUKorpu(p)"
+                            [disabled]="!p.dostupan || p.kolicinaNaStanju === 0">U korpu</button>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+
+          @if (r.ukupnoStrana > 1) {
+            <div class="paginacija">
+              <button class="btn btn-sm btn-outline" [disabled]="r.strana === 1" (click)="idiNaStranu(r.strana - 1)">‹</button>
+              @for (s of straneArray; track s) {
+                <button class="btn btn-sm" [class.btn-outline]="s !== r.strana" (click)="idiNaStranu(s)">{{ s }}</button>
+              }
+              <button class="btn btn-sm btn-outline" [disabled]="r.strana === r.ukupnoStrana" (click)="idiNaStranu(r.strana + 1)">›</button>
+            </div>
+          }
+        }
+      }
+    </section>
+  </div>
 </div>

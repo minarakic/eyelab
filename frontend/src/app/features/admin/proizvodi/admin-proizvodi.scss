@@ -5,4 +5,5 @@
 .forma .checkbox label { display: flex; align-items: center; gap: 0.5rem; font-weight: 400; }
 .forma .checkbox input { width: auto; }
 .forma .dugmad { display: flex; gap: 0.5rem; }
+.obavezno { color: var(--danger); }
 @media (max-width: 900px) { .admin-grid { grid-template-columns: 1fr; } }

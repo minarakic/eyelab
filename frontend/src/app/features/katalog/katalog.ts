@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { DecimalPipe } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
-import { ProizvodiService } from '../../core/services/proizvodi.service';
+import { FilterOpcije, ProizvodiService } from '../../core/services/proizvodi.service';
 import { KategorijeService } from '../../core/services/kategorije.service';
 import { KorpaService } from '../../core/services/korpa.service';
 import { AuthService } from '../../core/services/auth.service';
@@ -26,28 +26,41 @@ export class Katalog implements OnInit {
 
   rezultat = signal<StranicniRezultat<Proizvod> | null>(null);
   kategorije = signal<Kategorija[]>([]);
+  opcije = signal<FilterOpcije>({ brendovi: [], obliciOkvira: [], boje: [], vrsteStakla: [] });
   ucitavanje = signal(false);
   poruka = signal<{ tip: 'uspeh' | 'greska'; tekst: string } | null>(null);
 
   // Stanje filtera (čita se iz URL-a)
   pojam = '';
   kategorijaId: number | null = null;
-  sort = 'naziv:false'; // vrednost: "polje:opadajuce"
+  brend: string | null = null;
+  oblik: string | null = null;
+  boja: string | null = null;
+  vrstaStakla: string | null = null;
+  minCena: number | null = null;
+  maxCena: number | null = null;
+  samoDostupni = false;
+  sort = 'naziv:false';
   strana = 1;
-  velicinaStrane = 6;
+  velicinaStrane = 9;
 
   ngOnInit(): void {
     this.kategorijeService.sve().subscribe(k => this.kategorije.set(k));
+    this.proizvodiService.filteri().subscribe(o => this.opcije.set(o));
 
-    // Filteri se čitaju iz query parametara — povratak na /katalog (bez parametara)
-    // automatski resetuje pretragu.
     this.route.queryParamMap.subscribe(pm => {
       this.pojam = pm.get('pojam') ?? '';
-      const kat = pm.get('kategorijaId');
+      const kat = pm.get('kategorija');
       this.kategorijaId = kat ? +kat : null;
+      this.brend = pm.get('brend');
+      this.oblik = pm.get('oblik');
+      this.boja = pm.get('boja');
+      this.vrstaStakla = pm.get('staklo');
+      const mn = pm.get('minCena'); this.minCena = mn ? +mn : null;
+      const mx = pm.get('maxCena'); this.maxCena = mx ? +mx : null;
+      this.samoDostupni = pm.get('dostupni') === '1';
       this.sort = pm.get('sort') ?? 'naziv:false';
-      const str = pm.get('strana');
-      this.strana = str ? +str : 1;
+      const str = pm.get('strana'); this.strana = str ? +str : 1;
       this.ucitaj();
     });
   }
@@ -58,6 +71,13 @@ export class Katalog implements OnInit {
     const filter: ProizvodFilter = {
       pojam: this.pojam || undefined,
       kategorijaId: this.kategorijaId ?? undefined,
+      brend: this.brend ?? undefined,
+      oblikOkvira: this.oblik ?? undefined,
+      boja: this.boja ?? undefined,
+      vrstaStakla: this.vrstaStakla ?? undefined,
+      minCena: this.minCena ?? undefined,
+      maxCena: this.maxCena ?? undefined,
+      samoDostupni: this.samoDostupni || undefined,
       sortBy: sortBy as ProizvodFilter['sortBy'],
       sortOpadajuce: opad === 'true',
       strana: this.strana,
@@ -69,8 +89,13 @@ export class Katalog implements OnInit {
     });
   }
 
-  primeniFiltere(): void {
+  primeni(): void {
     this.router.navigate(['/katalog'], { queryParams: this.napraviParams(1) });
+  }
+
+  izaberiKategoriju(id: number | null): void {
+    this.kategorijaId = id;
+    this.primeni();
   }
 
   idiNaStranu(s: number): void {
@@ -86,10 +111,22 @@ export class Katalog implements OnInit {
   private napraviParams(strana: number): Record<string, string | number> {
     const q: Record<string, string | number> = {};
     if (this.pojam) q['pojam'] = this.pojam;
-    if (this.kategorijaId != null) q['kategorijaId'] = this.kategorijaId;
+    if (this.kategorijaId != null) q['kategorija'] = this.kategorijaId;
+    if (this.brend) q['brend'] = this.brend;
+    if (this.oblik) q['oblik'] = this.oblik;
+    if (this.boja) q['boja'] = this.boja;
+    if (this.vrstaStakla) q['staklo'] = this.vrstaStakla;
+    if (this.minCena != null) q['minCena'] = this.minCena;
+    if (this.maxCena != null) q['maxCena'] = this.maxCena;
+    if (this.samoDostupni) q['dostupni'] = 1;
     if (this.sort !== 'naziv:false') q['sort'] = this.sort;
     if (strana > 1) q['strana'] = strana;
     return q;
+  }
+
+  get imaFiltera(): boolean {
+    return !!(this.pojam || this.kategorijaId != null || this.brend || this.oblik ||
+      this.boja || this.vrstaStakla || this.minCena != null || this.maxCena != null || this.samoDostupni);
   }
 
   dodajUKorpu(p: Proizvod): void {

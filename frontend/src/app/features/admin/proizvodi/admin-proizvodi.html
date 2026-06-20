@@ -17,8 +17,8 @@
       </select>
     </div>
     <div class="form-group">
-      <label>Opis</label>
-      <textarea [(ngModel)]="model.opis" rows="2"></textarea>
+      <label>Opis <span class="obavezno">*</span></label>
+      <textarea [(ngModel)]="model.opis" rows="3" placeholder="Obavezan opis proizvoda"></textarea>
     </div>
     <div class="red">
       <div class="form-group">
@@ -30,9 +30,34 @@
         <input type="number" [(ngModel)]="model.kolicinaNaStanju" min="0" />
       </div>
     </div>
+    <div class="red">
+      <div class="form-group">
+        <label>Brend</label>
+        <input type="text" [(ngModel)]="model.brend" />
+      </div>
+      <div class="form-group">
+        <label>Oblik okvira</label>
+        <input type="text" [(ngModel)]="model.oblikOkvira" placeholder="npr. Aviator, Okrugle" />
+      </div>
+    </div>
+    <div class="red">
+      <div class="form-group">
+        <label>Boja</label>
+        <input type="text" [(ngModel)]="model.boja" />
+      </div>
+      <div class="form-group">
+        <label>Vrsta stakla</label>
+        <input type="text" [(ngModel)]="model.vrstaStakla" placeholder="npr. Polarizovana" />
+      </div>
+    </div>
     <div class="form-group">
-      <label>URL slike</label>
-      <input type="text" [(ngModel)]="model.urlSlike" />
+      <label>Glavna slika (URL)</label>
+      <input type="text" [(ngModel)]="model.urlSlike" placeholder="URL slike za karticu" />
+    </div>
+    <div class="form-group">
+      <label>Slike za galeriju / 360° (jedan URL po redu)</label>
+      <textarea [(ngModel)]="slikeText" rows="4"
+                placeholder="https://.../1.jpg&#10;https://.../2.jpg&#10;https://.../3.jpg"></textarea>
     </div>
     <div class="form-group checkbox">
       <label><input type="checkbox" [(ngModel)]="model.dostupan" /> Dostupan</label>
