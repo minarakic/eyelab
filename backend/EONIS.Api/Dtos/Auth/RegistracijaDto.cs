@@ -17,7 +17,7 @@ public class RegistracijaDto
     [Required, MinLength(6), MaxLength(100)]
     public string Lozinka { get; set; } = string.Empty;
 
-    [Phone, MaxLength(30)]
+    [MaxLength(30)]
     public string? Telefon { get; set; }
 
     [MaxLength(300)]

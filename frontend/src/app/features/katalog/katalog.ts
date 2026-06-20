@@ -1,12 +1,13 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DecimalPipe } from '@angular/common';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ProizvodiService } from '../../core/services/proizvodi.service';
 import { KategorijeService } from '../../core/services/kategorije.service';
 import { KorpaService } from '../../core/services/korpa.service';
 import { AuthService } from '../../core/services/auth.service';
+import { porukaGreske } from '../../core/util/greske';
 import { Kategorija, Proizvod, ProizvodFilter, StranicniRezultat } from '../../core/models/models';
 
 @Component({
@@ -21,13 +22,14 @@ export class Katalog implements OnInit {
   private korpaService = inject(KorpaService);
   private auth = inject(AuthService);
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
 
   rezultat = signal<StranicniRezultat<Proizvod> | null>(null);
   kategorije = signal<Kategorija[]>([]);
   ucitavanje = signal(false);
   poruka = signal<{ tip: 'uspeh' | 'greska'; tekst: string } | null>(null);
 
-  // Stanje filtera
+  // Stanje filtera (čita se iz URL-a)
   pojam = '';
   kategorijaId: number | null = null;
   sort = 'naziv:false'; // vrednost: "polje:opadajuce"
@@ -36,7 +38,18 @@ export class Katalog implements OnInit {
 
   ngOnInit(): void {
     this.kategorijeService.sve().subscribe(k => this.kategorije.set(k));
-    this.ucitaj();
+
+    // Filteri se čitaju iz query parametara — povratak na /katalog (bez parametara)
+    // automatski resetuje pretragu.
+    this.route.queryParamMap.subscribe(pm => {
+      this.pojam = pm.get('pojam') ?? '';
+      const kat = pm.get('kategorijaId');
+      this.kategorijaId = kat ? +kat : null;
+      this.sort = pm.get('sort') ?? 'naziv:false';
+      const str = pm.get('strana');
+      this.strana = str ? +str : 1;
+      this.ucitaj();
+    });
   }
 
   ucitaj(): void {
@@ -57,23 +70,26 @@ export class Katalog implements OnInit {
   }
 
   primeniFiltere(): void {
-    this.strana = 1;
-    this.ucitaj();
+    this.router.navigate(['/katalog'], { queryParams: this.napraviParams(1) });
   }
 
   idiNaStranu(s: number): void {
     const r = this.rezultat();
     if (!r || s < 1 || s > r.ukupnoStrana) return;
-    this.strana = s;
-    this.ucitaj();
+    this.router.navigate(['/katalog'], { queryParams: this.napraviParams(s) });
   }
 
   resetuj(): void {
-    this.pojam = '';
-    this.kategorijaId = null;
-    this.sort = 'naziv:false';
-    this.strana = 1;
-    this.ucitaj();
+    this.router.navigate(['/katalog']);
+  }
+
+  private napraviParams(strana: number): Record<string, string | number> {
+    const q: Record<string, string | number> = {};
+    if (this.pojam) q['pojam'] = this.pojam;
+    if (this.kategorijaId != null) q['kategorijaId'] = this.kategorijaId;
+    if (this.sort !== 'naziv:false') q['sort'] = this.sort;
+    if (strana > 1) q['strana'] = strana;
+    return q;
   }
 
   dodajUKorpu(p: Proizvod): void {
@@ -85,7 +101,7 @@ export class Katalog implements OnInit {
     this.korpaService.dodaj(p.id, 1).subscribe({
       next: () => this.poruka.set({ tip: 'uspeh', tekst: `„${p.naziv}“ je dodat u korpu.` }),
       error: (e: HttpErrorResponse) =>
-        this.poruka.set({ tip: 'greska', tekst: e.error?.poruka ?? 'Greška pri dodavanju u korpu.' })
+        this.poruka.set({ tip: 'greska', tekst: porukaGreske(e, 'Greška pri dodavanju u korpu.') })
     });
   }
 

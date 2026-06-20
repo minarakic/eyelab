@@ -3,6 +3,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { AuthService } from '../../../core/services/auth.service';
+import { porukaGreske } from '../../../core/util/greske';
 
 @Component({
   selector: 'app-registracija',
@@ -37,7 +38,7 @@ export class Registracija {
     this.auth.registracija(this.forma.getRawValue()).subscribe({
       next: () => this.router.navigateByUrl('/'),
       error: (e: HttpErrorResponse) => {
-        this.greska.set(e.error?.poruka ?? 'Registracija nije uspela. Pokušajte ponovo.');
+        this.greska.set(porukaGreske(e, 'Registracija nije uspela. Pokušajte ponovo.'));
         this.slanje.set(false);
       }
     });

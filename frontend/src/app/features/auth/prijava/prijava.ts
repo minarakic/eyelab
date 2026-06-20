@@ -3,6 +3,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { AuthService } from '../../../core/services/auth.service';
+import { porukaGreske } from '../../../core/util/greske';
 
 @Component({
   selector: 'app-prijava',
@@ -37,7 +38,7 @@ export class Prijava {
         this.router.navigateByUrl(povratak);
       },
       error: (e: HttpErrorResponse) => {
-        this.greska.set(e.error?.poruka ?? 'Prijava nije uspela. Pokušajte ponovo.');
+        this.greska.set(porukaGreske(e, 'Prijava nije uspela. Pokušajte ponovo.'));
         this.slanje.set(false);
       }
     });

@@ -26,7 +26,7 @@ public class IzmeniKorisnikaDto
     [Required, MaxLength(100)]
     public string Prezime { get; set; } = string.Empty;
 
-    [Phone, MaxLength(30)]
+    [MaxLength(30)]
     public string? Telefon { get; set; }
 
     [MaxLength(300)]
@@ -47,7 +47,7 @@ public class IzmeniProfilDto
     [Required, MaxLength(100)]
     public string Prezime { get; set; } = string.Empty;
 
-    [Phone, MaxLength(30)]
+    [MaxLength(30)]
     public string? Telefon { get; set; }
 
     [MaxLength(300)]
