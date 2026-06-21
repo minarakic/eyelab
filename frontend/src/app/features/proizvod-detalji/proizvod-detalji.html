@@ -3,35 +3,84 @@
     <p class="muted text-center">Učitavanje...</p>
   } @else if (proizvod(); as p) {
     <a routerLink="/katalog" class="nazad">‹ Nazad na katalog</a>
-    <div class="detalji card">
-      <div class="slika">
-        @if (p.urlSlike) {
-          <img [src]="p.urlSlike" [alt]="p.naziv" />
-        } @else {
-          <span class="placeholder">◉</span>
+
+    <div class="detalji">
+      <!-- MEDIJA -->
+      <div class="media">
+        <div class="glavna"
+             [class.rotira]="mode360()"
+             (mousedown)="pocniMis($event)" (mousemove)="pomerajMis($event)"
+             (mouseup)="zavrsi()" (mouseleave)="zavrsi()"
+             (touchstart)="pocniDodir($event)" (touchmove)="pomerajDodir($event)" (touchend)="zavrsi()">
+          @if (glavnaSlika; as url) {
+            <img [src]="url" [alt]="p.naziv" draggable="false" />
+          } @else {
+            <span class="placeholder">◉</span>
+          }
+          @if (mode360()) { <span class="oznaka-360">360° — prevucite za rotaciju</span> }
+        </div>
+
+        @if (slike.length > 1) {
+          <div class="alat">
+            @if (moze360) {
+              <button class="btn btn-sm" [class.btn-outline]="!mode360()" (click)="toggle360()">
+                {{ mode360() ? 'Galerija' : '360° prikaz' }}
+              </button>
+            }
+          </div>
+          @if (!mode360()) {
+            <div class="thumbs">
+              @for (s of slike; track $index) {
+                <button class="thumb" [class.aktivan]="$index === aktivnaSlika()" (click)="izaberiSliku($index)">
+                  <img [src]="s" [alt]="p.naziv" />
+                </button>
+              }
+            </div>
+          }
         }
       </div>
+
+      <!-- INFO -->
       <div class="info">
         <span class="badge">{{ p.kategorijaNaziv }}</span>
         <h1>{{ p.naziv }}</h1>
+        @if (p.brend) { <div class="brend muted">{{ p.brend }}</div> }
         <div class="cena">{{ p.cena | number:'1.0-2' }} RSD</div>
-        @if (p.opis) { <p class="opis">{{ p.opis }}</p> }
 
         @if (p.dostupan && p.kolicinaNaStanju > 0) {
           <p class="stanje na-stanju">Na stanju: {{ p.kolicinaNaStanju }} kom</p>
+        } @else {
+          <p class="stanje rasprodato">Trenutno nedostupno</p>
+        }
 
-          @if (poruka(); as m) {
-            <div class="alert" [class.alert-success]="m.tip === 'uspeh'" [class.alert-error]="m.tip === 'greska'">
-              {{ m.tekst }}
-            </div>
-          }
+        <!-- Specifikacija -->
+        @if (p.brend || p.oblikOkvira || p.boja || p.vrstaStakla) {
+          <ul class="spec">
+            @if (p.brend) { <li><span>Brend</span><strong>{{ p.brend }}</strong></li> }
+            @if (p.oblikOkvira) { <li><span>Oblik okvira</span><strong>{{ p.oblikOkvira }}</strong></li> }
+            @if (p.boja) { <li><span>Boja</span><strong>{{ p.boja }}</strong></li> }
+            @if (p.vrstaStakla) { <li><span>Vrsta stakla</span><strong>{{ p.vrstaStakla }}</strong></li> }
+          </ul>
+        }
 
+        @if (p.opis) {
+          <div class="opis">
+            <h3>Opis</h3>
+            <p>{{ p.opis }}</p>
+          </div>
+        }
+
+        @if (poruka(); as m) {
+          <div class="alert" [class.alert-success]="m.tip === 'uspeh'" [class.alert-error]="m.tip === 'greska'">
+            {{ m.tekst }}
+          </div>
+        }
+
+        @if (p.dostupan && p.kolicinaNaStanju > 0) {
           <div class="kupovina">
             <input type="number" [(ngModel)]="kolicina" min="1" [max]="p.kolicinaNaStanju" />
             <button class="btn" (click)="dodajUKorpu()">Dodaj u korpu</button>
           </div>
-        } @else {
-          <p class="stanje rasprodato">Trenutno nedostupno</p>
         }
       </div>
     </div>
