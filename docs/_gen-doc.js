@@ -7,7 +7,8 @@ const {
 } = require('docx');
 
 const DIAG = path.join(__dirname, 'diagrams');
-const OUT = path.join(__dirname, 'EONIS-Projektna-dokumentacija.docx');
+const SHOTS = path.join(__dirname, 'screenshots');
+const OUT = path.join(__dirname, 'Oko-Sveta-Projektna-dokumentacija.docx');
 
 // ---- helpers ----
 const CONTENT_W = 9026; // A4, 1" margine
@@ -33,6 +34,18 @@ function img(file, w) {
 const caption = (text) => new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 160 },
   children: [new TextRun({ text, italics: true, size: 20, color: '666666' })] });
 
+// screenshot (svi su 1366x900) sa okvirom
+function shot(file, w) {
+  const data = fs.readFileSync(path.join(SHOTS, file));
+  const h = Math.round(w * 900 / 1366);
+  return new Paragraph({
+    alignment: AlignmentType.CENTER,
+    spacing: { before: 120, after: 80 },
+    children: [new ImageRun({ type: 'png', data, transformation: { width: w, height: h },
+      altText: { title: file, description: file, name: file } })]
+  });
+}
+
 // ---- tabele ----
 const bd = { style: BorderStyle.SINGLE, size: 1, color: 'BBBBBB' };
 const borders = { top: bd, bottom: bd, left: bd, right: bd };
@@ -55,7 +68,7 @@ const titleBlock = [
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 1200 },
     children: [new TextRun({ text: 'Departman za industrijsko inženjerstvo i menadžment', size: 22 })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 60 },
-    children: [new TextRun({ text: 'EONIS', bold: true, size: 64, color: '2B5DAB' })] }),
+    children: [new TextRun({ text: 'Oko Sveta', bold: true, size: 64, color: '0F766E' })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 400 },
     children: [new TextRun({ text: 'Online prodavnica naočara', size: 36 })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 1000 },
@@ -83,8 +96,9 @@ const body = [];
 
 // 1. Opis realnog sistema
 body.push(h1('1. Opis realnog sistema'));
-body.push(p('EONIS je informacioni sistem za online prodaju naočara i prateće optičke opreme. Predstavlja veb prodavnicu (e-commerce sistem) koja korisnicima omogućava pregled asortimana, pretragu i filtriranje proizvoda, dodavanje u korpu, kreiranje porudžbina i bezbedno online plaćanje karticom, dok administratoru omogućava upravljanje katalogom, porudžbinama i uvid u finansijske transakcije.'));
-body.push(p('Razvoj elektronske trgovine poslednjih godina beleži stabilan rast, a sve veći broj kupaca bira online kupovinu zbog dostupnosti, uštede vremena i mogućnosti kupovine u bilo kom trenutku. Prodaja naočara, kao specifičan segment optičke industrije, takođe se sve više seli u online okruženje. Cilj sistema EONIS je da i manjoj optičarskoj radnji omogući savremen, bezbedan i skalabilan kanal prodaje.'));
+body.push(p('Oko Sveta je informacioni sistem za online prodaju naočara, kontaktnih sočiva i prateće optičke opreme. Predstavlja veb prodavnicu (e-commerce sistem) koja korisnicima omogućava pregled asortimana, naprednu pretragu i filtriranje proizvoda (po kategoriji, brendu, obliku okvira, boji, vrsti stakla i ceni), dodavanje u korpu, kreiranje porudžbina i bezbedno online plaćanje karticom, dok administratoru omogućava upravljanje katalogom, porudžbinama, uvid u finansijske transakcije i zahteve za obaveštenja o dostupnosti.'));
+body.push(p('Sistem je razvijen u okviru predmeta Eksploatacija, održavanje i nadogradnja informacionih sistema (EONIS).'));
+body.push(p('Razvoj elektronske trgovine poslednjih godina beleži stabilan rast, a sve veći broj kupaca bira online kupovinu zbog dostupnosti, uštede vremena i mogućnosti kupovine u bilo kom trenutku. Prodaja naočara, kao specifičan segment optičke industrije, takođe se sve više seli u online okruženje. Cilj prodavnice Oko Sveta je da i manjoj optičarskoj radnji omogući savremen, bezbedan i skalabilan kanal prodaje.'));
 body.push(p('U sistemu se prepoznaju sledeći akteri:'));
 body.push(bullet('Korisnik (CUSTOMER) — registruje se i prijavljuje, pregleda i pretražuje katalog, upravlja korpom, kreira porudžbine, plaća karticom i prati svoje porudžbine.'));
 body.push(bullet('Administrator (ADMIN) — upravlja proizvodima i kategorijama, pregleda sve porudžbine i menja njihove statuse, te ima uvid u transakcije.'));
@@ -125,17 +139,19 @@ body.push(caption('Slika 2: Dijagram klasa'));
 // 4. Baza podataka
 body.push(h1('4. Baza podataka'));
 body.push(p('Za rad sa bazom korišćen je code first pristup uz Entity Framework Core. To znači da su domenske klase (C# modeli) izvor istine, a struktura baze se generiše iz njih putem migracija (komandama dotnet ef migrations add i dotnet ef database update). Pošto je pristup code first, biznis logika sistema realizovana je kroz programski kod (servisni/aplikacioni sloj), a ne kroz okidače (trigere) u bazi.'));
-body.push(p('Baza se sastoji od sedam tabela koje odgovaraju projektnoj specifikaciji:'));
+body.push(p('Bazu čini sedam osnovnih tabela iz projektne specifikacije, uz dve dodatne tabele uvedene radi proširenih funkcionalnosti (slike proizvoda i zahtevi za obaveštenja):'));
 body.push(table(
   ['Tabela', 'Opis'],
   [
     ['Korisnici', 'Nalozi korisnika; kolona Uloga (ADMIN/CUSTOMER) nosi RBAC autorizaciju.'],
-    ['Kategorije', 'Vrste naočara (sunčane, dioptrijske, sportske...).'],
-    ['Proizvodi', 'Artikli; KolicinaNaStanju je nosilac biznis logike o lageru.'],
+    ['Kategorije', 'Vrste proizvoda (sunčane, dioptrijske, sportske naočare, kontaktna sočiva).'],
+    ['Proizvodi', 'Artikli (brend, oblik okvira, boja, vrsta stakla); KolicinaNaStanju nosi biznis logiku o lageru.'],
     ['Korpa', 'Stavke korpe — povezuje korisnika i proizvod sa količinom.'],
     ['Porudzbine', 'Porudžbine sa statusom, ukupnom cenom i adresom dostave.'],
     ['StavkePorudzbine', 'Stavke porudžbine; čuvaju jediničnu cenu u trenutku kupovine.'],
     ['Transakcije', 'Plaćanja — Stripe identifikatori, iznos, status, potvrda webhook-a.'],
+    ['SlikeProizvoda', 'Više slika po proizvodu (galerija / 360° prikaz), uređene po redosledu.'],
+    ['Obavestenja', 'Zahtevi kupaca da budu obavešteni kada proizvod ponovo bude dostupan.'],
   ],
   [2600, 6426]
 ));
@@ -155,13 +171,35 @@ body.push(p('Dva ključna poslovna pravila realizovana su u kodu:'));
 body.push(bullet('Provera stanja pri dodavanju u korpu — nije moguće dodati veću količinu nego što je dostupno na lageru.'));
 body.push(bullet('Smanjenje stanja na lageru nakon poručivanja — nakon uspešne uplate, količina na lageru se umanjuje za poručene količine, a jedinična cena se „zamrzava“ u stavkama porudžbine.'));
 body.push(h2('5.5. Pretraga, filtriranje, sortiranje i paginacija'));
-body.push(p('Lista proizvoda podržava pretragu po pojmu, filtriranje (po kategoriji, cenovnom rasponu, dostupnosti), sortiranje (po nazivu, ceni, datumu) i paginaciju. Rezultat se vraća zajedno sa metapodacima o stranicama, što omogućava efikasan prikaz velikog broja proizvoda.'));
+body.push(p('Lista proizvoda podržava pretragu po pojmu, filtriranje (po kategoriji, brendu, obliku okvira, boji, vrsti stakla, cenovnom rasponu i dostupnosti), sortiranje (po nazivu, ceni, datumu) i paginaciju. Rezultat se vraća zajedno sa metapodacima o stranicama, što omogućava efikasan prikaz velikog broja proizvoda. Filteri se prikazuju u bočnoj traci kataloga, a izabrani filteri se čuvaju u URL-u (pa su rezultati deljivi linkom).'));
+body.push(p('Pretraga je neosetljiva na dijakritike: pri unosu se slova svode na osnovni oblik (č/ć→c, đ→dj, ž→z, š→s), pa npr. unos „suncane“ pronalazi „sunčane“, a „djir“ pronalazi „Đir“.'));
 body.push(h2('5.6. Frontend'));
 body.push(p('Frontend je razvijen u Angular-u (standalone komponente). Organizovan je u celine: katalog i detalji proizvoda, autentifikacija (prijava/registracija), korpa, plaćanje, porudžbine i administratorski panel. Za podatke je obezbeđena validacija formi, a komunikacija sa API-jem ide kroz HTTP servise. JWT token se automatski dodaje na zahteve kroz interceptor.'));
 body.push(h2('5.7. Plaćanje (Stripe) i webhook'));
 body.push(p('Nakon što kupac potvrdi korpu i unese adresu, backend kreira porudžbinu i Stripe Checkout sesiju, a korisnik se preusmerava na Stripe-ovu bezbednu stranicu za plaćanje karticom (test mode). Po izvršenoj uplati, Stripe šalje webhook obaveštenje (checkout.session.completed) backend-u, koji verifikuje potpis, umanjuje stanje na lageru, označava porudžbinu kao PLACENU i evidentira transakciju. Administrator u svom panelu vidi informacije o transakciji: koji proizvod je kupljen, po kojoj ceni, u kojoj količini i od strane kog kupca.'));
 body.push(h2('5.8. Bezbednost'));
 body.push(p('Lozinke se nikada ne čuvaju u čistom obliku (BCrypt heš). Ulazni podaci se validiraju i na klijentu i na serveru. Pristup operacijama je kontrolisan ulogama, a tajne (Stripe ključevi, konekcioni string) se drže izvan verzionisanog koda.'));
+
+body.push(h2('5.9. Prikaz proizvoda — galerija i 360° prikaz'));
+body.push(p('Svaki proizvod može imati više slika koje se na stranici detalja prikazuju kao galerija sa sličicama. Ukoliko proizvod poseduje set fotografija iz uglova, dostupan je i 360° prikaz u kojem se proizvod rotira prevlačenjem mišem ili prstom. Na stranici detalja prikazuju se i specifikacija (brend, oblik okvira, boja, vrsta stakla) i opis proizvoda.'));
+
+body.push(h2('5.10. Obaveštenja o dostupnosti'));
+body.push(p('Kada proizvod nije na stanju, prijavljeni kupac može kliknuti na „Obavesti me kada bude dostupno“ i tako zabeležiti interesovanje. Administrator u svom panelu vidi listu zainteresovanih kupaca po proizvodima (sa trenutnom dostupnošću) i može označiti zahtev kao obrađen.'));
+
+body.push(h2('5.11. Izgled aplikacije'));
+body.push(p('U nastavku su prikazani karakteristični ekrani aplikacije.'));
+body.push(shot('katalog.png', 440));
+body.push(caption('Slika 3: Katalog sa bočnim filterima i mrežom proizvoda'));
+body.push(shot('detalji.png', 440));
+body.push(caption('Slika 4: Stranica proizvoda (galerija / 360°, specifikacija i opis)'));
+body.push(shot('prijava.png', 440));
+body.push(caption('Slika 5: Prijava korisnika'));
+body.push(shot('admin-proizvodi.png', 440));
+body.push(caption('Slika 6: Administratorski panel — upravljanje proizvodima'));
+body.push(shot('admin-transakcije.png', 440));
+body.push(caption('Slika 7: Administratorski panel — pregled transakcija'));
+body.push(shot('admin-obavestenja.png', 440));
+body.push(caption('Slika 8: Administratorski panel — zahtevi za obaveštenja'));
 
 // 6. Zaključak
 body.push(h1('6. Zaključak'));
@@ -171,15 +209,15 @@ body.push(p('Predloženo rešenje je praktično primenjivo i predstavlja osnovu 
 // ================= DOCUMENT =================
 const doc = new Document({
   creator: 'Mina Rakić',
-  title: 'EONIS — Projektna dokumentacija',
+  title: 'Oko Sveta — Projektna dokumentacija',
   styles: {
     default: { document: { run: { font: 'Arial', size: 22 } } },
     paragraphStyles: [
       { id: 'Heading1', name: 'Heading 1', basedOn: 'Normal', next: 'Normal', quickFormat: true,
-        run: { size: 30, bold: true, font: 'Arial', color: '1F4683' },
+        run: { size: 30, bold: true, font: 'Arial', color: '0B5650' },
         paragraph: { spacing: { before: 280, after: 160 }, outlineLevel: 0 } },
       { id: 'Heading2', name: 'Heading 2', basedOn: 'Normal', next: 'Normal', quickFormat: true,
-        run: { size: 25, bold: true, font: 'Arial', color: '2B5DAB' },
+        run: { size: 25, bold: true, font: 'Arial', color: '0F766E' },
         paragraph: { spacing: { before: 200, after: 120 }, outlineLevel: 1 } },
     ]
   },
@@ -190,7 +228,7 @@ const doc = new Document({
   sections: [{
     properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1440, right: 1440, bottom: 1440, left: 1440 } } },
     footers: { default: new Footer({ children: [ new Paragraph({ alignment: AlignmentType.CENTER,
-      children: [ new TextRun({ text: 'EONIS — Projektna dokumentacija     ', size: 18, color: '888888' }),
+      children: [ new TextRun({ text: 'Oko Sveta — Projektna dokumentacija     ', size: 18, color: '888888' }),
         new TextRun({ children: [PageNumber.CURRENT], size: 18, color: '888888' }) ] }) ] }) },
     children: [...titleBlock, ...tocBlock, ...body]
   }]
