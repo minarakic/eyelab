@@ -5,6 +5,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ProizvodiService } from '../../core/services/proizvodi.service';
 import { KorpaService } from '../../core/services/korpa.service';
+import { ObavestenjaService } from '../../core/services/obavestenja.service';
 import { AuthService } from '../../core/services/auth.service';
 import { porukaGreske } from '../../core/util/greske';
 import { Proizvod } from '../../core/models/models';
@@ -20,6 +21,7 @@ export class ProizvodDetalji implements OnInit {
   private router = inject(Router);
   private proizvodiService = inject(ProizvodiService);
   private korpaService = inject(KorpaService);
+  private obavestenjaService = inject(ObavestenjaService);
   protected auth = inject(AuthService);
 
   proizvod = signal<Proizvod | null>(null);
@@ -84,6 +86,21 @@ export class ProizvodDetalji implements OnInit {
       this.aktivnaSlika.set((this.aktivnaSlika() + korak + n) % n);
       this.poslednjiX = x;
     }
+  }
+
+  obavestiMe(): void {
+    const p = this.proizvod();
+    if (!p) return;
+    if (!this.auth.jePrijavljen()) {
+      this.router.navigate(['/prijava'], { queryParams: { povratak: `/proizvodi/${p.id}` } });
+      return;
+    }
+    this.poruka.set(null);
+    this.obavestenjaService.prijavi(p.id).subscribe({
+      next: r => this.poruka.set({ tip: 'uspeh', tekst: r.poruka }),
+      error: (e: HttpErrorResponse) =>
+        this.poruka.set({ tip: 'greska', tekst: porukaGreske(e, 'Greška pri prijavi za obaveštenje.') })
+    });
   }
 
   dodajUKorpu(): void {

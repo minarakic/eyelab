@@ -128,6 +128,18 @@ export interface Transakcija {
   stavke: TransakcijaStavka[];
 }
 
+export interface Obavestenje {
+  id: number;
+  proizvodId: number;
+  nazivProizvoda: string;
+  kolicinaNaStanju: number;
+  proizvodDostupan: boolean;
+  kupacImePrezime: string;
+  korisnikEmail: string;
+  datumZahteva: string;
+  obradjeno: boolean;
+}
+
 export interface Korisnik {
   id: number;
   ime: string;

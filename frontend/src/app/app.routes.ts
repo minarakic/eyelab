@@ -57,6 +57,10 @@ export const routes: Routes = [
       {
         path: 'transakcije',
         loadComponent: () => import('./features/admin/transakcije/admin-transakcije').then(m => m.AdminTransakcije)
+      },
+      {
+        path: 'obavestenja',
+        loadComponent: () => import('./features/admin/obavestenja/admin-obavestenja').then(m => m.AdminObavestenja)
       }
     ]
   },

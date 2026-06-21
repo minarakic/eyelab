@@ -81,6 +81,10 @@
             <input type="number" [(ngModel)]="kolicina" min="1" [max]="p.kolicinaNaStanju" />
             <button class="btn" (click)="dodajUKorpu()">Dodaj u korpu</button>
           </div>
+        } @else {
+          <button class="btn btn-outline obavesti" (click)="obavestiMe()">
+            🔔 Obavesti me kada bude dostupno
+          </button>
         }
       </div>
     </div>

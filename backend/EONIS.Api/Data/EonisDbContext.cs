@@ -18,6 +18,7 @@ public class EonisDbContext : DbContext
     public DbSet<Porudzbina> Porudzbine => Set<Porudzbina>();
     public DbSet<StavkaPorudzbine> StavkePorudzbine => Set<StavkaPorudzbine>();
     public DbSet<Transakcija> Transakcije => Set<Transakcija>();
+    public DbSet<Obavestenje> Obavestenja => Set<Obavestenje>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -32,6 +33,7 @@ public class EonisDbContext : DbContext
         modelBuilder.Entity<Porudzbina>().ToTable("Porudzbine");
         modelBuilder.Entity<StavkaPorudzbine>().ToTable("StavkePorudzbine");
         modelBuilder.Entity<Transakcija>().ToTable("Transakcije");
+        modelBuilder.Entity<Obavestenje>().ToTable("Obavestenja");
 
         // ---------- Korisnik ----------
         modelBuilder.Entity<Korisnik>(e =>
@@ -142,6 +144,16 @@ public class EonisDbContext : DbContext
                 .WithOne(p => p.Transakcija)
                 .HasForeignKey<Transakcija>(t => t.PorudzbinaId)
                 .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        // ---------- Obavestenje (zahtev za obaveštenje o dostupnosti) ----------
+        modelBuilder.Entity<Obavestenje>(e =>
+        {
+            e.HasOne(o => o.Korisnik).WithMany()
+                .HasForeignKey(o => o.KorisnikId).OnDelete(DeleteBehavior.Cascade);
+            e.HasOne(o => o.Proizvod).WithMany()
+                .HasForeignKey(o => o.ProizvodId).OnDelete(DeleteBehavior.Cascade);
+            e.HasIndex(o => new { o.KorisnikId, o.ProizvodId });
         });
 
         // ---------- Seed početnih kategorija ----------

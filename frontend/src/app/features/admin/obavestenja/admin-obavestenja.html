@@ -1,0 +1,41 @@
+@if (ucitavanje()) {
+  <p class="muted text-center">Učitavanje...</p>
+} @else if (obavestenja().length === 0) {
+  <div class="alert alert-info">Nema zahteva za obaveštenja.</div>
+} @else {
+  <div class="tabela-okvir">
+    <table class="tabela">
+      <thead>
+        <tr><th>Proizvod</th><th>Stanje</th><th>Kupac</th><th>Datum</th><th>Status</th><th></th></tr>
+      </thead>
+      <tbody>
+        @for (o of obavestenja(); track o.id) {
+          <tr>
+            <td>{{ o.nazivProizvoda }}</td>
+            <td>
+              @if (o.proizvodDostupan) {
+                <span class="badge dostupno">Dostupno ({{ o.kolicinaNaStanju }})</span>
+              } @else {
+                <span class="badge nedostupno">Nedostupno</span>
+              }
+            </td>
+            <td>
+              <div>{{ o.kupacImePrezime }}</div>
+              <div class="muted sitno">{{ o.korisnikEmail }}</div>
+            </td>
+            <td>{{ o.datumZahteva | date:'dd.MM.yyyy. HH:mm' }}</td>
+            <td>{{ o.obradjeno ? 'Obrađeno' : 'Na čekanju' }}</td>
+            <td>
+              <div class="akcije">
+                @if (!o.obradjeno) {
+                  <button class="btn btn-sm btn-outline" (click)="oznaciObradjeno(o)">Označi obrađeno</button>
+                }
+                <button class="btn btn-sm btn-danger" (click)="obrisi(o)">Obriši</button>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

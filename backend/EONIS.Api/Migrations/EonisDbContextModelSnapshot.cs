@@ -161,6 +161,35 @@ namespace EONIS.Api.Migrations
                     b.ToTable("Korpa", (string)null);
                 });
 
+            modelBuilder.Entity("EONIS.Api.Models.Obavestenje", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("DatumZahteva")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("KorisnikId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("Obradjeno")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("ProizvodId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProizvodId");
+
+                    b.HasIndex("KorisnikId", "ProizvodId");
+
+                    b.ToTable("Obavestenja", (string)null);
+                });
+
             modelBuilder.Entity("EONIS.Api.Models.Porudzbina", b =>
                 {
                     b.Property<int>("Id")
@@ -371,6 +400,25 @@ namespace EONIS.Api.Migrations
                         .WithMany("StavkeKorpe")
                         .HasForeignKey("ProizvodId")
                         .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Korisnik");
+
+                    b.Navigation("Proizvod");
+                });
+
+            modelBuilder.Entity("EONIS.Api.Models.Obavestenje", b =>
+                {
+                    b.HasOne("EONIS.Api.Models.Korisnik", "Korisnik")
+                        .WithMany()
+                        .HasForeignKey("KorisnikId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("EONIS.Api.Models.Proizvod", "Proizvod")
+                        .WithMany()
+                        .HasForeignKey("ProizvodId")
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Korisnik");
