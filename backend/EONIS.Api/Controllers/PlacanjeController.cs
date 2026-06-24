@@ -29,10 +29,8 @@ public class PlacanjeController : ControllerBase
 
     private int KorisnikId => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
-    /// <summary>
-    /// Kreira porudžbinu (status KREIRANA) iz korpe i otvara Stripe Checkout sesiju.
-    /// Stanje na lageru se NE umanjuje ovde – to se radi tek po potvrđenoj uplati (webhook).
-    /// </summary>
+    // Kreira porudžbinu, status KREIRANA iz korpe i otvara Stripe Checkout
+    // Stanje na lageru se NE umanjuje ovde – to se radi tek po potvrđenoj uplati (webhook)
     [Authorize(Roles = "CUSTOMER")]
     [HttpPost("checkout")]
     public async Task<ActionResult<object>> Checkout(KreirajPorudzbinuDto dto)
@@ -105,10 +103,8 @@ public class PlacanjeController : ControllerBase
         return Ok(new { url = session.Url, porudzbinaId = porudzbina.Id });
     }
 
-    /// <summary>
-    /// Potvrda uplate sa stranice „uspeh" – pita Stripe da li je sesija plaćena i, ako jeste,
-    /// označava porudžbinu kao PLACENU i beleži transakciju. Radi i bez pokrenutog webhook-a.
-    /// </summary>
+    // Potvrda uplate sa stranice – pita Stripe da li je sesija plaćena, ako jeste,
+    // označava porudžbinu kao PLACENU i beleži transakciju
     [Authorize(Roles = "CUSTOMER")]
     [HttpPost("potvrdi/{sessionId}")]
     public async Task<ActionResult<object>> Potvrdi(string sessionId)
@@ -134,10 +130,8 @@ public class PlacanjeController : ControllerBase
         return Ok(new { placeno = session.PaymentStatus == "paid" });
     }
 
-    /// <summary>
-    /// Stripe webhook – detektuje uspešnu uplatu (checkout.session.completed),
-    /// umanjuje stanje na lageru, označava porudžbinu kao PLACENU i beleži transakciju.
-    /// </summary>
+    // Stripe webhook – detektuje uspešnu uplatu
+    // umanjuje stanje na lageru, označava porudžbinu kao PLACENU i beleži transakciju
     [AllowAnonymous]
     [HttpPost("webhook")]
     public async Task<IActionResult> Webhook()
@@ -180,7 +174,7 @@ public class PlacanjeController : ControllerBase
             .FirstOrDefaultAsync(p => p.Id == porudzbinaId);
 
         if (porudzbina == null || porudzbina.Status == StatusPorudzbine.PLACENA)
-            return; // idempotentnost – obrađeno već ranije
+            return; 
 
         // Umanjenje stanja na lageru nakon uspešne uplate
         foreach (var s in porudzbina.Stavke)

@@ -3,7 +3,7 @@ using EONIS.Api.Models;
 
 namespace EONIS.Api.Dtos.Korisnici;
 
-/// <summary>Prikaz korisnika (bez lozinke).</summary>
+//Prikaz korisnika (bez lozinke)
 public class KorisnikDto
 {
     public int Id { get; set; }
@@ -17,7 +17,7 @@ public class KorisnikDto
     public DateTime DatumRegistracije { get; set; }
 }
 
-/// <summary>Izmena korisnika od strane administratora (uključujući ulogu i status).</summary>
+//Izmena korisnika od strane administratora
 public class IzmeniKorisnikaDto
 {
     [Required, MaxLength(100)]
@@ -38,7 +38,7 @@ public class IzmeniKorisnikaDto
     public bool Aktivan { get; set; }
 }
 
-/// <summary>Izmena sopstvenog profila (korisnik ne menja email ni ulogu).</summary>
+//Izmena sopstvenog profila - korisnik ne menja email ni ulogu
 public class IzmeniProfilDto
 {
     [Required, MaxLength(100)]

@@ -15,7 +15,7 @@ public class KategorijeController : ControllerBase
     private readonly EonisDbContext _db;
     public KategorijeController(EonisDbContext db) => _db = db;
 
-    /// <summary>Sve kategorije (javno dostupno).</summary>
+    //Sve kategorije
     [HttpGet]
     public async Task<ActionResult<IEnumerable<KategorijaDto>>> Sve()
     {
@@ -32,7 +32,7 @@ public class KategorijeController : ControllerBase
         return Ok(kategorije);
     }
 
-    /// <summary>Jedna kategorija po Id-u.</summary>
+    //Jedna kategorija po id
     [HttpGet("{id:int}")]
     public async Task<ActionResult<KategorijaDto>> Jedna(int id)
     {
@@ -49,7 +49,7 @@ public class KategorijeController : ControllerBase
         });
     }
 
-    /// <summary>Kreiranje kategorije (samo ADMIN).</summary>
+    //Kreiranje kategorije 
     [Authorize(Roles = "ADMIN")]
     [HttpPost]
     public async Task<ActionResult<KategorijaDto>> Kreiraj(SacuvajKategorijuDto dto)
@@ -68,7 +68,7 @@ public class KategorijeController : ControllerBase
         });
     }
 
-    /// <summary>Izmena kategorije (samo ADMIN).</summary>
+    //Izmena kategorije 
     [Authorize(Roles = "ADMIN")]
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Izmeni(int id, SacuvajKategorijuDto dto)
@@ -87,7 +87,7 @@ public class KategorijeController : ControllerBase
         return NoContent();
     }
 
-    /// <summary>Brisanje kategorije (samo ADMIN). Nije moguće ako sadrži proizvode.</summary>
+    //Brisanje kategorije, nije moguće ako sadrži proizvode
     [Authorize(Roles = "ADMIN")]
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Obrisi(int id)

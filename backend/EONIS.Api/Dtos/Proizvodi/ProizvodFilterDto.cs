@@ -1,9 +1,9 @@
 namespace EONIS.Api.Dtos.Proizvodi;
 
-/// <summary>Parametri za pretragu, filtriranje, sortiranje i paginaciju proizvoda.</summary>
+//Pretraga, filtriranje, sortiranje i paginacija
 public class ProizvodFilterDto
 {
-    /// <summary>Pojam za pretragu (po nazivu i opisu).</summary>
+    /// Pojam pretrage
     public string? Pojam { get; set; }
 
     public int? KategorijaId { get; set; }
@@ -17,7 +17,7 @@ public class ProizvodFilterDto
     public string? Boja { get; set; }
     public string? VrstaStakla { get; set; }
 
-    /// <summary>Polje za sortiranje: naziv | cena | datum (podrazumevano naziv).</summary>
+    //Sortiranje: naziv, cena, datum 
     public string? SortBy { get; set; }
     public bool SortOpadajuce { get; set; }
 

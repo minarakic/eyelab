@@ -2,14 +2,14 @@ using System.ComponentModel.DataAnnotations;
 
 namespace EONIS.Api.Dtos.Obavestenja;
 
-/// <summary>Zahtev za obaveštenje (kupac šalje samo proizvod).</summary>
+//Zahtev za obaveštenje
 public class KreirajObavestenjeDto
 {
     [Required]
     public int ProizvodId { get; set; }
 }
 
-/// <summary>Prikaz zahteva za obaveštenje (admin).</summary>
+//Prikaz zahteva za obaveštenje
 public class ObavestenjeDto
 {
     public int Id { get; set; }

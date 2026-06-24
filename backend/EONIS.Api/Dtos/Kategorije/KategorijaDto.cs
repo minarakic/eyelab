@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace EONIS.Api.Dtos.Kategorije;
 
-/// <summary>Prikaz kategorije.</summary>
+//Prikaz kategorije
 public class KategorijaDto
 {
     public int Id { get; set; }
@@ -12,7 +12,7 @@ public class KategorijaDto
     public int BrojProizvoda { get; set; }
 }
 
-/// <summary>Podaci za kreiranje/izmenu kategorije.</summary>
+//Podaci za kreiranje/izmenu kategorije
 public class SacuvajKategorijuDto
 {
     [Required, MaxLength(100)]

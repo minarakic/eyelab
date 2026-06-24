@@ -19,7 +19,7 @@ public class KorpaController : ControllerBase
 
     private int KorisnikId => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
-    /// <summary>Sadržaj korpe trenutno prijavljenog korisnika.</summary>
+    /// <summary>Sadržaj korpe trenutno prijavljenog korisnika</summary>
     [HttpGet]
     public async Task<ActionResult<KorpaDto>> Moja()
     {
@@ -47,10 +47,8 @@ public class KorpaController : ControllerBase
         });
     }
 
-    /// <summary>
-    /// Dodavanje proizvoda u korpu. Biznis pravilo: ukupna tražena količina ne sme
-    /// premašiti raspoloživo stanje na lageru.
-    /// </summary>
+    // Dodavanje proizvoda u korpu, ukupna tražena količina ne sme
+    // premašiti raspoloživo stanje na lageru.
     [HttpPost]
     public async Task<ActionResult<KorpaDto>> Dodaj(DodajUKorpuDto dto)
     {
@@ -87,7 +85,7 @@ public class KorpaController : ControllerBase
         return await Moja();
     }
 
-    /// <summary>Izmena količine stavke u korpi (uz proveru stanja).</summary>
+    //Izmena količine stavke u korpi (uz proveru stanja)
     [HttpPut("{id:int}")]
     public async Task<ActionResult<KorpaDto>> Izmeni(int id, IzmeniKolicinuDto dto)
     {
@@ -104,7 +102,7 @@ public class KorpaController : ControllerBase
         return await Moja();
     }
 
-    /// <summary>Uklanjanje jedne stavke iz korpe.</summary>
+    //Uklanjanje stavke iz korpe
     [HttpDelete("{id:int}")]
     public async Task<ActionResult<KorpaDto>> Ukloni(int id)
     {
@@ -117,7 +115,7 @@ public class KorpaController : ControllerBase
         return await Moja();
     }
 
-    /// <summary>Pražnjenje cele korpe.</summary>
+    //Pražnjenje cele korpe
     [HttpDelete]
     public async Task<IActionResult> Isprazni()
     {

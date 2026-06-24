@@ -10,7 +10,7 @@ using Microsoft.OpenApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// ---------- Servisi ----------
+//Servisi
 
 // EF Core – SQL Server (code first)
 builder.Services.AddDbContext<EonisDbContext>(options =>
@@ -75,7 +75,7 @@ builder.Services.AddSwaggerGen(c =>
 
 var app = builder.Build();
 
-// ---------- Pipeline ----------
+//Pipeline 
 
 // Globalna obrada izuzetaka (mora biti prva)
 app.UseMiddleware<ExceptionMiddleware>();
@@ -87,7 +87,7 @@ if (app.Environment.IsDevelopment())
 }
 else
 {
-    // HTTPS redirekcija samo van razvoja (da Angular dev server može da zove http API bez problema)
+    // HTTPS redirekcija samo van razvoja
     app.UseHttpsRedirection();
 }
 

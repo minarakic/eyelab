@@ -4,10 +4,8 @@
 
 namespace EONIS.Api.Migrations
 {
-    /// <inheritdoc />
     public partial class ProsireniProizvodISlike : Migration
     {
-        /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.AddColumn<string>(
@@ -70,7 +68,6 @@ namespace EONIS.Api.Migrations
                 column: "ProizvodId");
         }
 
-        /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(

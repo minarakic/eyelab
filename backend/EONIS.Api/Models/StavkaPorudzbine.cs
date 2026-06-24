@@ -1,9 +1,7 @@
 namespace EONIS.Api.Models;
 
-/// <summary>
-/// Stavka porudžbine – asocijativna klasa između Porudžbine i Proizvoda.
-/// JedinicnaCena se „zamrzava“ u trenutku poručivanja (ne menja se kasnijom promenom cene proizvoda).
-/// </summary>
+// Stavka porudžbine 
+// JedinicnaCena se „zamrzava“ u trenutku poručivanja
 public class StavkaPorudzbine
 {
     public int Id { get; set; }

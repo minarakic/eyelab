@@ -1,9 +1,6 @@
 namespace EONIS.Api.Models;
 
-/// <summary>
-/// Zahtev korisnika da bude obavešten kada proizvod ponovo bude dostupan.
-/// (Beleži se interesovanje; admin vidi listu zainteresovanih.)
-/// </summary>
+// Zahtev korisnika da bude obavešten kada proizvod ponovo bude dostupan
 public class Obavestenje
 {
     public int Id { get; set; }

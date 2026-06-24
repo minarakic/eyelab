@@ -1,6 +1,6 @@
 namespace EONIS.Api.Dtos.Auth;
 
-/// <summary>Odgovor nakon uspešne registracije/prijave – sadrži JWT token i osnovne podatke.</summary>
+//Odgovor nakon uspešne registracije/prijave - JWT token i osnovni podaci
 public class AuthOdgovorDto
 {
     public int KorisnikId { get; set; }

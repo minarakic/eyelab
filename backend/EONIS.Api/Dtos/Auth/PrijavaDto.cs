@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace EONIS.Api.Dtos.Auth;
 
-/// <summary>Podaci za prijavu (login) korisnika.</summary>
+//Podaci za prijavu korisnika
 public class PrijavaDto
 {
     [Required, EmailAddress]

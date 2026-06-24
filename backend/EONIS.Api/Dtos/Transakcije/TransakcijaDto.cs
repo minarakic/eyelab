@@ -3,7 +3,7 @@ using EONIS.Api.Models;
 
 namespace EONIS.Api.Dtos.Transakcije;
 
-/// <summary>Stavka (proizvod) vezana za transakciju – preko porudžbine.</summary>
+//Stavka vezana za transakciju
 public class TransakcijaStavkaDto
 {
     public int ProizvodId { get; set; }
@@ -13,10 +13,7 @@ public class TransakcijaStavkaDto
     public decimal UkupnaCena => JedinicnaCena * Kolicina;
 }
 
-/// <summary>
-/// Prikaz transakcije sa svim podacima koje administrator vidi u svom panelu:
-/// koji proizvod je kupljen, po kojoj ceni, u kojoj količini i od strane kog kupca.
-/// </summary>
+// Prikaz transakcije sa svim podacima koje administrator vidi u svom panelu
 public class TransakcijaDto
 {
     public int Id { get; set; }
@@ -36,7 +33,7 @@ public class TransakcijaDto
     public IEnumerable<TransakcijaStavkaDto> Stavke { get; set; } = Enumerable.Empty<TransakcijaStavkaDto>();
 }
 
-/// <summary>Podaci za kreiranje transakcije (ručno; u praksi je kreira Stripe webhook).</summary>
+//Podaci za kreiranje transakcije
 public class KreirajTransakcijuDto
 {
     [Required]
@@ -55,7 +52,7 @@ public class KreirajTransakcijuDto
     public bool WebhookVerifikovan { get; set; }
 }
 
-/// <summary>Izmena statusa transakcije.</summary>
+//Izmena statusa transakcije
 public class IzmeniStatusTransakcijeDto
 {
     [Required]

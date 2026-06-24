@@ -16,7 +16,7 @@ public class TransakcijeController : ControllerBase
     private readonly EonisDbContext _db;
     public TransakcijeController(EonisDbContext db) => _db = db;
 
-    /// <summary>Sve transakcije (samo ADMIN), uz opcioni filter po statusu.</summary>
+    //Sve transakcije
     [HttpGet]
     public async Task<ActionResult<IEnumerable<TransakcijaDto>>> Sve([FromQuery] StatusTransakcije? status)
     {
@@ -27,12 +27,12 @@ public class TransakcijeController : ControllerBase
         return Ok(await upit.OrderByDescending(t => t.DatumPlacanja).ToListAsync());
     }
 
-    /// <summary>Jedna transakcija po Id-u.</summary>
+    //Jedna transakcija po id
     [HttpGet("{id:int}")]
     public async Task<ActionResult<TransakcijaDto>> Jedna(int id) =>
         Ok(await UcitajDto(id));
 
-    /// <summary>Transakcija za datu porudžbinu.</summary>
+    //Transakcija za datu porudžbinu 
     [HttpGet("porudzbina/{porudzbinaId:int}")]
     public async Task<ActionResult<TransakcijaDto>> ZaPorudzbinu(int porudzbinaId)
     {
@@ -41,7 +41,7 @@ public class TransakcijeController : ControllerBase
         return Ok(t);
     }
 
-    /// <summary>Kreiranje transakcije (u praksi je kreira Stripe webhook – Zadatak IV).</summary>
+    //Kreiranje transakcije
     [HttpPost]
     public async Task<ActionResult<TransakcijaDto>> Kreiraj(KreirajTransakcijuDto dto)
     {
@@ -66,7 +66,7 @@ public class TransakcijeController : ControllerBase
         return CreatedAtAction(nameof(Jedna), new { id = t.Id }, await UcitajDto(t.Id));
     }
 
-    /// <summary>Izmena statusa transakcije.</summary>
+    //Izmena statusa transakcije
     [HttpPut("{id:int}/status")]
     public async Task<ActionResult<TransakcijaDto>> IzmeniStatus(int id, IzmeniStatusTransakcijeDto dto)
     {
@@ -78,7 +78,7 @@ public class TransakcijeController : ControllerBase
         return Ok(await UcitajDto(id));
     }
 
-    /// <summary>Brisanje transakcije.</summary>
+    //Brisanje transakcije
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Obrisi(int id)
     {
@@ -90,7 +90,6 @@ public class TransakcijeController : ControllerBase
         return NoContent();
     }
 
-    // --------- pomoćne metode ---------
 
     private IQueryable<TransakcijaDto> Upit() =>
         _db.Transakcije

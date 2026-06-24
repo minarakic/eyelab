@@ -1,6 +1,6 @@
 namespace EONIS.Api.Models;
 
-/// <summary>Proizvod (artikal) u prodaji. KolicinaNaStanju je nosilac biznis logike o lageru.</summary>
+//Proizvod u prodaji
 public class Proizvod
 {
     public int Id { get; set; }

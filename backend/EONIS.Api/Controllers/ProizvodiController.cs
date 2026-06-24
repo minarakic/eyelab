@@ -16,9 +16,7 @@ public class ProizvodiController : ControllerBase
     private readonly EonisDbContext _db;
     public ProizvodiController(EonisDbContext db) => _db = db;
 
-    /// <summary>
-    /// Lista proizvoda sa pretragom, filtriranjem, sortiranjem i paginacijom (javno dostupno).
-    /// </summary>
+    // Lista proizvoda sa pretragom, filtriranjem, sortiranjem i paginacijom
     [HttpGet]
     public async Task<ActionResult<StranicniRezultat<ProizvodDto>>> Lista([FromQuery] ProizvodFilterDto filter)
     {
@@ -27,7 +25,7 @@ public class ProizvodiController : ControllerBase
 
         var upit = _db.Proizvodi.Include(p => p.Kategorija).AsQueryable();
 
-        // Pretraga (neosetljiva na dijakritike: č/ć→c, đ→dj, ž→z, š→s)
+        // Pretraga
         if (!string.IsNullOrWhiteSpace(filter.Pojam))
         {
             var q = NormalizujPojam(filter.Pojam);
@@ -100,7 +98,7 @@ public class ProizvodiController : ControllerBase
         });
     }
 
-    /// <summary>Dostupne vrednosti za filtere (brend, oblik okvira, boja, vrsta stakla).</summary>
+    //Dostupne vrednosti za filtere 
     [HttpGet("filteri")]
     public async Task<ActionResult<object>> Filteri()
     {
@@ -113,7 +111,7 @@ public class ProizvodiController : ControllerBase
         });
     }
 
-    /// <summary>Jedan proizvod po Id-u (sa slikama).</summary>
+    //Jedan proizvod po id
     [HttpGet("{id:int}")]
     public async Task<ActionResult<ProizvodDto>> Jedan(int id)
     {
@@ -125,7 +123,7 @@ public class ProizvodiController : ControllerBase
         return Ok(MapToDto(p));
     }
 
-    /// <summary>Kreiranje proizvoda (samo ADMIN).</summary>
+    //Kreiranje proizvoda
     [Authorize(Roles = "ADMIN")]
     [HttpPost]
     public async Task<ActionResult<ProizvodDto>> Kreiraj(SacuvajProizvodDto dto)
@@ -154,7 +152,7 @@ public class ProizvodiController : ControllerBase
         return CreatedAtAction(nameof(Jedan), new { id = p.Id }, MapToDto(p));
     }
 
-    /// <summary>Izmena proizvoda (samo ADMIN).</summary>
+    //Izmena proizvoda
     [Authorize(Roles = "ADMIN")]
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Izmeni(int id, SacuvajProizvodDto dto)
@@ -176,7 +174,7 @@ public class ProizvodiController : ControllerBase
         p.Boja = dto.Boja;
         p.VrstaStakla = dto.VrstaStakla;
 
-        // Sinhronizacija slika (obriši stare, dodaj nove po redosledu)
+        // Sinhronizacija slika 
         _db.SlikeProizvoda.RemoveRange(p.Slike);
         p.Slike = NapraviSlike(dto.SlikeUrls);
 
@@ -184,7 +182,7 @@ public class ProizvodiController : ControllerBase
         return NoContent();
     }
 
-    /// <summary>Brisanje proizvoda (samo ADMIN). Nije moguće ako je u korpama ili porudžbinama.</summary>
+    //Brisanje proizvoda, nije moguće ako je u korpi ili porudžbinama
     [Authorize(Roles = "ADMIN")]
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Obrisi(int id)
@@ -202,7 +200,6 @@ public class ProizvodiController : ControllerBase
         return NoContent();
     }
 
-    // --------- pomoćne metode ---------
 
     private async Task<List<string>> DistinctVrednosti(System.Linq.Expressions.Expression<Func<Proizvod, string?>> izbor)
     {
@@ -214,7 +211,6 @@ public class ProizvodiController : ControllerBase
             .ToListAsync();
     }
 
-    /// <summary>Svodi pojam na ASCII oblik radi pretrage neosetljive na dijakritike.</summary>
     private static string NormalizujPojam(string s) =>
         s.Trim().ToLowerInvariant()
             .Replace("č", "c").Replace("ć", "c").Replace("đ", "dj").Replace("ž", "z").Replace("š", "s");

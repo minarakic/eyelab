@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace EONIS.Api.Dtos.Proizvodi;
 
-/// <summary>Prikaz proizvoda.</summary>
+//Prikaz proizvoda
 public class ProizvodDto
 {
     public int Id { get; set; }
@@ -26,7 +26,7 @@ public class ProizvodDto
     public List<string> Slike { get; set; } = new();
 }
 
-/// <summary>Podaci za kreiranje/izmenu proizvoda.</summary>
+//Kreiranje/izmena proizvoda
 public class SacuvajProizvodDto
 {
     [Required, MaxLength(200)]
@@ -54,6 +54,6 @@ public class SacuvajProizvodDto
     [MaxLength(60)] public string? Boja { get; set; }
     [MaxLength(100)] public string? VrstaStakla { get; set; }
 
-    /// <summary>Lista URL-ova dodatnih slika (redosled = redosled u listi).</summary>
+    //Lista URL-ova dodatnih slika 
     public List<string> SlikeUrls { get; set; } = new();
 }

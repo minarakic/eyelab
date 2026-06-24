@@ -19,7 +19,7 @@ public class KorisniciController : ControllerBase
 
     private int KorisnikId => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
-    /// <summary>Lista korisnika sa pretragom i paginacijom (samo ADMIN).</summary>
+    //Lista korisnika sa pretragom i paginacijom 
     [Authorize(Roles = "ADMIN")]
     [HttpGet]
     public async Task<ActionResult<StranicniRezultat<KorisnikDto>>> Lista(
@@ -59,7 +59,7 @@ public class KorisniciController : ControllerBase
         });
     }
 
-    /// <summary>Jedan korisnik (samo ADMIN).</summary>
+    //Jedan korisnik
     [Authorize(Roles = "ADMIN")]
     [HttpGet("{id:int}")]
     public async Task<ActionResult<KorisnikDto>> Jedan(int id)
@@ -69,7 +69,7 @@ public class KorisniciController : ControllerBase
         return Ok(MapDto(k));
     }
 
-    /// <summary>Izmena korisnika – uloga i status (samo ADMIN).</summary>
+    //Izmena korisnika – uloga i status
     [Authorize(Roles = "ADMIN")]
     [HttpPut("{id:int}")]
     public async Task<ActionResult<KorisnikDto>> Izmeni(int id, IzmeniKorisnikaDto dto)
@@ -87,7 +87,7 @@ public class KorisniciController : ControllerBase
         return Ok(MapDto(k));
     }
 
-    /// <summary>Brisanje korisnika (samo ADMIN). Nije moguće ako ima porudžbine.</summary>
+    //Brisanje korisnika, nije moguće ako ima porudžbine
     [Authorize(Roles = "ADMIN")]
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Obrisi(int id)
@@ -106,7 +106,7 @@ public class KorisniciController : ControllerBase
         return NoContent();
     }
 
-    /// <summary>Izmena sopstvenog profila (svaki prijavljeni korisnik).</summary>
+    //Izmena sopstvenog profila
     [HttpPut("profil")]
     public async Task<ActionResult<KorisnikDto>> IzmeniProfil(IzmeniProfilDto dto)
     {

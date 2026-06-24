@@ -20,13 +20,7 @@ public class PorudzbineController : ControllerBase
     private int KorisnikId => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
     private bool JeAdmin => User.IsInRole("ADMIN");
 
-    /// <summary>
-    /// Kreiranje porudžbine iz korpe (checkout). Biznis logika:
-    /// 1) ponovo se proverava stanje za sve stavke,
-    /// 2) jedinična cena se „zamrzava“ u stavkama porudžbine,
-    /// 3) stanje na lageru se umanjuje za poručene količine,
-    /// 4) korpa se prazni. Sve se izvršava atomski (jedan SaveChanges = jedna transakcija).
-    /// </summary>
+    // Kreiranje porudžbine iz korpe (checkout)
     [Authorize(Roles = "CUSTOMER")]
     [HttpPost]
     public async Task<ActionResult<PorudzbinaDto>> Kreiraj(KreirajPorudzbinuDto dto)
@@ -39,7 +33,7 @@ public class PorudzbineController : ControllerBase
         if (stavkeKorpe.Count == 0)
             throw new BusinessException("Korpa je prazna – nije moguće kreirati porudžbinu.");
 
-        // 1) Ponovna provera dostupnosti i stanja
+        //Ponovna provera dostupnosti i stanja
         foreach (var sk in stavkeKorpe)
         {
             if (!sk.Proizvod!.Dostupan)
@@ -58,16 +52,16 @@ public class PorudzbineController : ControllerBase
             {
                 ProizvodId = sk.ProizvodId,
                 Kolicina = sk.Kolicina,
-                JedinicnaCena = sk.Proizvod!.Cena   // 2) zamrznuta cena
+                JedinicnaCena = sk.Proizvod!.Cena   // zamrznuta cena
             }).ToList()
         };
         porudzbina.UkupnaCena = porudzbina.Stavke.Sum(s => s.JedinicnaCena * s.Kolicina);
 
-        // 3) Smanjenje stanja na lageru
+        //  Smanjenje stanja na lageru
         foreach (var sk in stavkeKorpe)
             sk.Proizvod!.KolicinaNaStanju -= sk.Kolicina;
 
-        // 4) Pražnjenje korpe
+        //  Pražnjenje korpe
         _db.Korpa.RemoveRange(stavkeKorpe);
         _db.Porudzbine.Add(porudzbina);
 
@@ -77,7 +71,7 @@ public class PorudzbineController : ControllerBase
         return CreatedAtAction(nameof(Jedna), new { id = porudzbina.Id }, rezultat);
     }
 
-    /// <summary>Porudžbine trenutno prijavljenog korisnika.</summary>
+    //Porudžbine trenutno prijavljenog korisnika
     [Authorize(Roles = "CUSTOMER")]
     [HttpGet("moje")]
     public async Task<ActionResult<IEnumerable<PorudzbinaDto>>> Moje()
@@ -89,7 +83,7 @@ public class PorudzbineController : ControllerBase
         return Ok(porudzbine);
     }
 
-    /// <summary>Sve porudžbine (samo ADMIN), uz opcioni filter po statusu.</summary>
+    //Sve porudžbine
     [Authorize(Roles = "ADMIN")]
     [HttpGet]
     public async Task<ActionResult<IEnumerable<PorudzbinaDto>>> Sve([FromQuery] StatusPorudzbine? status)
@@ -102,7 +96,7 @@ public class PorudzbineController : ControllerBase
         return Ok(porudzbine);
     }
 
-    /// <summary>Jedna porudžbina – vlasnik ili admin.</summary>
+    //Jedna porudžbina
     [HttpGet("{id:int}")]
     public async Task<ActionResult<PorudzbinaDto>> Jedna(int id)
     {
@@ -112,11 +106,7 @@ public class PorudzbineController : ControllerBase
         return Ok(p);
     }
 
-    /// <summary>
-    /// Izmena statusa porudžbine (samo ADMIN).
-    /// Ako se status postavlja na PLACENA, automatski se kreira transakcija
-    /// (ukoliko već ne postoji) i umanjuju se zalihe na lageru (idempotentno).
-    /// </summary>
+    // Izmena statusa porudžbine 
     [Authorize(Roles = "ADMIN")]
     [HttpPut("{id:int}/status")]
     public async Task<ActionResult<PorudzbinaDto>> IzmeniStatus(int id, IzmeniStatusDto dto)
@@ -130,10 +120,8 @@ public class PorudzbineController : ControllerBase
         var prethodniStatus = p.Status;
         p.Status = dto.Status;
 
-        // Kada se porudžbina označava kao PLACENA, kreiramo transakciju i umanjujemo zalihe
         if (dto.Status == StatusPorudzbine.PLACENA && prethodniStatus != StatusPorudzbine.PLACENA)
         {
-            // Umanjivanje zaliha (samo ako nije ranije urađeno kroz Stripe webhook)
             if (prethodniStatus == StatusPorudzbine.KREIRANA)
             {
                 foreach (var stavka in p.Stavke)
@@ -142,12 +130,10 @@ public class PorudzbineController : ControllerBase
                         stavka.Proizvod.KolicinaNaStanju = Math.Max(0, stavka.Proizvod.KolicinaNaStanju - stavka.Kolicina);
                 }
 
-                // Pražnjenje korpe kupca (ako nije prazna)
                 var korpa = _db.Korpa.Where(k => k.KorisnikId == p.KorisnikId);
                 _db.Korpa.RemoveRange(korpa);
             }
 
-            // Kreiranje transakcije ako još ne postoji
             if (p.Transakcija == null)
             {
                 p.Transakcija = new Transakcija
@@ -167,7 +153,6 @@ public class PorudzbineController : ControllerBase
         return Ok(await UcitajDto(id));
     }
 
-    // --------- pomoćne metode ---------
 
     private IQueryable<PorudzbinaDto> Upit() =>
         _db.Porudzbine

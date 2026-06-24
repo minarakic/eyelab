@@ -3,10 +3,9 @@ using EONIS.Api.Exceptions;
 
 namespace EONIS.Api.Middleware;
 
-/// <summary>
-/// Globalni middleware koji hvata sve izuzetke i vraća konzistentan JSON odgovor (ProblemDetails stil).
-/// Poznati (AppException) se mapiraju na odgovarajući status kod; ostali na 500.
-/// </summary>
+
+// Globalni middleware hvata sve izuzetke i vraća JSON odgovor
+// AppException se mapiraju na odgovarajući status kod; ostali na 500.
 public class ExceptionMiddleware
 {
     private readonly RequestDelegate _next;

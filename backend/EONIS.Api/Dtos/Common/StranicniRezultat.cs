@@ -1,6 +1,6 @@
 namespace EONIS.Api.Dtos.Common;
 
-/// <summary>Rezultat sa paginacijom – lista stavki + metapodaci o stranicama.</summary>
+//Rezultat sa paginacijom – lista stavki + metapodaci o stranicama
 public class StranicniRezultat<T>
 {
     public IEnumerable<T> Stavke { get; set; } = Enumerable.Empty<T>();

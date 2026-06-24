@@ -19,7 +19,7 @@ public class ObavestenjaController : ControllerBase
 
     private int KorisnikId => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
-    /// <summary>Kupac traži obaveštenje kada proizvod ponovo bude dostupan.</summary>
+    //Kupac traži obaveštenje kada proizvod ponovo bude dostupan
     [HttpPost]
     public async Task<IActionResult> Kreiraj(KreirajObavestenjeDto dto)
     {
@@ -38,7 +38,7 @@ public class ObavestenjaController : ControllerBase
         return Ok(new { poruka = "Obavestićemo vas kada proizvod bude dostupan." });
     }
 
-    /// <summary>Sve zahteve za obaveštenja vidi administrator.</summary>
+    //Sve zahteve za obaveštenja vidi administrator
     [Authorize(Roles = "ADMIN")]
     [HttpGet]
     public async Task<ActionResult<IEnumerable<ObavestenjeDto>>> Sve([FromQuery] bool? samoNeobradjena)
@@ -70,7 +70,7 @@ public class ObavestenjaController : ControllerBase
         return Ok(lista);
     }
 
-    /// <summary>Označavanje zahteva kao obrađenog (admin).</summary>
+    //Označavanje zahteva kao obrađenog
     [Authorize(Roles = "ADMIN")]
     [HttpPut("{id:int}/obradjeno")]
     public async Task<IActionResult> Obradjeno(int id)
@@ -82,7 +82,7 @@ public class ObavestenjaController : ControllerBase
         return NoContent();
     }
 
-    /// <summary>Brisanje zahteva (admin).</summary>
+    //Brisanje zahteva
     [Authorize(Roles = "ADMIN")]
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Obrisi(int id)

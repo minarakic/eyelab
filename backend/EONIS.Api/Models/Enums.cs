@@ -1,13 +1,13 @@
 namespace EONIS.Api.Models;
 
-/// <summary>Uloga korisnika u sistemu (RBAC).</summary>
+//Uloga korisnika u sistemu
 public enum Uloga
 {
     ADMIN,
     CUSTOMER
 }
 
-/// <summary>Status porudžbine kroz njen životni ciklus.</summary>
+//Status porudžbine kroz njen životni ciklus
 public enum StatusPorudzbine
 {
     KREIRANA,
@@ -17,7 +17,7 @@ public enum StatusPorudzbine
     OTKAZANA
 }
 
-/// <summary>Status transakcije (plaćanja preko Stripe-a).</summary>
+//Status transakcije - plaćanja preko Stripe
 public enum StatusTransakcije
 {
     NA_CEKANJU,

@@ -3,9 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace EONIS.Api.Data;
 
-/// <summary>
-/// EF Core kontekst baze (code first). Mapira domenske klase na 7 tabela iz projektne specifikacije.
-/// </summary>
+// EF Core kontekst baze mapira domenske klase na 7 tabela
 public class EonisDbContext : DbContext
 {
     public EonisDbContext(DbContextOptions<EonisDbContext> options) : base(options) { }
@@ -24,7 +22,6 @@ public class EonisDbContext : DbContext
     {
         base.OnModelCreating(modelBuilder);
 
-        // ---------- Nazivi tabela (prema specifikaciji) ----------
         modelBuilder.Entity<Korisnik>().ToTable("Korisnici");
         modelBuilder.Entity<Kategorija>().ToTable("Kategorije");
         modelBuilder.Entity<Proizvod>().ToTable("Proizvodi");
@@ -35,7 +32,7 @@ public class EonisDbContext : DbContext
         modelBuilder.Entity<Transakcija>().ToTable("Transakcije");
         modelBuilder.Entity<Obavestenje>().ToTable("Obavestenja");
 
-        // ---------- Korisnik ----------
+        //Korisnik
         modelBuilder.Entity<Korisnik>(e =>
         {
             e.Property(k => k.Ime).IsRequired().HasMaxLength(100);
@@ -48,7 +45,7 @@ public class EonisDbContext : DbContext
             e.HasIndex(k => k.Email).IsUnique();
         });
 
-        // ---------- Kategorija ----------
+        //Kategorija
         modelBuilder.Entity<Kategorija>(e =>
         {
             e.Property(k => k.Naziv).IsRequired().HasMaxLength(100);
@@ -57,7 +54,7 @@ public class EonisDbContext : DbContext
             e.HasIndex(k => k.Naziv).IsUnique();
         });
 
-        // ---------- Proizvod ----------
+        //Proizvod
         modelBuilder.Entity<Proizvod>(e =>
         {
             e.Property(p => p.Naziv).IsRequired().HasMaxLength(200);
@@ -75,7 +72,7 @@ public class EonisDbContext : DbContext
                 .OnDelete(DeleteBehavior.Restrict);
         });
 
-        // ---------- SlikaProizvoda ----------
+        //SlikaProizvoda
         modelBuilder.Entity<SlikaProizvoda>(e =>
         {
             e.Property(s => s.Url).IsRequired().HasMaxLength(1000);
@@ -85,7 +82,7 @@ public class EonisDbContext : DbContext
                 .OnDelete(DeleteBehavior.Cascade);
         });
 
-        // ---------- Korpa (stavke korpe) ----------
+        //Korpa - stavke korpe
         modelBuilder.Entity<Korpa>(e =>
         {
             e.HasOne(s => s.Korisnik)
@@ -102,7 +99,7 @@ public class EonisDbContext : DbContext
             e.HasIndex(s => new { s.KorisnikId, s.ProizvodId }).IsUnique();
         });
 
-        // ---------- Porudzbina ----------
+        //Porudzbina 
         modelBuilder.Entity<Porudzbina>(e =>
         {
             e.Property(p => p.Status).HasConversion<string>().HasMaxLength(20);
@@ -116,7 +113,7 @@ public class EonisDbContext : DbContext
                 .OnDelete(DeleteBehavior.Restrict);
         });
 
-        // ---------- StavkaPorudzbine ----------
+        //StavkaPorudzbine
         modelBuilder.Entity<StavkaPorudzbine>(e =>
         {
             e.Property(s => s.JedinicnaCena).HasPrecision(18, 2);
@@ -132,7 +129,7 @@ public class EonisDbContext : DbContext
                 .OnDelete(DeleteBehavior.Restrict);
         });
 
-        // ---------- Transakcija (1:1 sa porudžbinom) ----------
+        //Transakcija
         modelBuilder.Entity<Transakcija>(e =>
         {
             e.Property(t => t.Iznos).HasPrecision(18, 2);
@@ -146,7 +143,7 @@ public class EonisDbContext : DbContext
                 .OnDelete(DeleteBehavior.Cascade);
         });
 
-        // ---------- Obavestenje (zahtev za obaveštenje o dostupnosti) ----------
+        //Obavestenje - zahtev za obaveštenje o dostupnosti
         modelBuilder.Entity<Obavestenje>(e =>
         {
             e.HasOne(o => o.Korisnik).WithMany()
@@ -156,7 +153,7 @@ public class EonisDbContext : DbContext
             e.HasIndex(o => new { o.KorisnikId, o.ProizvodId });
         });
 
-        // ---------- Seed početnih kategorija ----------
+        //Seed početnih kategorija
         modelBuilder.Entity<Kategorija>().HasData(
             new Kategorija { Id = 1, Naziv = "Sunčane naočare", Opis = "Naočare za sunce sa UV zaštitom" },
             new Kategorija { Id = 2, Naziv = "Dioptrijske naočare", Opis = "Naočare sa dioptrijskim staklima" },

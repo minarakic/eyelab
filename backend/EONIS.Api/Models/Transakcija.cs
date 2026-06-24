@@ -1,6 +1,6 @@
 namespace EONIS.Api.Models;
 
-/// <summary>Transakcija (plaćanje) povezana sa porudžbinom, sa podacima iz Stripe-a.</summary>
+//Plaćanje povezano sa porudžbinom, sa podacima iz Stripe-a
 public class Transakcija
 {
     public int Id { get; set; }

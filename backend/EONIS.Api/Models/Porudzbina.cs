@@ -1,6 +1,6 @@
 namespace EONIS.Api.Models;
 
-/// <summary>Porudžbina korisnika sa svojim stavkama i pridruženom transakcijom.</summary>
+//Porudžbina korisnika sa svojim stavkama i transakcijom
 public class Porudzbina
 {
     public int Id { get; set; }
@@ -18,6 +18,6 @@ public class Porudzbina
     public ICollection<StavkaPorudzbine> Stavke { get; set; } = new List<StavkaPorudzbine>();
     public Transakcija? Transakcija { get; set; }
 
-    /// <summary>Računa ukupnu cenu kao zbir (jedinična cena × količina) po svim stavkama.</summary>
+    //Računa ukupnu cenu kao zbir (jedinična cena × količina) po svim stavkama
     public decimal IzracunajUkupno() => Stavke.Sum(s => s.JedinicnaCena * s.Kolicina);
 }

@@ -1,6 +1,6 @@
 namespace EONIS.Api.Models;
 
-/// <summary>Kategorija (vrsta) naočara – npr. sunčane, dioptrijske, sportske.</summary>
+//Kategorija naocara
 public class Kategorija
 {
     public int Id { get; set; }

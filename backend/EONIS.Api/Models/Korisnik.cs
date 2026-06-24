@@ -1,9 +1,7 @@
 namespace EONIS.Api.Models;
 
-/// <summary>
-/// Korisnik sistema. Uloga (ADMIN/CUSTOMER) je nosilac RBAC autorizacije –
-/// administrator je korisnik sa ulogom ADMIN (specijalizacija sa dijagrama klasa).
-/// </summary>
+// Korisnik sistema, uloga (ADMIN/CUSTOMER) nosilac RBAC autorizacije
+// administrator je korisnik sa ulogom ADMIN 
 public class Korisnik
 {
     public int Id { get; set; }

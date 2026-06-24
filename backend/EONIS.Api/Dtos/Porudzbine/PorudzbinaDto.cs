@@ -3,7 +3,7 @@ using EONIS.Api.Models;
 
 namespace EONIS.Api.Dtos.Porudzbine;
 
-/// <summary>Stavka porudžbine (sa „zamrznutom“ jediničnom cenom).</summary>
+//Stavka porudžbine
 public class StavkaPorudzbineDto
 {
     public int ProizvodId { get; set; }
@@ -13,7 +13,7 @@ public class StavkaPorudzbineDto
     public decimal UkupnaCena => JedinicnaCena * Kolicina;
 }
 
-/// <summary>Prikaz porudžbine.</summary>
+//Prikaz porudžbine
 public class PorudzbinaDto
 {
     public int Id { get; set; }
@@ -26,14 +26,14 @@ public class PorudzbinaDto
     public IEnumerable<StavkaPorudzbineDto> Stavke { get; set; } = Enumerable.Empty<StavkaPorudzbineDto>();
 }
 
-/// <summary>Kreiranje porudžbine iz korpe – potrebna je samo adresa dostave.</summary>
+//Kreiranje porudžbine iz korpe
 public class KreirajPorudzbinuDto
 {
     [Required, MaxLength(300)]
     public string AdresaDostave { get; set; } = string.Empty;
 }
 
-/// <summary>Izmena statusa porudžbine (admin).</summary>
+//Izmena statusa porudžbine
 public class IzmeniStatusDto
 {
     [Required]

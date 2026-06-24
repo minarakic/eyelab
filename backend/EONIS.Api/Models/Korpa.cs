@@ -1,9 +1,6 @@
 namespace EONIS.Api.Models;
 
-/// <summary>
-/// Stavka korpe – jedan red povezuje korisnika i proizvod sa količinom.
-/// (Asocijativna tabela između Korisnik i Proizvod.)
-/// </summary>
+// Stavka korpe – jedan red povezuje korisnika i proizvod sa količinom
 public class Korpa
 {
     public int Id { get; set; }

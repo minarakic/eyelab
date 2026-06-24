@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace EONIS.Api.Dtos.Auth;
 
-/// <summary>Podaci za registraciju novog korisnika (uloga CUSTOMER).</summary>
+//Podaci za registraciju novog korisnika
 public class RegistracijaDto
 {
     [Required, MaxLength(100)]

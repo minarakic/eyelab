@@ -23,7 +23,7 @@ public class AuthController : ControllerBase
         _tokenService = tokenService;
     }
 
-    /// <summary>Registracija novog korisnika (uloga CUSTOMER).</summary>
+    //Registracija novog korisnika
     [HttpPost("registracija")]
     public async Task<ActionResult<AuthOdgovorDto>> Registracija(RegistracijaDto dto)
     {
@@ -48,7 +48,7 @@ public class AuthController : ControllerBase
         return Ok(KreirajOdgovor(korisnik));
     }
 
-    /// <summary>Prijava (login) korisnika – vraća JWT token.</summary>
+    //Prijava (login) korisnika – vraća JWT token
     [HttpPost("prijava")]
     public async Task<ActionResult<AuthOdgovorDto>> Prijava(PrijavaDto dto)
     {
@@ -64,7 +64,7 @@ public class AuthController : ControllerBase
         return Ok(KreirajOdgovor(korisnik));
     }
 
-    /// <summary>Podaci o trenutno prijavljenom korisniku.</summary>
+    //Podaci o trenutno prijavljenom korisniku
     [Authorize]
     [HttpGet("ja")]
     public async Task<ActionResult<object>> Ja()

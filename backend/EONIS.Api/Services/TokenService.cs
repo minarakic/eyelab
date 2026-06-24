@@ -11,7 +11,7 @@ public interface ITokenService
     (string token, DateTime istek) KreirajToken(Korisnik korisnik);
 }
 
-/// <summary>Generiše JWT token sa claim-ovima korisnika (uključujući ulogu za RBAC).</summary>
+//eneriše JWT token sa claim-ovima korisnika (uključujući ulogu za RBAC)
 public class TokenService : ITokenService
 {
     private readonly IConfiguration _config;

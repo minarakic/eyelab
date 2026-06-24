@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace EONIS.Api.Dtos.Korpa;
 
-/// <summary>Jedna stavka u korpi sa podacima o proizvodu.</summary>
+//Jedna stavka u korpi sa podacima o proizvodu
 public class StavkaKorpeDto
 {
     public int Id { get; set; }
@@ -15,7 +15,7 @@ public class StavkaKorpeDto
     public decimal UkupnaCenaStavke => Cena * Kolicina;
 }
 
-/// <summary>Sadržaj korpe korisnika.</summary>
+//Sadržaj korpe korisnika
 public class KorpaDto
 {
     public IEnumerable<StavkaKorpeDto> Stavke { get; set; } = Enumerable.Empty<StavkaKorpeDto>();
@@ -23,7 +23,7 @@ public class KorpaDto
     public decimal UkupnaCena { get; set; }
 }
 
-/// <summary>Dodavanje proizvoda u korpu.</summary>
+//Dodavanje proizvoda u korpu
 public class DodajUKorpuDto
 {
     [Required]
@@ -33,7 +33,7 @@ public class DodajUKorpuDto
     public int Kolicina { get; set; } = 1;
 }
 
-/// <summary>Izmena količine postojeće stavke korpe.</summary>
+//Izmena količine postojeće stavke korpe
 public class IzmeniKolicinuDto
 {
     [Range(1, int.MaxValue, ErrorMessage = "Količina mora biti najmanje 1.")]

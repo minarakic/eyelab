@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace EONIS.Api.Data;
 
-/// <summary>Inicijalno popunjavanje baze – kreira administratorski nalog ako ne postoji.</summary>
+//Inicijalno popunjavanje baze
 public static class DbSeeder
 {
     public static async Task SeedAsync(EonisDbContext db, IConfiguration config)
@@ -33,7 +33,6 @@ public static class DbSeeder
     private static string Slika(string tekst) =>
         $"https://placehold.co/600x400/0f766e/FFFFFF?text={Uri.EscapeDataString(tekst)}";
 
-    /// <summary>Dodaje demo proizvode (samo one koji još ne postoje po nazivu).</summary>
     private static async Task SeedProizvodi(EonisDbContext db)
     {
         var demo = new[]
@@ -68,7 +67,6 @@ public static class DbSeeder
         {
             if (await db.Proizvodi.AnyAsync(x => x.Naziv == p.Naziv)) continue;
             p.UrlSlike = Slika(p.Naziv);
-            // Za prvi proizvod dodajemo set slika (demo galerija)
             if (p.Naziv == "Ray-Ban Clubmaster")
                 p.Slike = Enumerable.Range(1, 6)
                     .Select(i => new SlikaProizvoda { Url = Slika($"Clubmaster {i}"), Redosled = i - 1 })
