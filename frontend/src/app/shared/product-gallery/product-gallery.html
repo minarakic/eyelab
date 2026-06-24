@@ -1,0 +1,29 @@
+@if (brojSlika()) {
+  <div class="galerija">
+    <div class="okvir">
+      @for (s of slike(); track $index) {
+        <div class="slajd" [class]="klasa($index)">
+          <img [src]="s" alt="Slika proizvoda" draggable="false" />
+        </div>
+      }
+
+      @if (brojSlika() > 1) {
+        <button type="button" class="strelica leva" (click)="prethodna()" aria-label="Prethodna slika">‹</button>
+        <button type="button" class="strelica desna" (click)="sledeca()" aria-label="Sledeća slika">›</button>
+      }
+    </div>
+
+    @if (brojSlika() > 1) {
+      <div class="thumbs">
+        @for (s of slike(); track $index) {
+          <button type="button" class="thumb" [class.aktivan]="$index === aktivni()"
+                  (click)="izaberi($index)" [attr.aria-label]="'Slika ' + ($index + 1)">
+            <img [src]="s" alt="" draggable="false" />
+          </button>
+        }
+      </div>
+    }
+  </div>
+} @else {
+  <div class="okvir prazno"><span class="placeholder">◉</span></div>
+}

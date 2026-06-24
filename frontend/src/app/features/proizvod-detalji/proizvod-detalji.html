@@ -5,40 +5,8 @@
     <a routerLink="/katalog" class="nazad">‹ Nazad na katalog</a>
 
     <div class="detalji">
-      <!-- MEDIJA -->
-      <div class="media">
-        <div class="glavna"
-             [class.rotira]="mode360()"
-             (mousedown)="pocniMis($event)" (mousemove)="pomerajMis($event)"
-             (mouseup)="zavrsi()" (mouseleave)="zavrsi()"
-             (touchstart)="pocniDodir($event)" (touchmove)="pomerajDodir($event)" (touchend)="zavrsi()">
-          @if (glavnaSlika; as url) {
-            <img [src]="url" [alt]="p.naziv" draggable="false" />
-          } @else {
-            <span class="placeholder">◉</span>
-          }
-          @if (mode360()) { <span class="oznaka-360">360° — prevucite za rotaciju</span> }
-        </div>
-
-        @if (slike.length > 1) {
-          <div class="alat">
-            @if (moze360) {
-              <button class="btn btn-sm" [class.btn-outline]="!mode360()" (click)="toggle360()">
-                {{ mode360() ? 'Galerija' : '360° prikaz' }}
-              </button>
-            }
-          </div>
-          @if (!mode360()) {
-            <div class="thumbs">
-              @for (s of slike; track $index) {
-                <button class="thumb" [class.aktivan]="$index === aktivnaSlika()" (click)="izaberiSliku($index)">
-                  <img [src]="s" [alt]="p.naziv" />
-                </button>
-              }
-            </div>
-          }
-        }
-      </div>
+      <!-- MEDIJA: slider galerija (ProductGallery) -->
+      <app-product-gallery [slike]="slike" />
 
       <!-- INFO -->
       <div class="info">
