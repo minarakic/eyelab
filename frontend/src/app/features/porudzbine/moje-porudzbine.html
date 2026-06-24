@@ -1,33 +1,52 @@
 <div class="container">
   <h1>Moje porudžbine</h1>
+  <p class="subtitle">Pregled svih Vaših narudžbina i njihovog statusa.</p>
 
   @if (ucitavanje()) {
-    <p class="muted text-center">Učitavanje...</p>
+    <p class="muted text-center loading-text">Učitavanje...</p>
   } @else if (porudzbine().length === 0) {
-    <div class="alert alert-info">Još uvek nemate porudžbine. <a routerLink="/katalog">Pogledajte katalog</a>.</div>
+    <div class="prazno-stanje">
+      <div class="prazno-icon">📦</div>
+      <h3>Još uvek nemate porudžbina</h3>
+      <p>Pogledajte naš katalog i napravite svoju prvu narudžbinu.</p>
+      <a routerLink="/katalog" class="btn">Pogledajte katalog</a>
+    </div>
   } @else {
-    @for (p of porudzbine(); track p.id) {
-      <div class="porudzbina card">
-        <div class="zaglavlje">
-          <div>
-            <strong>Porudžbina #{{ p.id }}</strong>
-            <span class="muted datum">{{ p.datumKreiranja | date:'dd.MM.yyyy. HH:mm' }}</span>
-          </div>
-          <span class="badge status" [attr.data-status]="p.status">{{ p.status }}</span>
-        </div>
-        <div class="stavke">
-          @for (s of p.stavke; track s.proizvodId) {
-            <div class="red">
-              <span>{{ s.nazivProizvoda }} × {{ s.kolicina }}</span>
-              <span>{{ s.ukupnaCena | number:'1.0-2' }} RSD</span>
+    <div class="porudzbine-lista">
+      @for (p of porudzbine(); track p.id) {
+        <div class="porudzbina card">
+          <!-- Zaglavlje -->
+          <div class="zaglavlje">
+            <div class="zaglavlje-info">
+              <span class="porudzbina-broj">Porudžbina #{{ p.id }}</span>
+              <span class="datum muted">{{ p.datumKreiranja | date:'dd.MM.yyyy.' }}</span>
             </div>
-          }
+            <span class="status-badge" [ngClass]="'status-' + p.status">{{ statusLabel(p.status) }}</span>
+          </div>
+
+          <!-- Stavke -->
+          <div class="stavke">
+            @for (s of p.stavke; track s.proizvodId) {
+              <div class="stavka-red">
+                <span class="stavka-naziv">{{ s.nazivProizvoda }}</span>
+                <span class="stavka-kolicina muted">× {{ s.kolicina }}</span>
+                <span class="stavka-cena">{{ s.ukupnaCena | number:'1.0-2' }} RSD</span>
+              </div>
+            }
+          </div>
+
+          <!-- Podnožje -->
+          <div class="podnozje">
+            <div class="adresa">
+              <span class="muted">📍 {{ p.adresaDostave }}</span>
+            </div>
+            <div class="ukupno">
+              <span class="muted">Ukupno:</span>
+              <strong class="ukupno-cena">{{ p.ukupnaCena | number:'1.0-2' }} RSD</strong>
+            </div>
+          </div>
         </div>
-        <div class="podnozje">
-          <span class="muted">Adresa: {{ p.adresaDostave }}</span>
-          <strong>Ukupno: {{ p.ukupnaCena | number:'1.0-2' }} RSD</strong>
-        </div>
-      </div>
-    }
+      }
+    </div>
   }
 </div>

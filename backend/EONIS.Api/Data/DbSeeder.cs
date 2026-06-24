@@ -68,7 +68,7 @@ public static class DbSeeder
         {
             if (await db.Proizvodi.AnyAsync(x => x.Naziv == p.Naziv)) continue;
             p.UrlSlike = Slika(p.Naziv);
-            // Za prvi proizvod dodajemo set slika (demo za galeriju/360°)
+            // Za prvi proizvod dodajemo set slika (demo galerija)
             if (p.Naziv == "Ray-Ban Clubmaster")
                 p.Slike = Enumerable.Range(1, 6)
                     .Select(i => new SlikaProizvoda { Url = Slika($"Clubmaster {i}"), Redosled = i - 1 })

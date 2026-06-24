@@ -112,15 +112,57 @@ public class PorudzbineController : ControllerBase
         return Ok(p);
     }
 
-    /// <summary>Izmena statusa porudžbine (samo ADMIN).</summary>
+    /// <summary>
+    /// Izmena statusa porudžbine (samo ADMIN).
+    /// Ako se status postavlja na PLACENA, automatski se kreira transakcija
+    /// (ukoliko već ne postoji) i umanjuju se zalihe na lageru (idempotentno).
+    /// </summary>
     [Authorize(Roles = "ADMIN")]
     [HttpPut("{id:int}/status")]
     public async Task<ActionResult<PorudzbinaDto>> IzmeniStatus(int id, IzmeniStatusDto dto)
     {
-        var p = await _db.Porudzbine.FindAsync(id)
+        var p = await _db.Porudzbine
+            .Include(x => x.Stavke).ThenInclude(s => s.Proizvod)
+            .Include(x => x.Transakcija)
+            .FirstOrDefaultAsync(x => x.Id == id)
             ?? throw new NotFoundException($"Porudžbina sa Id={id} nije pronađena.");
 
+        var prethodniStatus = p.Status;
         p.Status = dto.Status;
+
+        // Kada se porudžbina označava kao PLACENA, kreiramo transakciju i umanjujemo zalihe
+        if (dto.Status == StatusPorudzbine.PLACENA && prethodniStatus != StatusPorudzbine.PLACENA)
+        {
+            // Umanjivanje zaliha (samo ako nije ranije urađeno kroz Stripe webhook)
+            if (prethodniStatus == StatusPorudzbine.KREIRANA)
+            {
+                foreach (var stavka in p.Stavke)
+                {
+                    if (stavka.Proizvod != null)
+                        stavka.Proizvod.KolicinaNaStanju = Math.Max(0, stavka.Proizvod.KolicinaNaStanju - stavka.Kolicina);
+                }
+
+                // Pražnjenje korpe kupca (ako nije prazna)
+                var korpa = _db.Korpa.Where(k => k.KorisnikId == p.KorisnikId);
+                _db.Korpa.RemoveRange(korpa);
+            }
+
+            // Kreiranje transakcije ako još ne postoji
+            if (p.Transakcija == null)
+            {
+                p.Transakcija = new Transakcija
+                {
+                    PorudzbinaId = p.Id,
+                    Iznos = p.UkupnaCena,
+                    Valuta = "RSD",
+                    Status = StatusTransakcije.USPESNA,
+                    StripePaymentId = $"MANUAL_{p.Id}",
+                    WebhookVerifikovan = false,
+                    DatumPlacanja = DateTime.UtcNow
+                };
+            }
+        }
+
         await _db.SaveChangesAsync();
         return Ok(await UcitajDto(id));
     }

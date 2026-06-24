@@ -1,32 +1,32 @@
 <div class="container">
   @if (ucitavanje()) {
-    <p class="muted text-center">Učitavanje...</p>
+    <p class="muted text-center loading-text">Učitavanje...</p>
   } @else if (proizvod(); as p) {
     <a routerLink="/katalog" class="nazad">‹ Nazad na katalog</a>
 
     <div class="detalji">
-      <!-- MEDIJA: slider galerija (ProductGallery) -->
+      <!-- GALERIJA -->
       <app-product-gallery [slike]="slike" />
 
       <!-- INFO -->
       <div class="info">
         <span class="badge">{{ p.kategorijaNaziv }}</span>
         <h1>{{ p.naziv }}</h1>
-        @if (p.brend) { <div class="brend muted">{{ p.brend }}</div> }
+        @if (p.brend) { <div class="brend">{{ p.brend }}</div> }
         <div class="cena">{{ p.cena | number:'1.0-2' }} RSD</div>
 
         @if (p.dostupan && p.kolicinaNaStanju > 0) {
-          <p class="stanje na-stanju">Na stanju: {{ p.kolicinaNaStanju }} kom</p>
+          <p class="stanje na-stanju">✓ Na stanju: {{ p.kolicinaNaStanju }} kom</p>
         } @else {
-          <p class="stanje rasprodato">Trenutno nedostupno</p>
+          <p class="stanje rasprodato">✕ Trenutno nedostupno</p>
         }
 
         <!-- Specifikacija -->
         @if (p.brend || p.oblikOkvira || p.boja || p.vrstaStakla) {
           <ul class="spec">
-            @if (p.brend) { <li><span>Brend</span><strong>{{ p.brend }}</strong></li> }
+            @if (p.brend)       { <li><span>Brend</span><strong>{{ p.brend }}</strong></li> }
             @if (p.oblikOkvira) { <li><span>Oblik okvira</span><strong>{{ p.oblikOkvira }}</strong></li> }
-            @if (p.boja) { <li><span>Boja</span><strong>{{ p.boja }}</strong></li> }
+            @if (p.boja)        { <li><span>Boja</span><strong>{{ p.boja }}</strong></li> }
             @if (p.vrstaStakla) { <li><span>Vrsta stakla</span><strong>{{ p.vrstaStakla }}</strong></li> }
           </ul>
         }
@@ -47,11 +47,11 @@
         @if (!auth.jeAdmin()) {
           @if (p.dostupan && p.kolicinaNaStanju > 0) {
             <div class="kupovina">
-              <input type="number" [(ngModel)]="kolicina" min="1" [max]="p.kolicinaNaStanju" />
-              <button class="btn" (click)="dodajUKorpu()">Dodaj u korpu</button>
+              <input type="number" [(ngModel)]="kolicina" min="1" [max]="p.kolicinaNaStanju" id="kolicina-input" />
+              <button class="btn btn-lg" (click)="dodajUKorpu()" id="btn-dodaj-korpu">Dodaj u korpu</button>
             </div>
           } @else {
-            <button class="btn btn-outline obavesti" (click)="obavestiMe()">
+            <button class="btn btn-outline btn-lg obavesti" (click)="obavestiMe()" id="btn-obavesti">
               🔔 Obavesti me kada bude dostupno
             </button>
           }

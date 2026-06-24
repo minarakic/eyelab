@@ -1,94 +1,316 @@
-/* ===== Oko Sveta – globalni stilovi ===== */
+/* ============================================================
+   EyeLab — Globalni dizajnerski sistem (Premium E-commerce)
+   ============================================================ */
+
 :root {
-  --primary: #0f766e;        /* teal */
-  --primary-dark: #0b5650;
-  --accent: #e0913a;         /* topla narandžasta */
-  --accent-soft: #f6ede0;
-  --bg: #f6f5f1;             /* topla svetla pozadina */
-  --surface: #ffffff;
-  --text: #23282f;
-  --muted: #7b8694;
-  --border: #e7e3dc;
-  --danger: #d64545;
-  --success: #2e9e5b;
-  --radius: 14px;
-  --radius-sm: 9px;
-  --shadow: 0 1px 2px rgba(31, 41, 51, 0.04), 0 6px 20px rgba(31, 41, 51, 0.06);
+  /* ---- Primarna paleta boja (Teal) ---- */
+  --primary:        #0d9488;
+  --primary-dark:   #0f766e;
+  --primary-light:  #99f6e4;
+  --primary-50:     #f0fdfa;
+  --primary-100:    #ccfbf1;
+
+  /* ---- Akcentna paleta (Amber/Gold) ---- */
+  --accent:         #f59e0b;
+  --accent-dark:    #d97706;
+  --accent-soft:    #fef3c7;
+
+  /* ---- Neutralne (Slate) boje ---- */
+  --bg:             #f8fafc;
+  --bg-secondary:   #f1f5f9;
+  --surface:        #ffffff;
+  --border:         #e2e8f0;
+  --border-strong:  #cbd5e1;
+
+  /* ---- Tipografija ---- */
+  --text:           #0f172a;
+  --text-secondary: #475569;
+  --muted:          #94a3b8;
+
+  /* ---- Semanticke boje ---- */
+  --danger:         #ef4444;
+  --danger-dark:    #dc2626;
+  --danger-bg:      #fef2f2;
+  --success:        #10b981;
+  --success-dark:   #059669;
+  --success-bg:     #ecfdf5;
+  --warning:        #f59e0b;
+  --warning-bg:     #fffbeb;
+  --info:           #3b82f6;
+  --info-bg:        #eff6ff;
+
+  /* ---- Radijusi ---- */
+  --radius-sm:   6px;
+  --radius:      10px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-full: 9999px;
+
+  /* ---- Senke ---- */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow:    0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+
+  /* ---- Tranzicije ---- */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition:      250ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-* { box-sizing: border-box; }
+/* ---- Reset & Base ---- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
 
 html, body { height: 100%; margin: 0; }
 
 body {
-  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
   background: var(--bg);
   color: var(--text);
-  line-height: 1.5;
+  line-height: 1.6;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
 }
 
-a { color: var(--primary); text-decoration: none; }
-a:hover { text-decoration: underline; }
+/* ---- Tipografija ---- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0 0 0.75rem;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
 
-h1, h2, h3 { margin: 0 0 0.6rem; font-weight: 600; }
+h1 { font-size: clamp(1.5rem, 4vw, 2.25rem); font-weight: 800; }
+h2 { font-size: clamp(1.25rem, 3vw, 1.75rem); }
+h3 { font-size: 1.2rem; }
 
-.container { max-width: 1140px; margin: 0 auto; padding: 1.5rem 1rem; }
+p { margin: 0 0 1rem; color: var(--text-secondary); }
 
-/* Dugmad */
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+a:hover { color: var(--primary-dark); text-decoration: none; }
+
+/* ---- Layout ---- */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+/* ---- Dugmad (Buttons) ---- */
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
-  padding: 0.55rem 1rem; border: 1px solid transparent; border-radius: var(--radius);
-  font-size: 0.95rem; font-weight: 500; cursor: pointer; transition: background 0.15s, opacity 0.15s;
-  background: var(--primary); color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-decoration: none !important;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+  background: var(--primary);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
 }
-.btn:hover { background: var(--primary-dark); text-decoration: none; }
-.btn:disabled { opacity: 0.55; cursor: not-allowed; }
-.btn-outline { background: transparent; color: var(--primary); border-color: var(--primary); }
-.btn-outline:hover { background: rgba(43, 93, 171, 0.08); }
-.btn-ghost { background: transparent; color: var(--text); }
-.btn-ghost:hover { background: rgba(0, 0, 0, 0.05); }
-.btn-danger { background: var(--danger); }
-.btn-danger:hover { background: #b53a3a; }
-.btn-sm { padding: 0.35rem 0.7rem; font-size: 0.85rem; }
 
-/* Forme */
-.form-group { margin-bottom: 1rem; }
-label { display: block; margin-bottom: 0.3rem; font-size: 0.9rem; font-weight: 500; }
-input, select, textarea {
-  width: 100%; padding: 0.55rem 0.7rem; border: 1px solid var(--border);
-  border-radius: var(--radius); font-size: 0.95rem; background: #fff; color: var(--text);
+.btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+  text-decoration: none !important;
+  color: #fff;
 }
-input:focus, select:focus, textarea:focus { outline: 2px solid rgba(43, 93, 171, 0.3); border-color: var(--primary); }
-.field-error { color: var(--danger); font-size: 0.8rem; margin-top: 0.25rem; }
 
-/* Kartice */
+.btn:active { transform: translateY(0); box-shadow: var(--shadow-sm); }
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  border-color: var(--primary);
+  box-shadow: none;
+}
+.btn-outline:hover {
+  background: var(--primary-50);
+  color: var(--primary-dark);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border-color: transparent;
+  box-shadow: none;
+}
+.btn-ghost:hover { background: var(--bg-secondary); color: var(--text); }
+
+.btn-danger { background: var(--danger); color: #fff; border-color: transparent; }
+.btn-danger:hover { background: var(--danger-dark); color: #fff; }
+
+.btn-sm  { padding: 0.375rem 0.875rem; font-size: 0.8rem; border-radius: var(--radius-sm); }
+.btn-lg  { padding: 0.875rem 2rem; font-size: 1rem; border-radius: var(--radius-lg); }
+
+/* ---- Forme ---- */
+.form-group { margin-bottom: 1.25rem; }
+
+label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.9rem;
+  background: var(--surface);
+  color: var(--text);
+  transition: all var(--transition-fast);
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgb(13 148 136 / 0.15);
+}
+
+input::placeholder, textarea::placeholder { color: var(--muted); }
+
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2394a3b8' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  padding-right: 2.25rem;
+  cursor: pointer;
+}
+
+textarea { resize: vertical; min-height: 100px; }
+.field-error { color: var(--danger); font-size: 0.78rem; margin-top: 0.3rem; font-weight: 500; }
+
+/* ---- Kartice (Cards) ---- */
 .card {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius); box-shadow: var(--shadow);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
 }
 
-/* Poruke */
-.alert { padding: 0.7rem 1rem; border-radius: var(--radius); margin-bottom: 1rem; font-size: 0.9rem; }
-.alert-error { background: #fdecec; color: var(--danger); border: 1px solid #f5c2c2; }
-.alert-success { background: #e8f6ee; color: var(--success); border: 1px solid #b7e2c7; }
-.alert-info { background: #eaf1fb; color: var(--primary-dark); border: 1px solid #c4d8f3; }
+/* ---- Alert poruke ---- */
+.alert {
+  padding: 0.875rem 1.125rem;
+  border-radius: var(--radius);
+  margin-bottom: 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+}
 
-/* Bedž statusa */
+.alert-error   { background: var(--danger-bg);  color: var(--danger-dark); border-color: #fecaca; }
+.alert-success { background: var(--success-bg); color: var(--success-dark); border-color: #a7f3d0; }
+.alert-info    { background: var(--info-bg);    color: #1d4ed8; border-color: #bfdbfe; }
+.alert-warning { background: var(--warning-bg); color: #92400e; border-color: #fde68a; }
+
+/* ---- Bedževi (Badges) ---- */
 .badge {
-  display: inline-block; padding: 0.2rem 0.55rem; border-radius: 999px;
-  font-size: 0.75rem; font-weight: 600; background: #eef2f7; color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
 }
 
-.muted { color: var(--muted); }
-.text-center { text-align: center; }
+/* ---- Status bedževi za porudžbine ---- */
+.status-badge { display: inline-flex; align-items: center; padding: 0.25rem 0.65rem; border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 700; }
+.status-KREIRANA   { background: #eff6ff;            color: #1d4ed8; }
+.status-PLACENA    { background: var(--success-bg);  color: var(--success-dark); }
+.status-POSLATA    { background: var(--warning-bg);  color: #92400e; }
+.status-ISPORUCENA { background: var(--primary-100); color: var(--primary-dark); }
+.status-OTKAZANA   { background: var(--danger-bg);   color: var(--danger-dark); }
 
-/* Tabele */
-.tabela { width: 100%; border-collapse: collapse; background: var(--surface); }
-.tabela th, .tabela td {
-  text-align: left; padding: 0.65rem 0.8rem; border-bottom: 1px solid var(--border);
-  font-size: 0.9rem; vertical-align: middle;
+/* ---- Tabele ---- */
+.tabela-okvir {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
 }
-.tabela th { background: #f0f3f8; font-weight: 600; color: var(--muted); }
-.tabela tr:hover td { background: #fafbfd; }
-.tabela .akcije { display: flex; gap: 0.4rem; }
-.tabela-okvir { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  font-size: 0.875rem;
+}
+
+.tabela th {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  background: var(--bg-secondary);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.tabela td {
+  text-align: left;
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  vertical-align: middle;
+}
+
+.tabela tbody tr:last-child td { border-bottom: none; }
+.tabela tbody tr { transition: background var(--transition-fast); }
+.tabela tbody tr:hover td { background: var(--bg-secondary); }
+.tabela .akcije { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+/* ---- Utility ---- */
+.muted          { color: var(--muted); }
+.text-secondary { color: var(--text-secondary); }
+.text-center    { text-align: center; }
+.text-right     { text-align: right; }
+
+/* ---- Scroll bar stilovi ---- */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: var(--radius-full); }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }

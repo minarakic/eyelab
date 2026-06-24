@@ -22,7 +22,7 @@ public class ProizvodDto
     public string? Boja { get; set; }
     public string? VrstaStakla { get; set; }
 
-    // Dodatne slike (galerija / 360°), uređene po redosledu
+    // Dodatne slike galerije, uređene po redosledu
     public List<string> Slike { get; set; } = new();
 }
 

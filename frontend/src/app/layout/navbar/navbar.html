@@ -1,31 +1,40 @@
-<nav class="navbar">
+<header class="navbar">
   <div class="navbar-inner">
+    <!-- Brand logotip -->
     <a routerLink="/" class="brand">
-      <span class="brand-mark">◉</span> EyeLab
+      <span class="brand-icon">◉</span>
+      <span class="brand-wordmark">Eye<span class="brand-accent">Lab</span></span>
     </a>
-    <div class="nav-links">
-      <a routerLink="/katalog" routerLinkActive="active">Katalog</a>
+
+    <!-- Navigacioni linkovi -->
+    <nav class="nav-links" role="navigation">
+      <a routerLink="/katalog" routerLinkActive="active" class="nav-link">Katalog</a>
       @if (auth.jeAdmin()) {
-        <a routerLink="/admin" routerLinkActive="active">Admin</a>
+        <a routerLink="/admin" routerLinkActive="active" class="nav-link">Admin panel</a>
       }
-    </div>
+    </nav>
+
+    <!-- Desne akcije -->
     <div class="nav-actions">
       @if (auth.jePrijavljen()) {
         @if (!auth.jeAdmin()) {
-          <a routerLink="/porudzbine" routerLinkActive="active" class="nav-tekst">Porudžbine</a>
-          <a routerLink="/korpa" routerLinkActive="active" class="korpa-link">
-            🛒 Korpa
+          <a routerLink="/porudzbine" routerLinkActive="active" class="nav-link">Porudžbine</a>
+          <a routerLink="/korpa" routerLinkActive="active" class="korpa-link" aria-label="Korpa">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <span class="korpa-label">Korpa</span>
             @if (korpa.brojStavki() > 0) {
               <span class="korpa-broj">{{ korpa.brojStavki() }}</span>
             }
           </a>
         }
-        <span class="pozdrav">Zdravo, {{ auth.trenutniKorisnik()!.ime }}</span>
-        <button class="btn btn-ghost btn-sm" (click)="auth.odjava()">Odjava</button>
+        <div class="user-menu">
+          <span class="user-name">{{ auth.trenutniKorisnik()!.ime }}</span>
+          <button class="btn btn-ghost btn-sm" (click)="auth.odjava()" id="btn-odjava">Odjava</button>
+        </div>
       } @else {
-        <a routerLink="/prijava" class="btn btn-ghost btn-sm">Prijava</a>
-        <a routerLink="/registracija" class="btn btn-outline btn-sm">Registracija</a>
+        <a routerLink="/prijava" class="btn btn-ghost btn-sm" id="btn-prijava">Prijava</a>
+        <a routerLink="/registracija" class="btn btn-sm" id="btn-registracija">Registracija</a>
       }
     </div>
   </div>
-</nav>
+</header>

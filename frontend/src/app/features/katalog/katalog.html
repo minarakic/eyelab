@@ -1,6 +1,7 @@
 <div class="container">
   <div class="zaglavlje">
-    <h1>Katalog</h1>
+    <h1>Katalog naočara</h1>
+    <p class="subtitle">Otkrijte našu kolekciju premium naočara i kontaktnih sočiva</p>
     <div class="toolbar">
       <div class="pretraga">
         <input type="text" [(ngModel)]="pojam" (keyup.enter)="primeni()"
@@ -24,8 +25,9 @@
   }
 
   <div class="layout">
-    <!-- BOČNI FILTERI -->
+    <!-- BOCNI FILTERI -->
     <aside class="filteri">
+      <div class="filteri-header"><h3>Filteri</h3></div>
       <div class="grupa">
         <h4>Kategorije</h4>
         <ul class="kat-lista">

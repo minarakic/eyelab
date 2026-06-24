@@ -1,54 +1,163 @@
-.nazad { display: inline-block; margin-bottom: 1rem; }
-
-.detalji {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 2.2rem; align-items: start;
+.nazad {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--radius);
+  transition: all var(--transition-fast);
 }
 
-/* Medija */
-.media .glavna {
-  position: relative; height: 380px; border-radius: var(--radius);
-  background: linear-gradient(135deg, #f3efe8, #eef2f1);
-  display: flex; align-items: center; justify-content: center; overflow: hidden;
+.nazad:hover {
+  color: var(--primary);
+  background: var(--primary-50);
+}
+
+/* ---- Detalji layout ---- */
+.detalji {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+/* ---- Info sekcija ---- */
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.info .badge {
+  align-self: flex-start;
+  margin-bottom: 0.875rem;
+  background: var(--primary-100);
+  color: var(--primary-dark);
+}
+
+.info h1 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin-bottom: 0.25rem;
+  line-height: 1.2;
+}
+
+.info .brend {
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.info .cena {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: -0.03em;
+  margin-bottom: 0.75rem;
+  line-height: 1;
+}
+
+/* ---- Stanje na lageru ---- */
+.stanje {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-full);
+  margin-bottom: 1.25rem;
+  align-self: flex-start;
+}
+
+.na-stanju {
+  background: var(--success-bg);
+  color: var(--success-dark);
+}
+
+.rasprodato {
+  background: var(--danger-bg);
+  color: var(--danger-dark);
+}
+
+/* ---- Specifikacija ---- */
+.spec {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.spec li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.625rem 1rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.875rem;
+}
+
+.spec li:last-child { border-bottom: none; }
+.spec li:nth-child(odd) { background: var(--bg-secondary); }
+.spec li span { color: var(--muted); font-weight: 500; }
+.spec li strong { font-weight: 700; color: var(--text); }
+
+/* ---- Opis ---- */
+.opis {
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.125rem;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
   border: 1px solid var(--border);
 }
-.media .glavna img { width: 100%; height: 100%; object-fit: contain; user-select: none; }
-.media .glavna .placeholder { font-size: 5rem; color: #cdd6d3; }
-.media .glavna.rotira { cursor: ew-resize; }
-.oznaka-360 {
-  position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
-  background: rgba(15, 118, 110, 0.92); color: #fff; font-size: 0.78rem;
-  padding: 0.25rem 0.7rem; border-radius: 999px; white-space: nowrap;
+
+.opis h3 {
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
 }
-.media .alat { display: flex; justify-content: center; margin: 0.8rem 0 0.4rem; }
-.thumbs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.5rem; }
-.thumb {
-  width: 64px; height: 64px; padding: 0; border: 2px solid var(--border);
-  border-radius: var(--radius-sm); overflow: hidden; cursor: pointer; background: #fff;
+
+.opis p {
+  margin: 0;
+  white-space: pre-line;
+  color: var(--text-secondary);
+  font-size: 0.925rem;
+  line-height: 1.7;
 }
-.thumb img { width: 100%; height: 100%; object-fit: cover; }
-.thumb.aktivan { border-color: var(--primary); }
 
-/* Info */
-.info h1 { margin: 0.3rem 0 0.2rem; }
-.info .brend { font-size: 0.95rem; margin-bottom: 0.4rem; }
-.info .cena { font-size: 1.7rem; font-weight: 700; color: var(--primary); margin: 0.3rem 0; }
-.stanje { font-size: 0.92rem; font-weight: 600; margin: 0.2rem 0 0.6rem; }
-.na-stanju { color: var(--success); }
-.rasprodato { color: var(--danger); }
+/* ---- Kupovina ---- */
+.kupovina {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 0.5rem;
+}
 
-.spec { list-style: none; margin: 0.6rem 0 1rem; padding: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
-.spec li { display: flex; justify-content: space-between; padding: 0.5rem 0.9rem; font-size: 0.9rem; }
-.spec li:nth-child(odd) { background: #faf8f4; }
-.spec li span { color: var(--muted); }
+.kupovina input {
+  width: 90px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1rem;
+}
 
-.opis { margin: 0.5rem 0 1rem; }
-.opis h3 { font-size: 1.05rem; margin-bottom: 0.3rem; }
-.opis p { margin: 0; white-space: pre-line; }
+.kupovina .btn { flex: 1; }
 
-.kupovina { display: flex; gap: 0.7rem; align-items: center; margin-top: 0.5rem; }
-.kupovina input { width: 90px; }
+/* ---- Obavesti me ---- */
+.obavesti {
+  width: 100%;
+  margin-top: 0.5rem;
+}
 
-@media (max-width: 760px) {
-  .detalji { grid-template-columns: 1fr; }
-  .media .glavna { height: 300px; }
+/* ---- Responsive ---- */
+@media (max-width: 860px) {
+  .detalji { grid-template-columns: 1fr; gap: 1.5rem; }
 }

@@ -1,10 +1,12 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
+// duplicate import removed
 import { DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { KorpaService } from '../../core/services/korpa.service';
 import { PlacanjeService } from '../../core/services/placanje.service';
+import { AuthService } from '../../core/services/auth.service';
 
 @Component({
   selector: 'app-placanje',
@@ -14,14 +16,21 @@ import { PlacanjeService } from '../../core/services/placanje.service';
 })
 export class Placanje implements OnInit {
   protected korpaService = inject(KorpaService);
-  private placanjeService = inject(PlacanjeService);
+  private auth = inject(AuthService);
   private router = inject(Router);
+  private placanjeService = inject(PlacanjeService);
+// duplicate router injection removed
 
   adresaDostave = '';
   greska = signal<string | null>(null);
   slanje = signal(false);
 
   ngOnInit(): void {
+    // Admini ne smeju pristupiti plaćanju – preusmeravamo na početnu stranicu.
+    if (this.auth.jeAdmin()) {
+      this.router.navigateByUrl('/');
+      return;
+    }
     this.korpaService.ucitaj();
   }
 

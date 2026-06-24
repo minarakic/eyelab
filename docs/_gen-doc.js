@@ -150,7 +150,7 @@ body.push(table(
     ['Porudzbine', 'Porudžbine sa statusom, ukupnom cenom i adresom dostave.'],
     ['StavkePorudzbine', 'Stavke porudžbine; čuvaju jediničnu cenu u trenutku kupovine.'],
     ['Transakcije', 'Plaćanja — Stripe identifikatori, iznos, status, potvrda webhook-a.'],
-    ['SlikeProizvoda', 'Više slika po proizvodu (galerija / 360° prikaz), uređene po redosledu.'],
+    ['SlikeProizvoda', 'Više slika po proizvodu (galerija slika), uređene po redosledu.'],
     ['Obavestenja', 'Zahtevi kupaca da budu obavešteni kada proizvod ponovo bude dostupan.'],
   ],
   [2600, 6426]
@@ -180,8 +180,8 @@ body.push(p('Nakon što kupac potvrdi korpu i unese adresu, backend kreira porud
 body.push(h2('5.8. Bezbednost'));
 body.push(p('Lozinke se nikada ne čuvaju u čistom obliku (BCrypt heš). Ulazni podaci se validiraju i na klijentu i na serveru. Pristup operacijama je kontrolisan ulogama, a tajne (Stripe ključevi, konekcioni string) se drže izvan verzionisanog koda.'));
 
-body.push(h2('5.9. Prikaz proizvoda — galerija i 360° prikaz'));
-body.push(p('Svaki proizvod može imati više slika koje se na stranici detalja prikazuju kao galerija sa sličicama. Ukoliko proizvod poseduje set fotografija iz uglova, dostupan je i 360° prikaz u kojem se proizvod rotira prevlačenjem mišem ili prstom. Na stranici detalja prikazuju se i specifikacija (brend, oblik okvira, boja, vrsta stakla) i opis proizvoda.'));
+body.push(h2('5.9. Prikaz proizvoda — galerija slika'));
+body.push(p('Svaki proizvod može imati više slika koje se na stranici detalja prikazuju kao galerija sa sličicama (slajder) i mogućnošću pregleda u punoj veličini. Na stranici detalja prikazuju se i specifikacija (brend, oblik okvira, boja, vrsta stakla) i opis proizvoda.'));
 
 body.push(h2('5.10. Obaveštenja o dostupnosti'));
 body.push(p('Kada proizvod nije na stanju, prijavljeni kupac može kliknuti na „Obavesti me kada bude dostupno“ i tako zabeležiti interesovanje. Administrator u svom panelu vidi listu zainteresovanih kupaca po proizvodima (sa trenutnom dostupnošću) i može označiti zahtev kao obrađen.'));
@@ -191,7 +191,7 @@ body.push(p('U nastavku su prikazani karakteristični ekrani aplikacije.'));
 body.push(shot('katalog.png', 440));
 body.push(caption('Slika 3: Katalog sa bočnim filterima i mrežom proizvoda'));
 body.push(shot('detalji.png', 440));
-body.push(caption('Slika 4: Stranica proizvoda (galerija / 360°, specifikacija i opis)'));
+body.push(caption('Slika 4: Stranica proizvoda (galerija slika, specifikacija i opis)'));
 body.push(shot('prijava.png', 440));
 body.push(caption('Slika 5: Prijava korisnika'));
 body.push(shot('admin-proizvodi.png', 440));

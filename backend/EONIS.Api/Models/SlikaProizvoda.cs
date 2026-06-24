@@ -1,6 +1,6 @@
 namespace EONIS.Api.Models;
 
-/// <summary>Jedna slika proizvoda. Više slika čini galeriju / set za 360° prikaz (redosled određuje raspored).</summary>
+/// <summary>Jedna slika iz galerije proizvoda. Više slika čini kliznu galeriju uređenu po redosledu.</summary>
 public class SlikaProizvoda
 {
     public int Id { get; set; }

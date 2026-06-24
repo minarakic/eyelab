@@ -7,11 +7,15 @@
 
   @if (korpaService.korpa(); as k) {
     @if (k.stavke.length === 0) {
-      <div class="alert alert-info">
-        Korpa je prazna. <a routerLink="/katalog">Pogledajte katalog</a>.
+      <div class="prazna-korpa">
+        <div class="prazna-icon">🛒</div>
+        <h3>Korpa je prazna</h3>
+        <p>Dodajte proizvode iz kataloga i oni će se ovde pojaviti.</p>
+        <a routerLink="/katalog" class="btn btn-lg">Pogledajte katalog</a>
       </div>
     } @else {
       <div class="korpa-sadrzaj">
+        <!-- Stavke korpe -->
         <div class="stavke">
           @for (s of k.stavke; track s.id) {
             <div class="stavka card">
@@ -21,31 +25,43 @@
               </div>
               <div class="opis">
                 <h3>{{ s.nazivProizvoda }}</h3>
-                <span class="muted">{{ s.cena | number:'1.0-2' }} RSD / kom</span>
+                <span class="cena-kom">{{ s.cena | number:'1.0-2' }} RSD / kom</span>
               </div>
               <div class="kolicina">
                 <button class="btn btn-sm btn-outline" (click)="promeniKolicinu(s.id, s.kolicina - 1)"
-                        [disabled]="s.kolicina <= 1">−</button>
+                        [disabled]="s.kolicina <= 1" aria-label="Smanji količinu">−</button>
                 <span class="broj">{{ s.kolicina }}</span>
                 <button class="btn btn-sm btn-outline" (click)="promeniKolicinu(s.id, s.kolicina + 1)"
-                        [disabled]="s.kolicina >= s.kolicinaNaStanju">+</button>
+                        [disabled]="s.kolicina >= s.kolicinaNaStanju" aria-label="Povećaj količinu">+</button>
               </div>
               <div class="cena-stavke">{{ s.ukupnaCenaStavke | number:'1.0-2' }} RSD</div>
-              <button class="btn btn-sm btn-danger" (click)="ukloni(s.id)">Ukloni</button>
+              <button class="btn btn-sm btn-danger ukloni" (click)="ukloni(s.id)" aria-label="Ukloni">✕</button>
             </div>
           }
+
+          <div class="korpa-akcije">
+            <button class="btn btn-ghost btn-sm" (click)="isprazni()">Isprazni korpu</button>
+          </div>
         </div>
 
+        <!-- Rezime / Checkout -->
         <aside class="rezime card">
-          <h3>Pregled</h3>
-          <div class="red"><span>Broj artikala</span><span>{{ k.ukupnoStavki }}</span></div>
-          <div class="red ukupno"><span>Ukupno</span><span>{{ k.ukupnaCena | number:'1.0-2' }} RSD</span></div>
-          <a routerLink="/placanje" class="btn">Nastavi na plaćanje</a>
-          <button class="btn btn-ghost" (click)="isprazni()">Isprazni korpu</button>
+          <h3>Pregled narudžbine</h3>
+          <div class="rezime-red">
+            <span>Broj artikala</span>
+            <span>{{ k.ukupnoStavki }}</span>
+          </div>
+          <div class="divider"></div>
+          <div class="rezime-red ukupno">
+            <span>Ukupno</span>
+            <span>{{ k.ukupnaCena | number:'1.0-2' }} RSD</span>
+          </div>
+          <a routerLink="/placanje" class="btn btn-lg" id="btn-checkout">Nastavi na plaćanje</a>
+          <p class="sigurno">🔒 Sigurna naplata putem Stripe-a</p>
         </aside>
       </div>
     }
   } @else {
-    <p class="muted text-center">Učitavanje...</p>
+    <p class="muted text-center loading-text">Učitavanje...</p>
   }
 </div>

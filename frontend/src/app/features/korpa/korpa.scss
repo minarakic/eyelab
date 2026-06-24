@@ -1,28 +1,168 @@
+h1 { margin-bottom: 1.5rem; }
+
+/* ---- Prazna korpa ---- */
+.prazna-korpa {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.prazna-icon { font-size: 4rem; margin-bottom: 1rem; line-height: 1; }
+.prazna-korpa h3 { margin-bottom: 0.5rem; }
+.prazna-korpa p { color: var(--text-secondary); margin-bottom: 1.5rem; }
+
+/* ---- Sadrzaj korpe ---- */
 .korpa-sadrzaj {
-  display: grid; grid-template-columns: 1fr 300px; gap: 1.5rem; align-items: start;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 1.5rem;
+  align-items: start;
 }
-.stavke { display: flex; flex-direction: column; gap: 1rem; }
+
+/* ---- Lista stavki ---- */
+.stavke {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
 .stavka {
-  display: grid; grid-template-columns: 70px 1fr auto auto auto; gap: 1rem;
-  align-items: center; padding: 0.8rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.125rem;
+  border-radius: var(--radius-lg);
 }
+
 .stavka .slika {
-  width: 70px; height: 70px; background: #eef2f7; border-radius: var(--radius);
-  display: flex; align-items: center; justify-content: center;
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
 }
-.stavka .slika img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius); }
-.stavka .slika .placeholder { font-size: 1.8rem; color: #c2cede; }
-.stavka h3 { font-size: 1rem; margin: 0 0 0.2rem; }
-.kolicina { display: flex; align-items: center; gap: 0.5rem; }
-.kolicina .broj { min-width: 24px; text-align: center; font-weight: 600; }
-.cena-stavke { font-weight: 700; color: var(--primary); min-width: 110px; text-align: right; }
 
-.rezime { padding: 1.2rem; display: flex; flex-direction: column; gap: 0.7rem; position: sticky; top: 80px; }
-.rezime .red { display: flex; justify-content: space-between; }
-.rezime .ukupno { font-size: 1.15rem; font-weight: 700; border-top: 1px solid var(--border); padding-top: 0.7rem; }
-.rezime .btn { width: 100%; }
+.stavka .slika img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
-@media (max-width: 800px) {
+.stavka .slika .placeholder { font-size: 1.75rem; color: var(--muted); }
+
+.stavka .opis {
+  flex: 1;
+  min-width: 0;
+}
+
+.stavka .opis h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0 0 0.2rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stavka .cena-kom {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* ---- Kontrole kolicine ---- */
+.kolicina {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.kolicina .broj {
+  font-size: 1rem;
+  font-weight: 700;
+  min-width: 28px;
+  text-align: center;
+  color: var(--text);
+}
+
+/* ---- Cena stavke ---- */
+.cena-stavke {
+  font-weight: 800;
+  color: var(--primary);
+  font-size: 0.975rem;
+  flex-shrink: 0;
+  min-width: 100px;
+  text-align: right;
+}
+
+/* ---- Ukloni ---- */
+.ukloni {
+  flex-shrink: 0;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-size: 0.75rem;
+}
+
+.korpa-akcije {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 0.5rem;
+}
+
+/* ---- Rezime ---- */
+.rezime {
+  padding: 1.5rem;
+  position: sticky;
+  top: 80px;
+}
+
+.rezime h3 {
+  margin-bottom: 1.25rem;
+  font-size: 1.05rem;
+}
+
+.rezime-red {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  padding: 0.4rem 0;
+}
+
+.rezime-red.ukupno {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--text);
+  padding: 0.75rem 0;
+}
+
+.rezime .btn {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.sigurno {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin: 0.75rem 0 0;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 760px) {
   .korpa-sadrzaj { grid-template-columns: 1fr; }
-  .stavka { grid-template-columns: 60px 1fr; row-gap: 0.5rem; }
+  .rezime { position: static; }
+  .stavka { flex-wrap: wrap; }
+  .cena-stavke { min-width: auto; }
 }
