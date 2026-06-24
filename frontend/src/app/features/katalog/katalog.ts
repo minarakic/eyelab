@@ -20,7 +20,7 @@ export class Katalog implements OnInit {
   private proizvodiService = inject(ProizvodiService);
   private kategorijeService = inject(KategorijeService);
   private korpaService = inject(KorpaService);
-  private auth = inject(AuthService);
+  protected auth = inject(AuthService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
 

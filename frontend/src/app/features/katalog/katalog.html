@@ -121,8 +121,10 @@
                   </div>
                   <div class="akcije">
                     <a class="btn btn-sm btn-outline" [routerLink]="['/proizvodi', p.id]">Detalji</a>
-                    <button class="btn btn-sm" (click)="dodajUKorpu(p)"
-                            [disabled]="!p.dostupan || p.kolicinaNaStanju === 0">U korpu</button>
+                    @if (!auth.jeAdmin()) {
+                      <button class="btn btn-sm" (click)="dodajUKorpu(p)"
+                              [disabled]="!p.dostupan || p.kolicinaNaStanju === 0">U korpu</button>
+                    }
                   </div>
                 </div>
               </div>

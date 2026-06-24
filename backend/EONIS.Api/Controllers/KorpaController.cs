@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace EONIS.Api.Controllers;
 
-[Authorize]
+[Authorize(Roles = "CUSTOMER")]
 [ApiController]
 [Route("api/[controller]")]
 public class KorpaController : ControllerBase

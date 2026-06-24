@@ -33,6 +33,7 @@ public class PlacanjeController : ControllerBase
     /// Kreira porudžbinu (status KREIRANA) iz korpe i otvara Stripe Checkout sesiju.
     /// Stanje na lageru se NE umanjuje ovde – to se radi tek po potvrđenoj uplati (webhook).
     /// </summary>
+    [Authorize(Roles = "CUSTOMER")]
     [HttpPost("checkout")]
     public async Task<ActionResult<object>> Checkout(KreirajPorudzbinuDto dto)
     {
@@ -102,6 +103,35 @@ public class PlacanjeController : ControllerBase
         await _db.SaveChangesAsync();
 
         return Ok(new { url = session.Url, porudzbinaId = porudzbina.Id });
+    }
+
+    /// <summary>
+    /// Potvrda uplate sa stranice „uspeh" – pita Stripe da li je sesija plaćena i, ako jeste,
+    /// označava porudžbinu kao PLACENU i beleži transakciju. Radi i bez pokrenutog webhook-a.
+    /// </summary>
+    [Authorize(Roles = "CUSTOMER")]
+    [HttpPost("potvrdi/{sessionId}")]
+    public async Task<ActionResult<object>> Potvrdi(string sessionId)
+    {
+        var secret = _config["Stripe:SecretKey"];
+        if (string.IsNullOrWhiteSpace(secret))
+            throw new BusinessException("Stripe nije konfigurisan.");
+
+        StripeConfiguration.ApiKey = secret;
+        Session session;
+        try
+        {
+            session = await new SessionService().GetAsync(sessionId);
+        }
+        catch (StripeException)
+        {
+            throw new NotFoundException("Stripe sesija nije pronađena.");
+        }
+
+        if (session.PaymentStatus == "paid")
+            await ObradiUspesnuUplatu(session);
+
+        return Ok(new { placeno = session.PaymentStatus == "paid" });
     }
 
     /// <summary>

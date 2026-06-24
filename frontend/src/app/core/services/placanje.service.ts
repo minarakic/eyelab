@@ -16,4 +16,9 @@ export class PlacanjeService {
   checkout(adresaDostave: string): Observable<CheckoutOdgovor> {
     return this.http.post<CheckoutOdgovor>(`${this.base}/checkout`, { adresaDostave });
   }
+
+  /** Potvrđuje plaćanje sa Stripe-a po povratku na stranicu „uspeh". */
+  potvrdi(sessionId: string): Observable<{ placeno: boolean }> {
+    return this.http.post<{ placeno: boolean }>(`${this.base}/potvrdi/${sessionId}`, {});
+  }
 }

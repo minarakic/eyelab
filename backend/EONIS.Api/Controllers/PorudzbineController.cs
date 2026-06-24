@@ -27,6 +27,7 @@ public class PorudzbineController : ControllerBase
     /// 3) stanje na lageru se umanjuje za poručene količine,
     /// 4) korpa se prazni. Sve se izvršava atomski (jedan SaveChanges = jedna transakcija).
     /// </summary>
+    [Authorize(Roles = "CUSTOMER")]
     [HttpPost]
     public async Task<ActionResult<PorudzbinaDto>> Kreiraj(KreirajPorudzbinuDto dto)
     {
@@ -77,6 +78,7 @@ public class PorudzbineController : ControllerBase
     }
 
     /// <summary>Porudžbine trenutno prijavljenog korisnika.</summary>
+    [Authorize(Roles = "CUSTOMER")]
     [HttpGet("moje")]
     public async Task<ActionResult<IEnumerable<PorudzbinaDto>>> Moje()
     {

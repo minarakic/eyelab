@@ -8,7 +8,7 @@ const {
 
 const DIAG = path.join(__dirname, 'diagrams');
 const SHOTS = path.join(__dirname, 'screenshots');
-const OUT = path.join(__dirname, 'Oko-Sveta-Projektna-dokumentacija.docx');
+const OUT = path.join(__dirname, 'EyeLab-Projektna-dokumentacija.docx');
 
 // ---- helpers ----
 const CONTENT_W = 9026; // A4, 1" margine
@@ -68,7 +68,7 @@ const titleBlock = [
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 1200 },
     children: [new TextRun({ text: 'Departman za industrijsko inženjerstvo i menadžment', size: 22 })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 60 },
-    children: [new TextRun({ text: 'Oko Sveta', bold: true, size: 64, color: '0F766E' })] }),
+    children: [new TextRun({ text: 'EyeLab', bold: true, size: 64, color: '0F766E' })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 400 },
     children: [new TextRun({ text: 'Online prodavnica naočara', size: 36 })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 1000 },
@@ -96,9 +96,9 @@ const body = [];
 
 // 1. Opis realnog sistema
 body.push(h1('1. Opis realnog sistema'));
-body.push(p('Oko Sveta je informacioni sistem za online prodaju naočara, kontaktnih sočiva i prateće optičke opreme. Predstavlja veb prodavnicu (e-commerce sistem) koja korisnicima omogućava pregled asortimana, naprednu pretragu i filtriranje proizvoda (po kategoriji, brendu, obliku okvira, boji, vrsti stakla i ceni), dodavanje u korpu, kreiranje porudžbina i bezbedno online plaćanje karticom, dok administratoru omogućava upravljanje katalogom, porudžbinama, uvid u finansijske transakcije i zahteve za obaveštenja o dostupnosti.'));
+body.push(p('EyeLab je informacioni sistem za online prodaju naočara, kontaktnih sočiva i prateće optičke opreme. Predstavlja veb prodavnicu (e-commerce sistem) koja korisnicima omogućava pregled asortimana, naprednu pretragu i filtriranje proizvoda (po kategoriji, brendu, obliku okvira, boji, vrsti stakla i ceni), dodavanje u korpu, kreiranje porudžbina i bezbedno online plaćanje karticom, dok administratoru omogućava upravljanje katalogom, porudžbinama, uvid u finansijske transakcije i zahteve za obaveštenja o dostupnosti.'));
 body.push(p('Sistem je razvijen u okviru predmeta Eksploatacija, održavanje i nadogradnja informacionih sistema (EONIS).'));
-body.push(p('Razvoj elektronske trgovine poslednjih godina beleži stabilan rast, a sve veći broj kupaca bira online kupovinu zbog dostupnosti, uštede vremena i mogućnosti kupovine u bilo kom trenutku. Prodaja naočara, kao specifičan segment optičke industrije, takođe se sve više seli u online okruženje. Cilj prodavnice Oko Sveta je da i manjoj optičarskoj radnji omogući savremen, bezbedan i skalabilan kanal prodaje.'));
+body.push(p('Razvoj elektronske trgovine poslednjih godina beleži stabilan rast, a sve veći broj kupaca bira online kupovinu zbog dostupnosti, uštede vremena i mogućnosti kupovine u bilo kom trenutku. Prodaja naočara, kao specifičan segment optičke industrije, takođe se sve više seli u online okruženje. Cilj prodavnice EyeLab je da i manjoj optičarskoj radnji omogući savremen, bezbedan i skalabilan kanal prodaje.'));
 body.push(p('U sistemu se prepoznaju sledeći akteri:'));
 body.push(bullet('Korisnik (CUSTOMER) — registruje se i prijavljuje, pregleda i pretražuje katalog, upravlja korpom, kreira porudžbine, plaća karticom i prati svoje porudžbine.'));
 body.push(bullet('Administrator (ADMIN) — upravlja proizvodima i kategorijama, pregleda sve porudžbine i menja njihove statuse, te ima uvid u transakcije.'));
@@ -209,7 +209,7 @@ body.push(p('Predloženo rešenje je praktično primenjivo i predstavlja osnovu 
 // ================= DOCUMENT =================
 const doc = new Document({
   creator: 'Mina Rakić',
-  title: 'Oko Sveta — Projektna dokumentacija',
+  title: 'EyeLab — Projektna dokumentacija',
   styles: {
     default: { document: { run: { font: 'Arial', size: 22 } } },
     paragraphStyles: [
@@ -228,7 +228,7 @@ const doc = new Document({
   sections: [{
     properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1440, right: 1440, bottom: 1440, left: 1440 } } },
     footers: { default: new Footer({ children: [ new Paragraph({ alignment: AlignmentType.CENTER,
-      children: [ new TextRun({ text: 'Oko Sveta — Projektna dokumentacija     ', size: 18, color: '888888' }),
+      children: [ new TextRun({ text: 'EyeLab — Projektna dokumentacija     ', size: 18, color: '888888' }),
         new TextRun({ children: [PageNumber.CURRENT], size: 18, color: '888888' }) ] }) ] }) },
     children: [...titleBlock, ...tocBlock, ...body]
   }]

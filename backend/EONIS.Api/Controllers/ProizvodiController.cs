@@ -78,7 +78,9 @@ public class ProizvodiController : ControllerBase
                 Cena = p.Cena,
                 KolicinaNaStanju = p.KolicinaNaStanju,
                 Dostupan = p.Dostupan,
-                UrlSlike = p.UrlSlike,
+                UrlSlike = (p.UrlSlike != null && p.UrlSlike != "")
+                    ? p.UrlSlike
+                    : p.Slike.OrderBy(s => s.Redosled).Select(s => s.Url).FirstOrDefault(),
                 DatumKreiranja = p.DatumKreiranja,
                 KategorijaId = p.KategorijaId,
                 KategorijaNaziv = p.Kategorija != null ? p.Kategorija.Naziv : null,

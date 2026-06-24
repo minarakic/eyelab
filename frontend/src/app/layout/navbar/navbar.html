@@ -1,7 +1,7 @@
 <nav class="navbar">
   <div class="navbar-inner">
     <a routerLink="/" class="brand">
-      <span class="brand-mark">◉</span> Oko Sveta
+      <span class="brand-mark">◉</span> EyeLab
     </a>
     <div class="nav-links">
       <a routerLink="/katalog" routerLinkActive="active">Katalog</a>
@@ -13,13 +13,13 @@
       @if (auth.jePrijavljen()) {
         @if (!auth.jeAdmin()) {
           <a routerLink="/porudzbine" routerLinkActive="active" class="nav-tekst">Porudžbine</a>
+          <a routerLink="/korpa" routerLinkActive="active" class="korpa-link">
+            🛒 Korpa
+            @if (korpa.brojStavki() > 0) {
+              <span class="korpa-broj">{{ korpa.brojStavki() }}</span>
+            }
+          </a>
         }
-        <a routerLink="/korpa" routerLinkActive="active" class="korpa-link">
-          🛒 Korpa
-          @if (korpa.brojStavki() > 0) {
-            <span class="korpa-broj">{{ korpa.brojStavki() }}</span>
-          }
-        </a>
         <span class="pozdrav">Zdravo, {{ auth.trenutniKorisnik()!.ime }}</span>
         <button class="btn btn-ghost btn-sm" (click)="auth.odjava()">Odjava</button>
       } @else {
